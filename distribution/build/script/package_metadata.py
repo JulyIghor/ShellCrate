@@ -46,7 +46,7 @@ def validate_argument_prefix(entry, policy):
 # Private executable slots have fixed consumers and never become terminal commands.
 PRIVATE_PACKAGES = {
     'rsync-ssh': ('openssh', 'bin/ssh', ['rsync', 'restic', 'git-client'], ['OutgoingWorker']),
-    'git-https': ('git', 'libexec/git-core/git-remote-https', ['gh', 'glab', 'git-client'], ['OutgoingWorker']),
+    'git-https': ('git', 'libexec/git-core/git-remote-https', ['git-client'], ['OutgoingWorker']),
 }
 
 

@@ -12,7 +12,7 @@ The catalog lists each command, version, provider, and build recipe. The source 
 
 ## Build or modify a tool
 
-The source editions include the upstream sources, the Homebrew recipes carried in the distributed bottles, and ShellCrate's build scripts for Midnight Commander and zsh. Both dated Midnight Commander changes are available as plain diffs. You can build these programs independently of the ShellCrate app. [Build instructions](BUILDING.md) · [Midnight Commander patches](distribution/build/Tools/mc/patches)
+The source editions include the upstream sources, the Homebrew recipes carried in the distributed bottles, and the build scripts for Midnight Commander, zsh and the OpenSSH transport. Both dated Midnight Commander patches are available as plain diffs. You can rebuild each program independently of the app. [Build instructions](BUILDING.md) and [Midnight Commander patches](distribution/build/Tools/mc/patches)
 
 The covered components and ShellCrate's changes to them remain available under their respective licenses. The repository also contains the MIT-licensed libvterm terminal library. ShellCrate uses the 7-Zip command, licensed primarily under the GNU LGPL with additional file-specific terms including the unRAR restriction. The included FFmpeg build enables GPL and version 3 features. The full upstream notices describe these terms. [Licensing details](LICENSES.md) · [7-Zip](https://www.7-zip.org/) · [FFmpeg](https://ffmpeg.org/)
 

@@ -11,6 +11,8 @@ def build_shell_source(recipe, source, prefix, env, jobs, log, run):
         run(['./configure', '--prefix=' + str(prefix), '--disable-nls', '--without-bash-malloc'], source, env, log)
         run(['/usr/bin/make', '-j' + jobs, 'bash'], source, env, log)
         return ['source/bash']
+    # Select the upstream public mktemp path instead of Darwin's internal _mktemp.
+    env['ac_cv_func__mktemp'] = 'no'
     run(['./configure', '--prefix=' + str(prefix), '--disable-dynamic', '--disable-pcre',
          '--disable-gdbm', '--disable-cap', '--enable-multibyte', '--enable-etcdir=/nonexistent',
          '--enable-fndir=/nonexistent', '--enable-site-fndir=/nonexistent'], source, env, log)

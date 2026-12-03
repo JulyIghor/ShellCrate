@@ -58,8 +58,8 @@ def load_config(path=CONFIG):
         expected = {name for name, directions in PROFILES.items() if set(directions) <= capabilities}
         if not entry.get('transportFor') and set(services) != expected:
             raise ValueError('XPC services must include every narrower network profile for ' + entry['id'])
-        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh'):
-            raise ValueError('Only the reviewed MC and zsh source exceptions are supported')
+        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh', 'rsync-ssh'):
+            raise ValueError('Unreviewed source build for ' + entry['id'])
     return config
 
 
@@ -192,7 +192,7 @@ def inspect(binary):
         command, size = struct.unpack_from('<II', data, cursor)
         if size < 8 or cursor + size > len(data):
             raise ValueError('Invalid Mach-O command')
-        if command in (0xc, 0xd, 0x80000018, 0x8000001f, 0x80000023, 0x8000001c):
+        if command in (0xc, 0xd, 0x20, 0x80000018, 0x8000001f, 0x80000023, 0x8000001c):
             offset = struct.unpack_from('<I', data, cursor + 8)[0]
             value = data[cursor + offset:cursor + size].split(b'\0')[0].decode()
             if command == 0xd:
@@ -213,8 +213,11 @@ def inspect(binary):
 
 
 def dependency_location(value, owner, directories):
-    if value.startswith(('/usr/lib/', '/System/Library/')) and '..' not in PurePosixPath(value).parts:
-        return None
+    if value.startswith(('/usr/lib/', '/System/Library/')):
+        from public_api import public_system_library
+        if public_system_library(value):
+            return None
+        raise ValueError('Non-public or invalid SDK library in ' + owner + ' - ' + value)
     match = re.fullmatch(r'(?:@@HOMEBREW_PREFIX@@|/opt/homebrew|/usr/local)/opt/([^/]+)/(.+)', value)
     if not match:
         match = re.fullmatch(r'(?:@@HOMEBREW_CELLAR@@|/opt/homebrew/Cellar|/usr/local/Cellar)/([^/]+)/[^/]+/(.+)', value)
@@ -251,7 +254,7 @@ def relocate(source, destination, owner, directories, names, minimum):
         target = dependency_location(value, owner, directories)
         if target:
             name = names[(target[0], str(target[1]))]
-            relative = '@loader_path/' if metadata['id'] else '@executable_path/../lib/'
+            relative = '@loader_path/' if destination.parent.name == 'lib' else '@executable_path/../lib/'
             arguments += ['-change', value, relative + name]
     for value in metadata['rpaths']:
         arguments += ['-delete_rpath', value]
@@ -269,6 +272,13 @@ def prepare_tool(tool, lock, directories, config=None):
     source = directories[formula] / entry['binary']
     pending = [(formula, source)]
     visited, names, libraries = set(), {}, {}
+    if formula == 'aria2':
+        # aria2 loads this OpenSSL provider by name at startup, even for --help.
+        # A dlopen dependency does not appear in the executable's load commands.
+        openssl, = [name for name in lock[formula]['dependencies'] if name.startswith('openssl@')]
+        provider = directories[openssl] / 'lib/ossl-modules/legacy.dylib'
+        libraries[provider.name] = (openssl, provider)
+        pending.append((openssl, provider))
     while pending:
         owner, binary = pending.pop()
         key = (owner, str(binary))

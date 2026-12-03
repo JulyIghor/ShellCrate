@@ -38,7 +38,8 @@ def build_hashes(dist, index, command):
     hashes = {entry['sha256']}
     if command == 'mc':
         hashes.update(t['sha256'] for t in lock['buildDependencies'])
-        hashes.update(sha for files in index['linkInputs'].values() for sha in files.values())
+    for formula in entry['sourceBuild'].get('staticBottles', []):
+        hashes.update(index['linkInputs'][formula].values())
     return hashes
 
 
@@ -46,13 +47,22 @@ def verify_references(dist, index, digests):
     formulae = index['formulae']
     packages = json.loads((dist / 'packages.json').read_text())
     lock = json.loads((dist / 'build/Tools/index.json').read_text())
-    if {p['id']: p['version'] for p in packages} != {p['id']: p['version'] for p in lock['tools']}:
+    locked = {tool['id']: tool for tool in lock['tools']}
+    if len(packages) != len(locked) or {p['id']: p['version'] for p in packages} != {
+        name: tool['version'] for name, tool in locked.items()
+    }:
         raise ValueError('Package list differs from the build lock')
     needed = {p['source'] for p in packages} | {p['sha256'] for p in lock['buildDependencies']}
     for package in packages:
-        if package.get('formula') and (package['source'] != formulae[package['formula']]['source']
-                                      or not set(package['components']) <= formulae.keys()):
+        tool = locked[package['id']]
+        formula = tool.get('homebrew', {}).get('formula')
+        if package.get('formula') != formula or package.get('transportFor') != tool.get('transportFor'):
+            raise ValueError('Wrong package or private transport association for ' + package['id'])
+        if formula and (package['source'] != formulae[formula]['source'] or formula not in package['components']
+                        or not set(package['components']) <= formulae.keys()):
             raise ValueError('Incomplete source record for ' + package['id'])
+        if not formula and (package['source'] != tool['sha256'] or package['build'] != tool['sourceBuild']):
+            raise ValueError('Wrong source or build recipe for ' + package['id'])
         for patch in package.get('build', {}).get('patches', []):
             if index['files'].get('build/' + patch['path']) != patch['sha256']:
                 raise ValueError('Build patch differs from its lock')
@@ -72,9 +82,19 @@ def verify_references(dist, index, digests):
     haskell = json.loads((dist / 'build/Tools/haskell-sources.json').read_text())
     needed.update(p['sha256'] for p in haskell['packages'].values())
     needed.update(r['sha256'] for p in haskell['packages'].values() for r in p.get('cabalRevisions', []))
+    go = json.loads((dist / 'build/Tools/go-notices.json').read_text())
+    needed.update(p['sha256'] for p in go.values() if p['kind'] == 'module')
+    rust = json.loads((dist / 'build/Tools/rust-notices.json').read_text())
+    needed.update(p['sha256'] for p in rust.values())
+    runtimes = json.loads((dist / 'build/Tools/source-runtime-inputs.json').read_text())
+    needed.update(p['sha256'] for releases in runtimes.values() for p in releases.values())
     if not needed <= digests:
         raise ValueError('A package or build input is missing its corresponding source')
     notice_index = json.loads((dist / 'licenses/ToolLicenses.json').read_text())
+    if {t['id']: t['version'] for t in notice_index['tools']} != {
+        name: t['version'] for name, t in locked.items() if not t.get('transportFor')
+    }:
+        raise ValueError('License inventory differs from the packaged tools')
     if notice_index['noticeSHA256'] != index['files']['licenses/ThirdPartyNotices.txt']:
         raise ValueError('Notices and license index differ')
 
@@ -153,7 +173,7 @@ if __name__ == '__main__':
     parser.add_argument('--distribution', type=Path, default=ROOT / 'distribution')
     parser.add_argument('--assets', type=Path, help='Directory containing the downloaded .tar files')
     parser.add_argument('--extract', type=Path, help='Write original archives and link inputs to a new directory')
-    parser.add_argument('--for-build', choices=('mc', 'zsh'), help='Verify only the archives required for this build')
+    parser.add_argument('--for-build', choices=('mc', 'zsh', 'rsync-ssh'), help='Verify only the archives required for this build')
     args = parser.parse_args()
     try:
         verify(args.distribution.resolve(), args.assets, args.extract, args.for_build)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the packaged MC or zsh from an extracted source edition on macOS."""
+"""Build the packaged MC, zsh or OpenSSH client from an extracted source edition on macOS."""
 import argparse
 import copy
 import fcntl
@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 from verify_sources import ROOT, hash_file, safe_path
@@ -59,12 +60,13 @@ def rebuild(args, work):
     for entry in deps:
         _, receipts[entry['id']] = source_tools.build(entry, [receipts[n] for n in entry.get('dependencies', [])])
     dependencies = [receipts[n] for n in tool['sourceBuild']['dependencies']]
-    if args.command == 'mc':
-        # Use only the headers and archives selected by the shipping recipe.
-        # The public kit also accepts independently rebuilt replacements.
-        link = work / '.build/relink'
+    if tool['sourceBuild'].get('staticBottles'):
+        link = work / '.build/relink' / args.command
         hashes = {}
-        for formula, files in manifest['linkInputs'].items():
+        for formula in tool['sourceBuild']['staticBottles']:
+            files = manifest['linkInputs'][formula]
+            if formula not in ('libssh2', 'openssl@4'):
+                raise ValueError('Unknown static link input ' + formula)
             custom = args.ssh_prefix if formula == 'libssh2' else args.crypto_prefix
             for name, sha in files.items():
                 src = custom / safe_path(name) if custom else input_file(sha)
@@ -72,6 +74,18 @@ def rebuild(args, work):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(src, dest)
                 hashes[name] = hash_file(dest)
+        if args.command == 'rsync-ssh':
+            # The shipping OpenSSH configure flags use a private prefix containing only libcrypto.
+            # Here the same headers and archive come directly from the verified source edition.
+            source = sources / tool['sourceDirectory']
+            env = source_tools.environment()
+            env.update(ac_cv_func_proc_pidinfo='no', ac_cv_libc_defines___progname='no',
+                       LIBS='-framework Security -framework CoreFoundation')
+            subprocess.run(['./configure', '--prefix=/usr', '--sysconfdir=/etc/ssh', '--without-rpath',
+                            '--with-ssl-dir=' + str(link)], cwd=source, env=env, check=True)
+            subprocess.run(['/usr/bin/make', '-j', str(os.cpu_count() or 1), 'ssh'], cwd=source, env=env, check=True)
+            print(source / 'ssh')
+            return
         os.environ['LIBSSH_CFLAGS'] = '-I' + str(link / 'include')
         os.environ['LIBSSH_LIBS'] = (f'-L{link / "lib"} -lssh2 -lcrypto -lz '
                                      '-framework Security -framework CoreFoundation')
@@ -86,7 +100,7 @@ def rebuild(args, work):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('mc', 'zsh'))
+    parser.add_argument('command', choices=('mc', 'zsh', 'rsync-ssh'))
     parser.add_argument('--sources', type=Path, required=True, help='Directory created by verify_sources.py --extract')
     parser.add_argument('--work', type=Path, required=True, help='Dedicated build directory without spaces')
     parser.add_argument('--replace-source', action='append', default=[], metavar='NAME=DIR')
@@ -96,8 +110,10 @@ def main():
     work = args.work.resolve()
     if any(c.isspace() for c in str(work)):
         parser.error('Use a build directory without spaces for these upstream makefiles')
-    if args.command != 'mc' and (args.ssh_prefix or args.crypto_prefix):
-        parser.error('Only MC links libssh2 and libcrypto')
+    if args.ssh_prefix and args.command != 'mc':
+        parser.error('--ssh-prefix applies to MC')
+    if args.crypto_prefix and args.command not in ('mc', 'rsync-ssh'):
+        parser.error('--crypto-prefix applies to MC and OpenSSH')
     work.mkdir(parents=True, exist_ok=True)
     marker = work / '.shellcrate-source-work'
     if any(work.iterdir()) and not marker.is_file():

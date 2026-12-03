@@ -16,7 +16,7 @@ from precompiled_tools import fetch, program_digest
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / '.build'
-RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh'}
+RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh'}
 DEPENDENCY_RECIPES = {'openssl', 'pcre2', 'meson', 'glib', 'gvdb', 'proxy-libintl', 'slang'}
 
 
@@ -217,6 +217,21 @@ def build(entry, dependencies=(), bottles=None):
                  '--disable-md2man', '--disable-debug', '--with-rsh=/usr/bin/false'], source, env, log)
             run(['/usr/bin/make', '-j' + jobs, 'rsync'], source, env, log)
             outputs = ['source/rsync']
+        elif recipe == 'rsync-ssh':
+            from homebrew_tools import unpack
+            crypto = unpack(bottles['openssl@4'])
+            # Only the pinned static archive is visible to the linker. Keep
+            # the upstream portable closefrom and argv[0] implementations.
+            static = directory / 'openssl'
+            (static / 'lib').mkdir(parents=True)
+            (static / 'lib/libcrypto.a').symlink_to(crypto / 'lib/libcrypto.a')
+            (static / 'include').symlink_to(crypto / 'include', target_is_directory=True)
+            env.update(ac_cv_func_proc_pidinfo='no', ac_cv_libc_defines___progname='no',
+                       LIBS='-framework Security -framework CoreFoundation')
+            run(['./configure', '--prefix=/usr', '--sysconfdir=/etc/ssh', '--without-rpath',
+                 '--with-ssl-dir=' + str(static)], source, env, log)
+            run(['/usr/bin/make', '-j' + jobs, 'ssh'], source, env, log)
+            outputs = ['source/ssh']
         elif recipe in {'bash', 'zsh'}:
             from shell_tool_sources import build_shell_source
             outputs = build_shell_source(recipe, source, prefix, env, jobs, log, run)

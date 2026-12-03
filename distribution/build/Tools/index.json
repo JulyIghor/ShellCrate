@@ -189,8 +189,10 @@
         "launchPolicy": "curl",
         "name": "curl",
         "summary": "Transfer data with URLs, inspect HTTP responses, and test APIs.",
-        "restrictions": "Choose Outgoing Only for HTTP, HTTPS, SFTP, SCP, and passive FTP. This build includes HTTP/2 and HTTP/3. Active FTP also needs incoming access."
-      }
+        "restrictions": "Choose Outgoing Only for HTTP, HTTPS, SFTP, SCP, and passive FTP. This build includes HTTP/2 and HTTP/3. Active FTP also needs incoming access.",
+        "category": "Downloads"
+      },
+      "category": "Downloads"
     },
     {
       "name": "GNU Wget",
@@ -226,8 +228,10 @@
         "launchPolicy": "wget",
         "name": "GNU Wget",
         "summary": "Download files and mirror websites from your terminal.",
-        "restrictions": "Networking starts Offline. Outgoing Only supports HTTP, HTTPS, and passive FTP. Active FTP also requires Incoming access. Configuration files, command-style settings, background mode, and external password helpers are disabled."
-      }
+        "restrictions": "Networking starts Offline. Outgoing Only supports HTTP, HTTPS, and passive FTP. Active FTP also requires Incoming access. Configuration files, command-style settings, background mode, and external password helpers are disabled.",
+        "category": "Downloads"
+      },
+      "category": "Downloads"
     },
     {
       "name": "rsync",
@@ -276,14 +280,9 @@
       }
     },
     {
-      "homebrew": {
-        "formula": "openssh",
-        "binary": "bin/ssh"
-      },
       "url": "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz",
       "sha256": "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b",
-      "sourceDirectory": "package-openssh-9ae44872090cf2f0",
-      "sourceLayout": "auto",
+      "sourceDirectory": "openssh-10.6p2",
       "id": "rsync-ssh",
       "version": "10.6p2",
       "command": "ssh",
@@ -301,7 +300,8 @@
           "restic",
           "git-client"
         ],
-        "name": "OpenSSH"
+        "name": "OpenSSH",
+        "sourceBuild": true
       },
       "name": "OpenSSH",
       "summary": "OpenBSD freely-licensed SSH connectivity tools",
@@ -315,7 +315,19 @@
       ],
       "networkCapabilities": [
         "outgoing"
-      ]
+      ],
+      "sourceBuild": {
+        "recipe": "rsync-ssh",
+        "dependencies": [],
+        "staticBottles": [
+          "openssl@4"
+        ]
+      },
+      "homebrewRelease": {
+        "version": "10.6p2",
+        "sourceSHA256": "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b",
+        "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528"
+      }
     },
     {
       "id": "mc",
@@ -923,45 +935,6 @@
       "license": "GPL-3.0-or-later",
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
       "variant": "GNU diffutils",
-      "category": "Text & Search",
-      "symbol": "text.magnifyingglass",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "util-linux",
-        "binary": "bin/column"
-      },
-      "url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-      "sha256": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-      "sourceDirectory": "package-util-linux-fbd62a100ab7bb87",
-      "sourceLayout": "auto",
-      "id": "column",
-      "version": "2.42.4",
-      "command": "column",
-      "launchPolicy": "standard",
-      "executable": "bin/column",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "util-linux",
-      "packageConfiguration": {
-        "id": "column",
-        "formula": "util-linux",
-        "binary": "bin/column",
-        "command": "column",
-        "name": "column",
-        "variant": "util-linux",
-        "summary": "Arrange text into columns.",
-        "category": "Text & Search",
-        "symbol": "text.magnifyingglass",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-      },
-      "name": "column",
-      "summary": "Arrange text into columns.",
-      "upstream": "https://github.com/util-linux/util-linux",
-      "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
-      "variant": "util-linux",
       "category": "Text & Search",
       "symbol": "text.magnifyingglass",
       "networkCapabilities": []
@@ -1924,45 +1897,6 @@
     },
     {
       "homebrew": {
-        "formula": "util-linux",
-        "binary": "bin/hexdump"
-      },
-      "url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-      "sha256": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-      "sourceDirectory": "package-util-linux-fbd62a100ab7bb87",
-      "sourceLayout": "auto",
-      "id": "hexdump",
-      "version": "2.42.4",
-      "command": "hexdump",
-      "launchPolicy": "standard",
-      "executable": "bin/hexdump",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "util-linux",
-      "packageConfiguration": {
-        "id": "hexdump",
-        "formula": "util-linux",
-        "binary": "bin/hexdump",
-        "command": "hexdump",
-        "name": "hexdump",
-        "variant": "util-linux",
-        "summary": "Inspect data as hexadecimal bytes.",
-        "category": "Data & Formats",
-        "symbol": "curlybraces",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-      },
-      "name": "hexdump",
-      "summary": "Inspect data as hexadecimal bytes.",
-      "upstream": "https://github.com/util-linux/util-linux",
-      "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
-      "variant": "util-linux",
-      "category": "Data & Formats",
-      "symbol": "curlybraces",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "libiconv",
         "binary": "bin/iconv"
       },
@@ -2544,45 +2478,6 @@
       "variant": "GNU coreutils",
       "category": "Files & Folders",
       "symbol": "folder",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "util-linux",
-        "binary": "bin/rev"
-      },
-      "url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-      "sha256": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-      "sourceDirectory": "package-util-linux-fbd62a100ab7bb87",
-      "sourceLayout": "auto",
-      "id": "rev",
-      "version": "2.42.4",
-      "command": "rev",
-      "launchPolicy": "standard",
-      "executable": "bin/rev",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "util-linux",
-      "packageConfiguration": {
-        "id": "rev",
-        "formula": "util-linux",
-        "binary": "bin/rev",
-        "command": "rev",
-        "name": "rev",
-        "variant": "util-linux",
-        "summary": "Reverse the characters on each line.",
-        "category": "Text & Search",
-        "symbol": "text.magnifyingglass",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-      },
-      "name": "rev",
-      "summary": "Reverse the characters on each line.",
-      "upstream": "https://github.com/util-linux/util-linux",
-      "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
-      "variant": "util-linux",
-      "category": "Text & Search",
-      "symbol": "text.magnifyingglass",
       "networkCapabilities": []
     },
     {
@@ -3363,45 +3258,6 @@
       "variant": "Info-ZIP",
       "category": "Archives & Compression",
       "symbol": "archivebox",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "util-linux",
-        "binary": "bin/uuidgen"
-      },
-      "url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-      "sha256": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-      "sourceDirectory": "package-util-linux-fbd62a100ab7bb87",
-      "sourceLayout": "auto",
-      "id": "uuidgen",
-      "version": "2.42.4",
-      "command": "uuidgen",
-      "launchPolicy": "standard",
-      "executable": "bin/uuidgen",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "util-linux",
-      "packageConfiguration": {
-        "id": "uuidgen",
-        "formula": "util-linux",
-        "binary": "bin/uuidgen",
-        "command": "uuidgen",
-        "name": "uuidgen",
-        "variant": "util-linux",
-        "summary": "Generate a UUID.",
-        "category": "Data & Formats",
-        "symbol": "curlybraces",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-      },
-      "name": "uuidgen",
-      "summary": "Generate a UUID.",
-      "upstream": "https://github.com/util-linux/util-linux",
-      "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
-      "variant": "util-linux",
-      "category": "Data & Formats",
-      "symbol": "curlybraces",
       "networkCapabilities": []
     },
     {
@@ -4206,40 +4062,6 @@
     },
     {
       "homebrew": {
-        "formula": "dasel",
-        "binary": "bin/dasel"
-      },
-      "url": "https://github.com/TomWright/dasel/archive/refs/tags/v3.11.2.tar.gz",
-      "sha256": "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1",
-      "sourceDirectory": "package-dasel-5471fe33b28c98ef",
-      "sourceLayout": "auto",
-      "id": "dasel",
-      "version": "3.11.2",
-      "command": "dasel",
-      "launchPolicy": "standard",
-      "executable": "bin/dasel",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "dasel",
-      "packageConfiguration": {
-        "id": "dasel",
-        "formula": "dasel",
-        "binary": "bin/dasel",
-        "name": "dasel",
-        "category": "Data & Formats",
-        "summary": "JSON, YAML, TOML, XML, and CSV query and modification tool",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "dasel",
-      "summary": "JSON, YAML, TOML, XML, and CSV query and modification tool",
-      "upstream": "https://daseldocs.tomwright.me",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Data & Formats",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "difftastic",
         "binary": "bin/difft"
       },
@@ -4445,118 +4267,6 @@
     },
     {
       "homebrew": {
-        "formula": "duckdb",
-        "binary": "bin/duckdb"
-      },
-      "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-      "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-      "sourceDirectory": "package-duckdb-93e3d1f9c84b6ec3",
-      "sourceLayout": "auto",
-      "id": "duckdb",
-      "version": "2.0.0",
-      "command": "duckdb",
-      "launchPolicy": "standard",
-      "executable": "bin/duckdb",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "duckdb",
-      "packageConfiguration": {
-        "id": "duckdb",
-        "formula": "duckdb",
-        "binary": "bin/duckdb",
-        "name": "duckdb",
-        "category": "Data & Formats",
-        "summary": "Embeddable SQL OLAP Database Management System",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "noticeSource": {
-          "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-          "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-          "version": "2.0.0"
-        }
-      },
-      "name": "duckdb",
-      "summary": "Embeddable SQL OLAP Database Management System",
-      "upstream": "https://www.duckdb.org",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Data & Formats",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "duckdb",
-        "binary": "bin/duckdb_cli"
-      },
-      "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-      "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-      "sourceDirectory": "package-duckdb-93e3d1f9c84b6ec3",
-      "sourceLayout": "auto",
-      "id": "duckdb-cli",
-      "version": "2.0.0",
-      "command": "duckdb_cli",
-      "launchPolicy": "standard",
-      "executable": "bin/duckdb_cli",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "duckdb",
-      "packageConfiguration": {
-        "id": "duckdb-cli",
-        "formula": "duckdb",
-        "binary": "bin/duckdb_cli",
-        "name": "duckdb_cli",
-        "category": "Data & Formats",
-        "summary": "Embeddable SQL OLAP Database Management System",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "noticeSource": {
-          "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-          "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-          "version": "2.0.0"
-        }
-      },
-      "name": "duckdb_cli",
-      "summary": "Embeddable SQL OLAP Database Management System",
-      "upstream": "https://www.duckdb.org",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Data & Formats",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "duf",
-        "binary": "bin/duf"
-      },
-      "url": "https://github.com/muesli/duf/archive/refs/tags/v0.9.1.tar.gz",
-      "sha256": "1334d8c1a7957d0aceebe651e3af9e1c1e0c6f298f1feb39643dd0bd8ad1e955",
-      "sourceDirectory": "package-duf-1334d8c1a7957d0a",
-      "sourceLayout": "auto",
-      "id": "duf",
-      "version": "0.9.1",
-      "command": "duf",
-      "launchPolicy": "standard",
-      "executable": "bin/duf",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "duf",
-      "packageConfiguration": {
-        "id": "duf",
-        "formula": "duf",
-        "binary": "bin/duf",
-        "name": "duf",
-        "category": "Files & Folders",
-        "summary": "Disk Usage/Free Utility - a better 'df' alternative",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "duf",
-      "summary": "Disk Usage/Free Utility - a better 'df' alternative",
-      "upstream": "https://github.com/muesli/duf",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Files & Folders",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "dust",
         "binary": "bin/dust"
       },
@@ -4619,40 +4329,6 @@
       "summary": "Modern, maintained replacement for ls",
       "upstream": "https://eza.rocks",
       "license": "EUPL-1.2",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Files & Folders",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "fclones",
-        "binary": "bin/fclones"
-      },
-      "url": "https://github.com/pkolaczk/fclones/archive/refs/tags/v0.35.0.tar.gz",
-      "sha256": "9d8bb36076190f799f01470f80e64c6a1f15f0d938793f8f607a2544cdd6115a",
-      "sourceDirectory": "package-fclones-9d8bb36076190f79",
-      "sourceLayout": "auto",
-      "id": "fclones",
-      "version": "0.35.0",
-      "command": "fclones",
-      "launchPolicy": "standard",
-      "executable": "bin/fclones",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "fclones",
-      "packageConfiguration": {
-        "id": "fclones",
-        "formula": "fclones",
-        "binary": "bin/fclones",
-        "name": "fclones",
-        "category": "Files & Folders",
-        "summary": "Efficient Duplicate File Finder",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "fclones",
-      "summary": "Efficient Duplicate File Finder",
-      "upstream": "https://github.com/pkolaczk/fclones",
-      "license": "MIT",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Files & Folders",
       "networkCapabilities": []
@@ -4875,117 +4551,6 @@
     },
     {
       "homebrew": {
-        "formula": "gh",
-        "binary": "bin/gh"
-      },
-      "url": "https://github.com/cli/cli/archive/refs/tags/v2.104.0.tar.gz",
-      "sha256": "779060cbdc5a354fa2fc8afb56e9277f64a29ac599daefd941558356509081e4",
-      "sourceDirectory": "package-gh-779060cbdc5a354f",
-      "sourceLayout": "auto",
-      "id": "gh",
-      "version": "2.104.0",
-      "command": "gh",
-      "launchPolicy": "standard",
-      "executable": "bin/gh",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "gh",
-      "packageConfiguration": {
-        "id": "gh",
-        "formula": "gh",
-        "binary": "bin/gh",
-        "name": "gh",
-        "category": "Networking",
-        "summary": "GitHub command-line tool",
-        "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder."
-      },
-      "name": "gh",
-      "summary": "GitHub command-line tool",
-      "upstream": "https://cli.github.com/",
-      "license": "MIT",
-      "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
-        "formula": "git-delta",
-        "binary": "bin/delta"
-      },
-      "url": "https://github.com/dandavison/delta/archive/refs/tags/0.20.1.tar.gz",
-      "sha256": "d9d502396e3595ee8fd926f1ed2e54ac9935baabd3569a3753efab36304f90fa",
-      "sourceDirectory": "package-git-delta-d9d502396e3595ee",
-      "sourceLayout": "auto",
-      "id": "delta",
-      "version": "0.20.1",
-      "command": "delta",
-      "launchPolicy": "standard",
-      "executable": "bin/delta",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "git-delta",
-      "packageConfiguration": {
-        "id": "delta",
-        "formula": "git-delta",
-        "binary": "bin/delta",
-        "name": "delta",
-        "category": "Networking",
-        "summary": "Syntax-highlighting pager for git and diff output",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "delta",
-      "summary": "Syntax-highlighting pager for git and diff output",
-      "upstream": "https://dandavison.github.io/delta/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Networking",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "glab",
-        "binary": "bin/glab"
-      },
-      "url": "https://gitlab.com/gitlab-org/cli/-/archive/9b430a11f95ec78d87f19be071d1c381d8803630/cli-9b430a11f95ec78d87f19be071d1c381d8803630.tar.gz",
-      "sha256": "fb0d1f5c81928e90ad5071c32cd05beb7b34df7521fc9329c774fc8584c1e174",
-      "sourceDirectory": "package-glab-fb0d1f5c81928e90",
-      "sourceLayout": "auto",
-      "id": "glab",
-      "version": "1.130.0",
-      "command": "glab",
-      "launchPolicy": "standard",
-      "executable": "bin/glab",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "glab",
-      "packageConfiguration": {
-        "id": "glab",
-        "formula": "glab",
-        "binary": "bin/glab",
-        "name": "glab",
-        "category": "Networking",
-        "summary": "Open-source GitLab command-line tool",
-        "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder.",
-        "noticeSource": {
-          "url": "https://gitlab.com/gitlab-org/cli/-/archive/9b430a11f95ec78d87f19be071d1c381d8803630/cli-9b430a11f95ec78d87f19be071d1c381d8803630.tar.gz",
-          "sha256": "fb0d1f5c81928e90ad5071c32cd05beb7b34df7521fc9329c774fc8584c1e174",
-          "version": "1.130.0"
-        }
-      },
-      "name": "glab",
-      "summary": "Open-source GitLab command-line tool",
-      "upstream": "https://gitlab.com/gitlab-org/cli",
-      "license": "MIT",
-      "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
         "formula": "grex",
         "binary": "bin/grex"
       },
@@ -5020,42 +4585,6 @@
     },
     {
       "homebrew": {
-        "formula": "gron",
-        "binary": "bin/gron"
-      },
-      "url": "https://github.com/tomnomnom/gron/archive/refs/tags/v0.7.1.tar.gz",
-      "sha256": "1c98f2ef2ba03558864b1ab5e9c4b47a2e89d3ffaf24cfa0ac75cd38d775feb4",
-      "sourceDirectory": "package-gron-1c98f2ef2ba03558",
-      "sourceLayout": "auto",
-      "id": "gron",
-      "version": "0.7.1",
-      "command": "gron",
-      "launchPolicy": "standard",
-      "executable": "bin/gron",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "gron",
-      "packageConfiguration": {
-        "id": "gron",
-        "formula": "gron",
-        "binary": "bin/gron",
-        "name": "gron",
-        "category": "Data & Formats",
-        "summary": "Make JSON greppable",
-        "restrictions": "Networking starts Offline. Outgoing access enables HTTP and HTTPS inputs. Files require folder access."
-      },
-      "name": "gron",
-      "summary": "Make JSON greppable",
-      "upstream": "https://github.com/tomnomnom/gron",
-      "license": "MIT",
-      "restrictions": "Networking starts Offline. Outgoing access enables HTTP and HTTPS inputs. Files require folder access.",
-      "category": "Data & Formats",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
         "formula": "grpcurl",
         "binary": "bin/grpcurl"
       },
@@ -5084,47 +4613,6 @@
       "summary": "Like cURL, but for gRPC",
       "upstream": "https://www.fullstory.com/resources/content/fullstory-engineering-blog/",
       "license": "MIT",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
-        "formula": "helm",
-        "binary": "bin/helm"
-      },
-      "url": "https://github.com/helm/helm/archive/8346aaa55e7161f7c547212d0a87f01367976727.tar.gz",
-      "sha256": "a8925a161c568522f6f4ca778446c06152e968c31e7f64bab8423de03f2e6cba",
-      "sourceDirectory": "package-helm-a8925a161c568522",
-      "sourceLayout": "auto",
-      "id": "helm",
-      "version": "4.3.2",
-      "command": "helm",
-      "launchPolicy": "standard",
-      "executable": "bin/helm",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "helm",
-      "packageConfiguration": {
-        "id": "helm",
-        "formula": "helm",
-        "binary": "bin/helm",
-        "name": "helm",
-        "category": "Networking",
-        "summary": "Kubernetes package manager",
-        "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "noticeSource": {
-          "url": "https://github.com/helm/helm/archive/8346aaa55e7161f7c547212d0a87f01367976727.tar.gz",
-          "sha256": "a8925a161c568522f6f4ca778446c06152e968c31e7f64bab8423de03f2e6cba",
-          "version": "4.3.2"
-        }
-      },
-      "name": "helm",
-      "summary": "Kubernetes package manager",
-      "upstream": "https://helm.sh/",
-      "license": "Apache-2.0",
       "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Networking",
       "networkCapabilities": [
@@ -5268,40 +4756,6 @@
       "license": "Apache-2.0",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Networking",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "hyperfine",
-        "binary": "bin/hyperfine"
-      },
-      "url": "https://github.com/sharkdp/hyperfine/archive/refs/tags/v2.0.0.tar.gz",
-      "sha256": "f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721",
-      "sourceDirectory": "package-hyperfine-f4b71df3c78e4cf7",
-      "sourceLayout": "auto",
-      "id": "hyperfine",
-      "version": "2.0.0",
-      "command": "hyperfine",
-      "launchPolicy": "standard",
-      "executable": "bin/hyperfine",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "hyperfine",
-      "packageConfiguration": {
-        "id": "hyperfine",
-        "formula": "hyperfine",
-        "binary": "bin/hyperfine",
-        "name": "hyperfine",
-        "category": "Developer Tools",
-        "summary": "Command-line benchmarking tool",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "hyperfine",
-      "summary": "Command-line benchmarking tool",
-      "upstream": "https://github.com/sharkdp/hyperfine",
-      "license": "Apache-2.0 OR MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Developer Tools",
       "networkCapabilities": []
     },
     {
@@ -5541,85 +4995,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Utilities",
       "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "kubeconform",
-        "binary": "bin/kubeconform"
-      },
-      "url": "https://github.com/yannh/kubeconform/archive/refs/tags/v0.8.0.tar.gz",
-      "sha256": "c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2",
-      "sourceDirectory": "package-kubeconform-c345de9c3207f2d2",
-      "sourceLayout": "auto",
-      "id": "kubeconform",
-      "version": "0.8.0",
-      "command": "kubeconform",
-      "launchPolicy": "standard",
-      "executable": "bin/kubeconform",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "kubeconform",
-      "packageConfiguration": {
-        "id": "kubeconform",
-        "formula": "kubeconform",
-        "binary": "bin/kubeconform",
-        "name": "kubeconform",
-        "category": "Networking",
-        "summary": "FAST Kubernetes manifests validator, with support for Custom Resources!",
-        "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "kubeconform",
-      "summary": "FAST Kubernetes manifests validator, with support for Custom Resources!",
-      "upstream": "https://github.com/yannh/kubeconform",
-      "license": "Apache-2.0",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
-        "formula": "kubernetes-cli",
-        "binary": "bin/kubectl"
-      },
-      "url": "https://github.com/kubernetes/kubernetes/archive/c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32.tar.gz",
-      "sha256": "98bba0e23e7c6b6d48947b1c8ea27d454d37797402b9f874b78a397c83c7a0de",
-      "sourceDirectory": "package-kubernetes-cli-98bba0e23e7c6b6d",
-      "sourceLayout": "auto",
-      "id": "kubectl",
-      "version": "1.37.2",
-      "command": "kubectl",
-      "launchPolicy": "kubectl",
-      "executable": "bin/kubectl",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "kubernetes-cli",
-      "packageConfiguration": {
-        "id": "kubectl",
-        "formula": "kubernetes-cli",
-        "binary": "bin/kubectl",
-        "name": "kubectl",
-        "category": "Networking",
-        "summary": "Kubernetes command-line interface",
-        "restrictions": "Grant access to your kubeconfig folder. Select a file with --kubeconfig or KUBECONFIG. Cluster connections need outgoing access. Use sourced Terminal Setup for interactive exec and attach.",
-        "noticeSource": {
-          "url": "https://github.com/kubernetes/kubernetes/archive/c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32.tar.gz",
-          "sha256": "98bba0e23e7c6b6d48947b1c8ea27d454d37797402b9f874b78a397c83c7a0de",
-          "version": "1.37.2"
-        },
-        "launchPolicy": "kubectl"
-      },
-      "name": "kubectl",
-      "summary": "Kubernetes command-line interface",
-      "upstream": "https://kubernetes.io/docs/reference/kubectl/",
-      "license": "Apache-2.0",
-      "restrictions": "Grant access to your kubeconfig folder. Select a file with --kubeconfig or KUBECONFIG. Cluster connections need outgoing access. Use sourced Terminal Setup for interactive exec and attach.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing",
-        "incoming"
-      ]
     },
     {
       "homebrew": {
@@ -6101,40 +5476,6 @@
     },
     {
       "homebrew": {
-        "formula": "miller",
-        "binary": "bin/mlr"
-      },
-      "url": "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0.tar.gz",
-      "sha256": "a6fba59814a49821896be2096aab80eb4818eb26fd2bfce72a231623be38b246",
-      "sourceDirectory": "package-miller-a6fba59814a49821",
-      "sourceLayout": "auto",
-      "id": "mlr",
-      "version": "6.22.0",
-      "command": "mlr",
-      "launchPolicy": "standard",
-      "executable": "bin/mlr",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "miller",
-      "packageConfiguration": {
-        "id": "mlr",
-        "formula": "miller",
-        "binary": "bin/mlr",
-        "name": "mlr",
-        "category": "Data & Formats",
-        "summary": "Like sed, awk, cut, join & sort for name-indexed data such as CSV",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "mlr",
-      "summary": "Like sed, awk, cut, join & sort for name-indexed data such as CSV",
-      "upstream": "https://github.com/johnkerl/miller",
-      "license": "BSD-2-Clause",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Data & Formats",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "minisign",
         "binary": "bin/minisign"
       },
@@ -6411,40 +5752,6 @@
     },
     {
       "homebrew": {
-        "formula": "pv",
-        "binary": "bin/pv"
-      },
-      "url": "https://www.ivarch.com/programs/sources/pv-1.12.7.tar.gz",
-      "sha256": "5326ed7ee95ef18039390c0b17891ac28985ac7c7a4235070fab767c1fe37bd8",
-      "sourceDirectory": "package-pv-5326ed7ee95ef180",
-      "sourceLayout": "auto",
-      "id": "pv",
-      "version": "1.12.7",
-      "command": "pv",
-      "launchPolicy": "standard",
-      "executable": "bin/pv",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "pv",
-      "packageConfiguration": {
-        "id": "pv",
-        "formula": "pv",
-        "binary": "bin/pv",
-        "name": "pv",
-        "category": "Files & Folders",
-        "summary": "Monitor data's progress through a pipe",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "pv",
-      "summary": "Monitor data's progress through a pipe",
-      "upstream": "https://www.ivarch.com/programs/pv.shtml",
-      "license": "Artistic-2.0",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Files & Folders",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "qpdf",
         "binary": "bin/qpdf"
       },
@@ -6578,79 +5885,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Documents & Media",
       "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "qsv",
-        "binary": "bin/qsv"
-      },
-      "url": "https://github.com/dathere/qsv/archive/refs/tags/29.0.0.tar.gz",
-      "sha256": "0220154ed1ef58e0124f47cd96f9c6dfe00ab133f8a187c9eaec9e3258000693",
-      "sourceDirectory": "package-qsv-0220154ed1ef58e0",
-      "sourceLayout": "auto",
-      "id": "qsv",
-      "version": "29.0.0",
-      "command": "qsv",
-      "launchPolicy": "standard",
-      "executable": "bin/qsv",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "qsv",
-      "packageConfiguration": {
-        "id": "qsv",
-        "formula": "qsv",
-        "binary": "bin/qsv",
-        "name": "qsv",
-        "category": "Data & Formats",
-        "summary": "Ultra-fast CSV data-wrangling toolkit",
-        "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "qsv",
-      "summary": "Ultra-fast CSV data-wrangling toolkit",
-      "upstream": "https://qsv.dathere.com/",
-      "license": "MIT OR Unlicense",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Data & Formats",
-      "networkCapabilities": [
-        "outgoing"
-      ]
-    },
-    {
-      "homebrew": {
-        "formula": "rclone",
-        "binary": "bin/rclone"
-      },
-      "url": "https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz",
-      "sha256": "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b",
-      "sourceDirectory": "package-rclone-8cb7e5d576fe9a3a",
-      "sourceLayout": "auto",
-      "id": "rclone",
-      "version": "1.76.0",
-      "command": "rclone",
-      "launchPolicy": "standard",
-      "executable": "bin/rclone",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "rclone",
-      "packageConfiguration": {
-        "id": "rclone",
-        "formula": "rclone",
-        "binary": "bin/rclone",
-        "name": "rclone",
-        "category": "Networking",
-        "summary": "Rsync for cloud storage",
-        "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-      },
-      "name": "rclone",
-      "summary": "Rsync for cloud storage",
-      "upstream": "https://rclone.org/",
-      "license": "MIT",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "category": "Networking",
-      "networkCapabilities": [
-        "outgoing",
-        "incoming"
-      ]
     },
     {
       "homebrew": {
@@ -7743,1899 +6977,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "category": "Files & Folders",
       "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-base64"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-base64",
-      "version": "0.12.0",
-      "command": "base64",
-      "launchPolicy": "standard",
-      "executable": "bin/base64",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-base64",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-base64",
-        "name": "base64",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "base64",
-        "variant": "uutils (Rust)"
-      },
-      "name": "base64",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-basename"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-basename",
-      "version": "0.12.0",
-      "command": "basename",
-      "launchPolicy": "standard",
-      "executable": "bin/basename",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-basename",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-basename",
-        "name": "basename",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "basename",
-        "variant": "uutils (Rust)"
-      },
-      "name": "basename",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cat"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-cat",
-      "version": "0.12.0",
-      "command": "cat",
-      "launchPolicy": "standard",
-      "executable": "bin/cat",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-cat",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cat",
-        "name": "cat",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "cat",
-        "variant": "uutils (Rust)"
-      },
-      "name": "cat",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-chmod"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-chmod",
-      "version": "0.12.0",
-      "command": "chmod",
-      "launchPolicy": "standard",
-      "executable": "bin/chmod",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-chmod",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-chmod",
-        "name": "chmod",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "chmod",
-        "variant": "uutils (Rust)"
-      },
-      "name": "chmod",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cksum"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-cksum",
-      "version": "0.12.0",
-      "command": "cksum",
-      "launchPolicy": "standard",
-      "executable": "bin/cksum",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-cksum",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cksum",
-        "name": "cksum",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "cksum",
-        "variant": "uutils (Rust)"
-      },
-      "name": "cksum",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-comm"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-comm",
-      "version": "0.12.0",
-      "command": "comm",
-      "launchPolicy": "standard",
-      "executable": "bin/comm",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-comm",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-comm",
-        "name": "comm",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "comm",
-        "variant": "uutils (Rust)"
-      },
-      "name": "comm",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cp"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-cp",
-      "version": "0.12.0",
-      "command": "cp",
-      "launchPolicy": "standard",
-      "executable": "bin/cp",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-cp",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cp",
-        "name": "cp",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "cp",
-        "variant": "uutils (Rust)"
-      },
-      "name": "cp",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cut"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-cut",
-      "version": "0.12.0",
-      "command": "cut",
-      "launchPolicy": "standard",
-      "executable": "bin/cut",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-cut",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-cut",
-        "name": "cut",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "cut",
-        "variant": "uutils (Rust)"
-      },
-      "name": "cut",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-date"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-date",
-      "version": "0.12.0",
-      "command": "date",
-      "launchPolicy": "standard",
-      "executable": "bin/date",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-date",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-date",
-        "name": "date",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "date",
-        "variant": "uutils (Rust)"
-      },
-      "name": "date",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-df"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-df",
-      "version": "0.12.0",
-      "command": "df",
-      "launchPolicy": "standard",
-      "executable": "bin/df",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-df",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-df",
-        "name": "df",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "df",
-        "variant": "uutils (Rust)"
-      },
-      "name": "df",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-dirname"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-dirname",
-      "version": "0.12.0",
-      "command": "dirname",
-      "launchPolicy": "standard",
-      "executable": "bin/dirname",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-dirname",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-dirname",
-        "name": "dirname",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "dirname",
-        "variant": "uutils (Rust)"
-      },
-      "name": "dirname",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-du"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-du",
-      "version": "0.12.0",
-      "command": "du",
-      "launchPolicy": "standard",
-      "executable": "bin/du",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-du",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-du",
-        "name": "du",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "du",
-        "variant": "uutils (Rust)"
-      },
-      "name": "du",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-echo"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-echo",
-      "version": "0.12.0",
-      "command": "echo",
-      "launchPolicy": "standard",
-      "executable": "bin/echo",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-echo",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-echo",
-        "name": "echo",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "echo",
-        "variant": "uutils (Rust)"
-      },
-      "name": "echo",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-env"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-env",
-      "version": "0.12.0",
-      "command": "env",
-      "launchPolicy": "standard",
-      "executable": "bin/env",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-env",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-env",
-        "name": "env",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-        "command": "env",
-        "variant": "uutils (Rust)"
-      },
-      "name": "env",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": [
-        "outgoing",
-        "incoming"
-      ]
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-expand"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-expand",
-      "version": "0.12.0",
-      "command": "expand",
-      "launchPolicy": "standard",
-      "executable": "bin/expand",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-expand",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-expand",
-        "name": "expand",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "expand",
-        "variant": "uutils (Rust)"
-      },
-      "name": "expand",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-expr"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-expr",
-      "version": "0.12.0",
-      "command": "expr",
-      "launchPolicy": "standard",
-      "executable": "bin/expr",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-expr",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-expr",
-        "name": "expr",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "expr",
-        "variant": "uutils (Rust)"
-      },
-      "name": "expr",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-false"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-false",
-      "version": "0.12.0",
-      "command": "false",
-      "launchPolicy": "standard",
-      "executable": "bin/false",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-false",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-false",
-        "name": "false",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "false",
-        "variant": "uutils (Rust)"
-      },
-      "name": "false",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-fmt"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-fmt",
-      "version": "0.12.0",
-      "command": "fmt",
-      "launchPolicy": "standard",
-      "executable": "bin/fmt",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-fmt",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-fmt",
-        "name": "fmt",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "fmt",
-        "variant": "uutils (Rust)"
-      },
-      "name": "fmt",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-fold"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-fold",
-      "version": "0.12.0",
-      "command": "fold",
-      "launchPolicy": "standard",
-      "executable": "bin/fold",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-fold",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-fold",
-        "name": "fold",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "fold",
-        "variant": "uutils (Rust)"
-      },
-      "name": "fold",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-head"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-head",
-      "version": "0.12.0",
-      "command": "head",
-      "launchPolicy": "standard",
-      "executable": "bin/head",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-head",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-head",
-        "name": "head",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "head",
-        "variant": "uutils (Rust)"
-      },
-      "name": "head",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-join"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-join",
-      "version": "0.12.0",
-      "command": "join",
-      "launchPolicy": "standard",
-      "executable": "bin/join",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-join",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-join",
-        "name": "join",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "join",
-        "variant": "uutils (Rust)"
-      },
-      "name": "join",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-ln"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-ln",
-      "version": "0.12.0",
-      "command": "ln",
-      "launchPolicy": "standard",
-      "executable": "bin/ln",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-ln",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-ln",
-        "name": "ln",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "ln",
-        "variant": "uutils (Rust)"
-      },
-      "name": "ln",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-ls"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-ls",
-      "version": "0.12.0",
-      "command": "ls",
-      "launchPolicy": "standard",
-      "executable": "bin/ls",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-ls",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-ls",
-        "name": "ls",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "ls",
-        "variant": "uutils (Rust)"
-      },
-      "name": "ls",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mkdir"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-mkdir",
-      "version": "0.12.0",
-      "command": "mkdir",
-      "launchPolicy": "standard",
-      "executable": "bin/mkdir",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-mkdir",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mkdir",
-        "name": "mkdir",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "mkdir",
-        "variant": "uutils (Rust)"
-      },
-      "name": "mkdir",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mktemp"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-mktemp",
-      "version": "0.12.0",
-      "command": "mktemp",
-      "launchPolicy": "standard",
-      "executable": "bin/mktemp",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-mktemp",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mktemp",
-        "name": "mktemp",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "mktemp",
-        "variant": "uutils (Rust)"
-      },
-      "name": "mktemp",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mv"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-mv",
-      "version": "0.12.0",
-      "command": "mv",
-      "launchPolicy": "standard",
-      "executable": "bin/mv",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-mv",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-mv",
-        "name": "mv",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "mv",
-        "variant": "uutils (Rust)"
-      },
-      "name": "mv",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-nl"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-nl",
-      "version": "0.12.0",
-      "command": "nl",
-      "launchPolicy": "standard",
-      "executable": "bin/nl",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-nl",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-nl",
-        "name": "nl",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "nl",
-        "variant": "uutils (Rust)"
-      },
-      "name": "nl",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-od"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-od",
-      "version": "0.12.0",
-      "command": "od",
-      "launchPolicy": "standard",
-      "executable": "bin/od",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-od",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-od",
-        "name": "od",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "od",
-        "variant": "uutils (Rust)"
-      },
-      "name": "od",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-paste"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-paste",
-      "version": "0.12.0",
-      "command": "paste",
-      "launchPolicy": "standard",
-      "executable": "bin/paste",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-paste",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-paste",
-        "name": "paste",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "paste",
-        "variant": "uutils (Rust)"
-      },
-      "name": "paste",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-printf"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-printf",
-      "version": "0.12.0",
-      "command": "printf",
-      "launchPolicy": "standard",
-      "executable": "bin/printf",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-printf",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-printf",
-        "name": "printf",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "printf",
-        "variant": "uutils (Rust)"
-      },
-      "name": "printf",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-pwd"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-pwd",
-      "version": "0.12.0",
-      "command": "pwd",
-      "launchPolicy": "standard",
-      "executable": "bin/pwd",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-pwd",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-pwd",
-        "name": "pwd",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "pwd",
-        "variant": "uutils (Rust)"
-      },
-      "name": "pwd",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-readlink"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-readlink",
-      "version": "0.12.0",
-      "command": "readlink",
-      "launchPolicy": "standard",
-      "executable": "bin/readlink",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-readlink",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-readlink",
-        "name": "readlink",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "readlink",
-        "variant": "uutils (Rust)"
-      },
-      "name": "readlink",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-rm"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-rm",
-      "version": "0.12.0",
-      "command": "rm",
-      "launchPolicy": "standard",
-      "executable": "bin/rm",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-rm",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-rm",
-        "name": "rm",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "rm",
-        "variant": "uutils (Rust)"
-      },
-      "name": "rm",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-rmdir"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-rmdir",
-      "version": "0.12.0",
-      "command": "rmdir",
-      "launchPolicy": "standard",
-      "executable": "bin/rmdir",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-rmdir",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-rmdir",
-        "name": "rmdir",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "rmdir",
-        "variant": "uutils (Rust)"
-      },
-      "name": "rmdir",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-seq"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-seq",
-      "version": "0.12.0",
-      "command": "seq",
-      "launchPolicy": "standard",
-      "executable": "bin/seq",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-seq",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-seq",
-        "name": "seq",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "seq",
-        "variant": "uutils (Rust)"
-      },
-      "name": "seq",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-sleep"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-sleep",
-      "version": "0.12.0",
-      "command": "sleep",
-      "launchPolicy": "standard",
-      "executable": "bin/sleep",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-sleep",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-sleep",
-        "name": "sleep",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "sleep",
-        "variant": "uutils (Rust)"
-      },
-      "name": "sleep",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-sort"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-sort",
-      "version": "0.12.0",
-      "command": "sort",
-      "launchPolicy": "standard",
-      "executable": "bin/sort",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-sort",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-sort",
-        "name": "sort",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "sort",
-        "variant": "uutils (Rust)"
-      },
-      "name": "sort",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-split"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-split",
-      "version": "0.12.0",
-      "command": "split",
-      "launchPolicy": "standard",
-      "executable": "bin/split",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-split",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-split",
-        "name": "split",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "split",
-        "variant": "uutils (Rust)"
-      },
-      "name": "split",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-stat"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-stat",
-      "version": "0.12.0",
-      "command": "stat",
-      "launchPolicy": "standard",
-      "executable": "bin/stat",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-stat",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-stat",
-        "name": "stat",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "stat",
-        "variant": "uutils (Rust)"
-      },
-      "name": "stat",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tail"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-tail",
-      "version": "0.12.0",
-      "command": "tail",
-      "launchPolicy": "standard",
-      "executable": "bin/tail",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-tail",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tail",
-        "name": "tail",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "tail",
-        "variant": "uutils (Rust)"
-      },
-      "name": "tail",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tee"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-tee",
-      "version": "0.12.0",
-      "command": "tee",
-      "launchPolicy": "standard",
-      "executable": "bin/tee",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-tee",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tee",
-        "name": "tee",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "tee",
-        "variant": "uutils (Rust)"
-      },
-      "name": "tee",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-touch"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-touch",
-      "version": "0.12.0",
-      "command": "touch",
-      "launchPolicy": "standard",
-      "executable": "bin/touch",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-touch",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-touch",
-        "name": "touch",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "touch",
-        "variant": "uutils (Rust)"
-      },
-      "name": "touch",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tr"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-tr",
-      "version": "0.12.0",
-      "command": "tr",
-      "launchPolicy": "standard",
-      "executable": "bin/tr",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-tr",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-tr",
-        "name": "tr",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "tr",
-        "variant": "uutils (Rust)"
-      },
-      "name": "tr",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-true"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-true",
-      "version": "0.12.0",
-      "command": "true",
-      "launchPolicy": "standard",
-      "executable": "bin/true",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-true",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-true",
-        "name": "true",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "true",
-        "variant": "uutils (Rust)"
-      },
-      "name": "true",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-truncate"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-truncate",
-      "version": "0.12.0",
-      "command": "truncate",
-      "launchPolicy": "standard",
-      "executable": "bin/truncate",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-truncate",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-truncate",
-        "name": "truncate",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "truncate",
-        "variant": "uutils (Rust)"
-      },
-      "name": "truncate",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-uname"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-uname",
-      "version": "0.12.0",
-      "command": "uname",
-      "launchPolicy": "standard",
-      "executable": "bin/uname",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-uname",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-uname",
-        "name": "uname",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "uname",
-        "variant": "uutils (Rust)"
-      },
-      "name": "uname",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-unexpand"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-unexpand",
-      "version": "0.12.0",
-      "command": "unexpand",
-      "launchPolicy": "standard",
-      "executable": "bin/unexpand",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-unexpand",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-unexpand",
-        "name": "unexpand",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "unexpand",
-        "variant": "uutils (Rust)"
-      },
-      "name": "unexpand",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-uniq"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-uniq",
-      "version": "0.12.0",
-      "command": "uniq",
-      "launchPolicy": "standard",
-      "executable": "bin/uniq",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-uniq",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-uniq",
-        "name": "uniq",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "uniq",
-        "variant": "uutils (Rust)"
-      },
-      "name": "uniq",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-wc"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-wc",
-      "version": "0.12.0",
-      "command": "wc",
-      "launchPolicy": "standard",
-      "executable": "bin/wc",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-wc",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-wc",
-        "name": "wc",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "wc",
-        "variant": "uutils (Rust)"
-      },
-      "name": "wc",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-whoami"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "uutils-coreutils-whoami",
-      "version": "0.12.0",
-      "command": "whoami",
-      "launchPolicy": "standard",
-      "executable": "bin/whoami",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "uutils-coreutils-whoami",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-whoami",
-        "name": "whoami",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-        "command": "whoami",
-        "variant": "uutils (Rust)"
-      },
-      "name": "whoami",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-coreutils"
-      },
-      "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-      "sha256": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-      "sourceDirectory": "package-uutils-coreutils-4fb327655cb4ffcb",
-      "sourceLayout": "auto",
-      "id": "coreutils",
-      "version": "0.12.0",
-      "command": "coreutils",
-      "launchPolicy": "standard",
-      "executable": "bin/coreutils",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "uutils-coreutils",
-      "packageConfiguration": {
-        "id": "coreutils",
-        "formula": "uutils-coreutils",
-        "binary": "bin/uu-coreutils",
-        "name": "coreutils",
-        "category": "Utilities",
-        "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-        "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-        "command": "coreutils",
-        "variant": "uutils (Rust)"
-      },
-      "name": "coreutils",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "upstream": "https://uutils.org/coreutils/",
-      "license": "MIT",
-      "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-      "variant": "uutils (Rust)",
-      "category": "Utilities",
-      "networkCapabilities": [
-        "outgoing",
-        "incoming"
-      ]
     },
     {
       "homebrew": {
@@ -10785,41 +8126,6 @@
     },
     {
       "homebrew": {
-        "formula": "ncdu",
-        "binary": "bin/ncdu"
-      },
-      "url": "https://dev.yorhel.nl/download/ncdu-2.9.2.tar.gz",
-      "sha256": "e91135281cb66569f2ca4c0bac277246991e7e52524c0ca8cba3de5c8e81cec9",
-      "sourceDirectory": "package-ncdu-e91135281cb66569",
-      "sourceLayout": "auto",
-      "id": "ncdu",
-      "version": "2.9.2",
-      "command": "ncdu",
-      "launchPolicy": "interactive",
-      "executable": "bin/ncdu",
-      "libraries": [],
-      "commandDependencies": [],
-      "homebrewFormula": "ncdu",
-      "packageConfiguration": {
-        "id": "ncdu",
-        "formula": "ncdu",
-        "binary": "bin/ncdu",
-        "name": "ncdu",
-        "category": "Files & Folders",
-        "summary": "NCurses Disk Usage",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode. Interactive use requires sourced terminal setup. Batch and stream modes remain available.",
-        "launchPolicy": "interactive"
-      },
-      "name": "ncdu",
-      "summary": "NCurses Disk Usage",
-      "upstream": "https://dev.yorhel.nl/ncdu",
-      "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode. Interactive use requires sourced terminal setup. Batch and stream modes remain available.",
-      "category": "Files & Folders",
-      "networkCapabilities": []
-    },
-    {
-      "homebrew": {
         "formula": "git",
         "binary": "bin/git"
       },
@@ -10903,8 +8209,6 @@
         "binary": "libexec/git-core/git-remote-https",
         "command": "git-remote-https",
         "transportFor": [
-          "gh",
-          "glab",
           "git-client"
         ],
         "name": "Git",
@@ -10927,10 +8231,85 @@
         ]
       },
       "transportFor": [
-        "gh",
-        "glab",
         "git-client"
       ],
+      "networkCapabilities": [
+        "outgoing"
+      ]
+    },
+    {
+      "homebrew": {
+        "formula": "aria2",
+        "binary": "bin/aria2c"
+      },
+      "url": "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz",
+      "sha256": "60a420ad7085eb616cb6e2bdf0a7206d68ff3d37fb5a956dc44242eb2f79b66b",
+      "sourceDirectory": "package-aria2-60a420ad7085eb61",
+      "sourceLayout": "auto",
+      "id": "aria2c",
+      "version": "1.37.0",
+      "command": "aria2c",
+      "launchPolicy": "standard",
+      "executable": "bin/aria2c",
+      "libraries": [],
+      "commandDependencies": [],
+      "homebrewFormula": "aria2",
+      "packageConfiguration": {
+        "id": "aria2c",
+        "formula": "aria2",
+        "binary": "bin/aria2c",
+        "name": "aria2",
+        "category": "Downloads",
+        "symbol": "arrow.down.circle",
+        "summary": "Resume downloads, fetch from multiple mirrors, and verify Metalink checksums.",
+        "restrictions": "Use Outgoing Only for web downloads and a writable destination folder. Peer transfers can use Outgoing + Incoming. ShellCrate runs aria2 in the foreground. External event hooks are unavailable."
+      },
+      "name": "aria2",
+      "summary": "Resume downloads, fetch from multiple mirrors, and verify Metalink checksums.",
+      "upstream": "https://aria2.github.io/",
+      "license": "GPL-2.0-or-later",
+      "restrictions": "Use Outgoing Only for web downloads and a writable destination folder. Peer transfers can use Outgoing + Incoming. ShellCrate runs aria2 in the foreground. External event hooks are unavailable.",
+      "category": "Downloads",
+      "symbol": "arrow.down.circle",
+      "networkCapabilities": [
+        "outgoing",
+        "incoming"
+      ]
+    },
+    {
+      "homebrew": {
+        "formula": "axel",
+        "binary": "bin/axel"
+      },
+      "url": "https://github.com/axel-download-accelerator/axel/releases/download/v2.17.14/axel-2.17.14.tar.xz",
+      "sha256": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
+      "sourceDirectory": "package-axel-938ee7c8c478bf6f",
+      "sourceLayout": "auto",
+      "id": "axel",
+      "version": "2.17.14",
+      "command": "axel",
+      "launchPolicy": "standard",
+      "executable": "bin/axel",
+      "libraries": [],
+      "commandDependencies": [],
+      "homebrewFormula": "axel",
+      "packageConfiguration": {
+        "id": "axel",
+        "formula": "axel",
+        "binary": "bin/axel",
+        "name": "Axel",
+        "category": "Downloads",
+        "symbol": "arrow.down.circle",
+        "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
+        "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download."
+      },
+      "name": "Axel",
+      "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
+      "upstream": "https://github.com/axel-download-accelerator/axel",
+      "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
+      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download.",
+      "category": "Downloads",
+      "symbol": "arrow.down.circle",
       "networkCapabilities": [
         "outgoing"
       ]
@@ -11425,27 +8804,6 @@
       "builtAt": "2026-10-14T08:11:17Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/curl/manifests/sha256:6f480ec01e2532a4753c81d5b06c8eddbf46caf23f6e118b59c22a80d3836efe"
     },
-    "dasel": {
-      "name": "dasel",
-      "version": "3.11.2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/dasel/blobs/sha256:9b23b22c84b8d83259e490e327ad55155c0f988dccec71f2180ae223e7f91d89",
-      "sha256": "9b23b22c84b8d83259e490e327ad55155c0f988dccec71f2180ae223e7f91d89",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/TomWright/dasel/archive/refs/tags/v3.11.2.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/d/dasel.rb",
-      "formulaSHA256": "df2229a48a456c2f70cab86d0fcd7eac816348ef9d97c465cc2984dfb47c975c"
-    },
     "dav1d": {
       "name": "dav1d",
       "version": "1.5.4",
@@ -11557,50 +8915,6 @@
       "builtAt": "2026-11-12T14:13:33Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/dua-cli/manifests/sha256:465c4fa7c24f84f0764dbcb133bf038ba55f45892b35b40869f26f889e86b794"
     },
-    "duckdb": {
-      "name": "duckdb",
-      "version": "2.0.0",
-      "revision": 1,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/duckdb/blobs/sha256:dc55e876d1c2af3c8a1929dc823979fd0bc06214b89b51d30b3769b7438a7ebd",
-      "sha256": "dc55e876d1c2af3c8a1929dc823979fd0bc06214b89b51d30b3769b7438a7ebd",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/duckdb/duckdb.git",
-        "tag": "v2.0.0",
-        "revision": "d54cbbe3df17e8e5ce68312f483b4155836112aa",
-        "using": null,
-        "checksum": null
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/d/duckdb.rb",
-      "formulaSHA256": "db99c06567d2d06520a23b0f24335abe3cb30223cc84bed3d1817d05087bc631",
-      "builtAt": "2026-10-22T13:34:33Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/duckdb/manifests/sha256:72659122187c21e4e00979eda642389b0530e62d9ec28451d353eb0fa8d28218"
-    },
-    "duf": {
-      "name": "duf",
-      "version": "0.9.1",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/duf/blobs/sha256:d84f7a6e5b52412a9daa6ec83c42a63f648f688032bef46944006fb430459216",
-      "sha256": "d84f7a6e5b52412a9daa6ec83c42a63f648f688032bef46944006fb430459216",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/muesli/duf/archive/refs/tags/v0.9.1.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "1334d8c1a7957d0aceebe651e3af9e1c1e0c6f298f1feb39643dd0bd8ad1e955"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/d/duf.rb",
-      "formulaSHA256": "2a51bf070cb91af241dc249c4b7de790c84702b3a492a4951d0d601bcb330297"
-    },
     "dust": {
       "name": "dust",
       "version": "1.2.7",
@@ -11648,27 +8962,6 @@
       "formulaSHA256": "e2e4e3e2ff6b114df1302f550af86d86d9a147da20d5408c7cefa7013961860b",
       "builtAt": "2026-07-09T12:08:10Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/eza/manifests/sha256:cd61e883693df8759429f161bae1cc93dd93654e4e3c09a261ee759fa2f5a602"
-    },
-    "fclones": {
-      "name": "fclones",
-      "version": "0.35.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/fclones/blobs/sha256:927be0b6f1222da4daae5b7a30b18171260b1c98c9d277523d4558359a846629",
-      "sha256": "927be0b6f1222da4daae5b7a30b18171260b1c98c9d277523d4558359a846629",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/pkolaczk/fclones/archive/refs/tags/v0.35.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "9d8bb36076190f799f01470f80e64c6a1f15f0d938793f8f607a2544cdd6115a"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/f/fclones.rb",
-      "formulaSHA256": "013f702f85e9459d875bca171c4ae0c90e6d011bdf527a965d881f88388f5654"
     },
     "fd": {
       "name": "fd",
@@ -11872,29 +9165,6 @@
       "formulaPath": "Formula/g/gettext.rb",
       "formulaSHA256": "9c90f7cf5a45c828e2a66d9339b25b781302cf49316e939d029e6079e1b9d916"
     },
-    "gh": {
-      "name": "gh",
-      "version": "2.104.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/gh/blobs/sha256:65078fd20ee498601a0d1c3d61e567ed5cbdefbc92fc6d382c3da6d157698437",
-      "sha256": "65078fd20ee498601a0d1c3d61e567ed5cbdefbc92fc6d382c3da6d157698437",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/cli/cli/archive/refs/tags/v2.104.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "779060cbdc5a354fa2fc8afb56e9277f64a29ac599daefd941558356509081e4"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/g/gh.rb",
-      "formulaSHA256": "427f59bbb72c53bedfbe9fd7bd07b6ef765896cbc461d889715dfbe09b14d5be",
-      "builtAt": "2026-11-12T20:15:37Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/gh/manifests/sha256:e4bcb00f102c9d1ebb3aa8cd17437e9f89b36ce786980ce86ddd828d139f3299"
-    },
     "giflib": {
       "name": "giflib",
       "version": "6.1.3",
@@ -11915,55 +9185,6 @@
       "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
       "formulaPath": "Formula/g/giflib.rb",
       "formulaSHA256": "d07af08a16f8bcbe3405e94af9c60ba48f0d4e2540008174a86068e728c9b584"
-    },
-    "git-delta": {
-      "name": "git-delta",
-      "version": "0.20.1",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/git-delta/blobs/sha256:f3975ac53be6faf0ed19cf845eb6d27427fcd6b60952dba9c7ae7ea6efea7bf4",
-      "sha256": "f3975ac53be6faf0ed19cf845eb6d27427fcd6b60952dba9c7ae7ea6efea7bf4",
-      "dependencies": [
-        "libgit2",
-        "oniguruma"
-      ],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/dandavison/delta/archive/refs/tags/0.20.1.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "d9d502396e3595ee8fd926f1ed2e54ac9935baabd3569a3753efab36304f90fa"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/g/git-delta.rb",
-      "formulaSHA256": "ec4d4da0442c0e02b335352dcd70c7c221d2c1c4e1fe13e7c241ab7bdc963726",
-      "builtAt": "2026-10-04T20:57:13Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/git-delta/manifests/sha256:d740fa184e6c2e35cf7e1636719c097e7620e77c8fb2a7e616bef0f142dd13e3"
-    },
-    "glab": {
-      "name": "glab",
-      "version": "1.130.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/glab/blobs/sha256:829bc24a819b48e3e9a3bf541f79c61f8ee4db1f91d40cdf268bc2c494a9da9f",
-      "sha256": "829bc24a819b48e3e9a3bf541f79c61f8ee4db1f91d40cdf268bc2c494a9da9f",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://gitlab.com/gitlab-org/cli.git",
-        "tag": "v1.130.0",
-        "revision": "9b430a11f95ec78d87f19be071d1c381d8803630",
-        "using": null,
-        "checksum": null
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/g/glab.rb",
-      "formulaSHA256": "56831b4c8063e7f740596161a1f94df3ca5c73ae1f1757d205b08896ab381b60",
-      "builtAt": "2026-11-10T13:51:53Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/glab/manifests/sha256:5b16700c3141d4b2a5d71b155dbd6389da721dc9e9208b8f988a0c7a31abf20f"
     },
     "glib": {
       "name": "glib",
@@ -12142,27 +9363,6 @@
       "formulaPath": "Formula/g/grex.rb",
       "formulaSHA256": "40d5b668e8ec7a1a906cf97388f94b2bc32268ae54f1db77f9f4200f449afffa"
     },
-    "gron": {
-      "name": "gron",
-      "version": "0.7.1",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/gron/blobs/sha256:8b0537d08cd5b8c60d561cdf84c3f9a2c51006506c36b4a5f54f28b686dd33a6",
-      "sha256": "8b0537d08cd5b8c60d561cdf84c3f9a2c51006506c36b4a5f54f28b686dd33a6",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/tomnomnom/gron/archive/refs/tags/v0.7.1.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "1c98f2ef2ba03558864b1ab5e9c4b47a2e89d3ffaf24cfa0ac75cd38d775feb4"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/g/gron.rb",
-      "formulaSHA256": "d720c238edd73de3a7b418bff12df5f3eb69e99342079c231b5a308861f674e8"
-    },
     "grpcurl": {
       "name": "grpcurl",
       "version": "1.9.4",
@@ -12208,29 +9408,6 @@
       "formulaSHA256": "8f09d6cd1dc98ca71332d805722efd51a0aacbb2529b59e6825184634b91bfb7",
       "builtAt": "2026-09-20T20:36:02Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/gzip/manifests/sha256:3395c8434e42cec47a64cedc3942057e4d82ea3807cb0d62e46118b6c904bf5e"
-    },
-    "helm": {
-      "name": "helm",
-      "version": "4.3.2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/helm/blobs/sha256:a230eb29d4d682673a4aa046c353802544d81bc8f45583b2e44f88e4af3075cb",
-      "sha256": "a230eb29d4d682673a4aa046c353802544d81bc8f45583b2e44f88e4af3075cb",
-      "dependencies": [],
-      "license": "Apache-2.0",
-      "source": {
-        "url": "https://github.com/helm/helm.git",
-        "tag": "v4.3.2",
-        "revision": "8346aaa55e7161f7c547212d0a87f01367976727",
-        "using": null,
-        "checksum": null
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/h/helm.rb",
-      "formulaSHA256": "60ec206a5d794e556df91b28bdc7294cbfeab032e2113b0e7d13a1bca4ea4391",
-      "builtAt": "2026-11-13T05:14:04Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/helm/manifests/sha256:da6615704d33464c37ff135daeddb3554bb67cd04ebed97ea2cde7d23cceb4ea"
     },
     "hexedit": {
       "name": "hexedit",
@@ -12296,29 +9473,6 @@
       "formulaSHA256": "b3b8ee375ddf23c00d9ea49c414f6d3c4f9536810a1107768415f58ace2c98b2",
       "builtAt": "2026-10-28T14:24:02Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/hurl/manifests/sha256:319343b92601b06c735a848a2cda922ddfdbddc1fd7a6f499a0bc41e448053af"
-    },
-    "hyperfine": {
-      "name": "hyperfine",
-      "version": "2.0.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/hyperfine/blobs/sha256:5f6106d336697f7611ba071e98224b1e91a9225e1a40e996f752c1625c5e2da9",
-      "sha256": "5f6106d336697f7611ba071e98224b1e91a9225e1a40e996f752c1625c5e2da9",
-      "dependencies": [],
-      "license": "Apache-2.0 OR MIT",
-      "source": {
-        "url": "https://github.com/sharkdp/hyperfine/archive/refs/tags/v2.0.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/h/hyperfine.rb",
-      "formulaSHA256": "729a305f47cf291a59a934fd6b0eabe0cbbdd72615b31ca6e7e923774295893f",
-      "builtAt": "2026-10-07T23:19:30Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/hyperfine/manifests/sha256:b611326b1a232bd951f4f2482b5ebd1fa72f42ac59c05fe968fd5679939a7bc4"
     },
     "icu4c@79": {
       "name": "icu4c@79",
@@ -12547,50 +9701,6 @@
       "formulaPath": "Formula/j/jwt-cli.rb",
       "formulaSHA256": "8d5d2795d3a2d9edae32908a7f2195ff590fbb7bd718af1ee48b2853dadddd1f"
     },
-    "kubeconform": {
-      "name": "kubeconform",
-      "version": "0.8.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/kubeconform/blobs/sha256:8b5965b37da2b084932eb88327d3174b542a2c59de2f8035b30cced7ce8be3ec",
-      "sha256": "8b5965b37da2b084932eb88327d3174b542a2c59de2f8035b30cced7ce8be3ec",
-      "dependencies": [],
-      "license": "Apache-2.0",
-      "source": {
-        "url": "https://github.com/yannh/kubeconform/archive/refs/tags/v0.8.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/k/kubeconform.rb",
-      "formulaSHA256": "ff7db7c882b358fd91dbe62d5dd5bf22f33f06b8ebdcf997acb15de61a73f93c"
-    },
-    "kubernetes-cli": {
-      "name": "kubernetes-cli",
-      "version": "1.37.2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/kubernetes-cli/blobs/sha256:bd24a83dfcae56ce91c8690d101cf9913f565d2a13414efb2b3a1ad665ba8cae",
-      "sha256": "bd24a83dfcae56ce91c8690d101cf9913f565d2a13414efb2b3a1ad665ba8cae",
-      "dependencies": [],
-      "license": "Apache-2.0",
-      "source": {
-        "url": "https://github.com/kubernetes/kubernetes.git",
-        "tag": "v1.37.2",
-        "revision": "c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32",
-        "using": null,
-        "checksum": null
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/k/kubernetes-cli.rb",
-      "formulaSHA256": "7edf17560714e1a9f841e956f41b82eb1a502bb551c7ea204b7835fad72dba75",
-      "builtAt": "2026-10-28T05:31:36Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/kubernetes-cli/manifests/sha256:b4a16dcc561969cafbd2ee7702ef5234ade95195ac73da23cae5aaec3da32324"
-    },
     "kustomize": {
       "name": "kustomize",
       "version": "5.8.3",
@@ -12636,30 +9746,6 @@
       "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
       "formulaPath": "Formula/l/lame.rb",
       "formulaSHA256": "762921e87c90333888230f226d90968b40a06c5120c1e8b29865cde27a214d08"
-    },
-    "ldns": {
-      "name": "ldns",
-      "version": "1.9.2",
-      "revision": 1,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/ldns/blobs/sha256:ea5496fc061586e2b9f4547ed614d2f18ba10b771524fcff4ea3080c63447288",
-      "sha256": "ea5496fc061586e2b9f4547ed614d2f18ba10b771524fcff4ea3080c63447288",
-      "dependencies": [
-        "openssl@4",
-        "python@3.15"
-      ],
-      "license": "BSD-3-Clause",
-      "source": {
-        "url": "https://nlnetlabs.nl/downloads/ldns/ldns-1.9.2.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "b524fa21994b6e834200ceb8c27f1b84bda5982fe35706f058196c079db94d5d"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/l/ldns.rb",
-      "formulaSHA256": "ad053fa13bcf235ccb9daa313c62bd7c251b7977eea85e67112eb0a2f0dfe29b"
     },
     "libarchive": {
       "name": "libarchive",
@@ -12709,51 +9795,6 @@
       "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
       "formulaPath": "Formula/lib/libb2.rb",
       "formulaSHA256": "d79bbe155f713e445bddfa581f9bef666518d0642f70a75f22cf898bb1fb5b46"
-    },
-    "libcbor": {
-      "name": "libcbor",
-      "version": "0.15.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/libcbor/blobs/sha256:2f4c156c3a23ef829ce56b6a696bd0fec01fb081f56a461ec22170ec5b17fe7e",
-      "sha256": "2f4c156c3a23ef829ce56b6a696bd0fec01fb081f56a461ec22170ec5b17fe7e",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/PJK/libcbor/archive/refs/tags/v0.15.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "c94145d3c22e67cff9a3325dc036b4545a49a42231553995be4947d52cf2ef57"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/lib/libcbor.rb",
-      "formulaSHA256": "24a4801746486c2aa11ca16c2231d938e9eb05a3885db7470eac57b3c606b5cd"
-    },
-    "libfido2": {
-      "name": "libfido2",
-      "version": "1.17.0",
-      "revision": 2,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/libfido2/blobs/sha256:cd56a071ed3cca968ac12a94cd8f9e9b73ded9a53f68a9439c1173e8c3fd6212",
-      "sha256": "cd56a071ed3cca968ac12a94cd8f9e9b73ded9a53f68a9439c1173e8c3fd6212",
-      "dependencies": [
-        "libcbor",
-        "openssl@4"
-      ],
-      "license": "BSD-2-Clause",
-      "source": {
-        "url": "https://github.com/Yubico/libfido2/archive/refs/tags/1.17.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "ace062d14a482ff9325410ff63d06c8b5fe87e79ebc18dda07add2bc0188c77f"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/lib/libfido2.rb",
-      "formulaSHA256": "085bead228d99cfc2fdd768b7b717dfa8683bfc202934391c3c015456aee85db"
     },
     "libgcrypt": {
       "name": "libgcrypt",
@@ -13498,29 +10539,6 @@
       "builtAt": "2026-10-06T09:47:38Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/media-info/manifests/sha256:5b28d70b9efeee99c82186e8e8d8b0889c2d7da0079483cb0b3bd901522a4663"
     },
-    "miller": {
-      "name": "miller",
-      "version": "6.22.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/miller/blobs/sha256:cf1459de90c3878d38fd340ef13073067c1096bca9bd92d52f797088dae95e19",
-      "sha256": "cf1459de90c3878d38fd340ef13073067c1096bca9bd92d52f797088dae95e19",
-      "dependencies": [],
-      "license": "BSD-2-Clause",
-      "source": {
-        "url": "https://github.com/johnkerl/miller/releases/download/v6.22.0/miller-6.22.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "a6fba59814a49821896be2096aab80eb4818eb26fd2bfce72a231623be38b246"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/m/miller.rb",
-      "formulaSHA256": "81bd40fee26d439c084b0e9c463863b3d4ac44113e8e1367094f0466629fe2ab",
-      "builtAt": "2026-09-25T23:33:13Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/miller/manifests/sha256:6829604b8997af25c26e8f26dc6da370285951fb3fc8365e1db9a1c54ac941cb"
-    },
     "minisign": {
       "name": "minisign",
       "version": "0.12",
@@ -13543,27 +10561,6 @@
       "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
       "formulaPath": "Formula/m/minisign.rb",
       "formulaSHA256": "48e110fe79557252ba3a924b24b470c679da6f3bc5dbceecd7334f2ad06cfd99"
-    },
-    "mpdecimal": {
-      "name": "mpdecimal",
-      "version": "4.0.1",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/mpdecimal/blobs/sha256:9e2dc44e47e91465c3cefa8969baa6af53a1ec339eda8443b18a30786147203e",
-      "sha256": "9e2dc44e47e91465c3cefa8969baa6af53a1ec339eda8443b18a30786147203e",
-      "dependencies": [],
-      "license": "BSD-2-Clause",
-      "source": {
-        "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/m/mpdecimal.rb",
-      "formulaSHA256": "b7e3a231899466088e6dfc6ad4c82bffe8dc38c623b2a4a0ef4de388bd68c1fb"
     },
     "mpfr": {
       "name": "mpfr",
@@ -13608,30 +10605,6 @@
       "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
       "formulaPath": "Formula/m/mpg123.rb",
       "formulaSHA256": "3698eb1f9ba852c034a659b627386f0113671b77ea828535343b9c058fe0f9fb"
-    },
-    "ncdu": {
-      "name": "ncdu",
-      "version": "2.9.2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/ncdu/blobs/sha256:d56b0ffa80c15fa5758a8b7b59525687a1a04ce043d540936b6db917c7c14c30",
-      "sha256": "d56b0ffa80c15fa5758a8b7b59525687a1a04ce043d540936b6db917c7c14c30",
-      "dependencies": [
-        "ncurses",
-        "zstd"
-      ],
-      "license": "MIT",
-      "source": {
-        "url": "https://dev.yorhel.nl/download/ncdu-2.9.2.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "e91135281cb66569f2ca4c0bac277246991e7e52524c0ca8cba3de5c8e81cec9"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/n/ncdu.rb",
-      "formulaSHA256": "3dd9d20d4f7235a879fb930dd3b6e0e01669bd0abfb275d03712289f5121d766"
     },
     "ncompress": {
       "name": "ncompress",
@@ -13718,33 +10691,6 @@
       "formulaRevision": "3c186c7456091f79daffd058b27b8bcd76132f88",
       "formulaPath": "Formula/o/oniguruma.rb",
       "formulaSHA256": "9cde5399ef049c1bae8c7c789a792d09074da95d3582d582f34f61b6830bf1fe"
-    },
-    "openssh": {
-      "name": "openssh",
-      "version": "10.6p2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": "/opt/homebrew/Cellar",
-      "url": "https://ghcr.io/v2/homebrew/core/openssh/blobs/sha256:a0bb9799d7939bf20297f1e8daae9aa1c9966858abf9ac2832574abedc67ab9d",
-      "sha256": "a0bb9799d7939bf20297f1e8daae9aa1c9966858abf9ac2832574abedc67ab9d",
-      "dependencies": [
-        "ldns",
-        "libfido2",
-        "openssl@4"
-      ],
-      "license": "SSH-OpenSSH",
-      "source": {
-        "url": "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/o/openssh.rb",
-      "formulaSHA256": "3ecaf8eedc77d0b56ba42baa9846fdf8c0da27851f9c538a92430316e6297ce4",
-      "builtAt": "2026-11-05T11:39:49Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/openssh/manifests/sha256:e21d4b0afa5e2ab20fb9b2cef8ad5d8d39d2f0b0cae3360bc055cd8b9624c660"
     },
     "openssl@4": {
       "name": "openssl@4",
@@ -13993,59 +10939,6 @@
       "builtAt": "2026-11-16T20:41:23Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/pup/manifests/sha256:f1ca3db7c76278b2f79f92c2e2428591bffe787f23fde87896c13fb759f31b0a"
     },
-    "pv": {
-      "name": "pv",
-      "version": "1.12.7",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": "/opt/homebrew/Cellar",
-      "url": "https://ghcr.io/v2/homebrew/core/pv/blobs/sha256:1708588d6856fa1e5051ac53a8f3868449dd278c4cc99942824d8cfd427da10e",
-      "sha256": "1708588d6856fa1e5051ac53a8f3868449dd278c4cc99942824d8cfd427da10e",
-      "dependencies": [
-        "gettext"
-      ],
-      "license": "Artistic-2.0",
-      "source": {
-        "url": "https://www.ivarch.com/programs/sources/pv-1.12.7.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "5326ed7ee95ef18039390c0b17891ac28985ac7c7a4235070fab767c1fe37bd8"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/p/pv.rb",
-      "formulaSHA256": "c2e466a0ae8b5f4209ef97eec4bdb7691c34b9120ce7ffbf932e5681eec47801",
-      "builtAt": "2026-11-01T23:36:15Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/pv/manifests/sha256:322f70368a56e8ab126f013231bd4136f533f0a1a7e2ba861a7c1ddebe44dfa4"
-    },
-    "python@3.15": {
-      "name": "python@3.15",
-      "version": "3.15.2",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": "/opt/homebrew/Cellar",
-      "url": "https://ghcr.io/v2/homebrew/core/python/3.15/blobs/sha256:3b82ce3572a5aa75a3c0c33da828c1ede71812d7078b9752ed2224c8b02fa871",
-      "sha256": "3b82ce3572a5aa75a3c0c33da828c1ede71812d7078b9752ed2224c8b02fa871",
-      "dependencies": [
-        "ca-certificates",
-        "mpdecimal",
-        "openssl@4",
-        "sqlite",
-        "xz",
-        "zstd"
-      ],
-      "license": "Python-2.0",
-      "source": {
-        "url": "https://www.python.org/ftp/python/3.15.2/Python-3.15.2.tgz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "f74e1db0eabd651cd01e4e2a00201bd41866abe74869ab716f9bf33cbbaa0943"
-      },
-      "formulaRevision": "047e5b649f97bfd0cdfd7e729554e2632538d528",
-      "formulaPath": "Formula/p/python@3.15.rb",
-      "formulaSHA256": "2c3ed4f0cce258986a9dadfe26c660c1c6f728696a31537c540477a38054c304"
-    },
     "qpdf": {
       "name": "qpdf",
       "version": "12.4.2",
@@ -14096,52 +10989,6 @@
       "formulaSHA256": "fcaefc11d4016e3f7e4f85e9f960755a38bb0981ca76b88c1400e579b485e33d",
       "builtAt": "2026-08-15T00:49:37Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/qrencode/manifests/sha256:c623eadb6a21bf83cd35d02f62e3e4504eb69e2a25e15f95907c22e60e21c99c"
-    },
-    "qsv": {
-      "name": "qsv",
-      "version": "29.0.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/qsv/blobs/sha256:731db751c3d76e4866f1982446031cbe53f2f60a29fe9f139e877504aa3d60fc",
-      "sha256": "731db751c3d76e4866f1982446031cbe53f2f60a29fe9f139e877504aa3d60fc",
-      "dependencies": [],
-      "license": "MIT OR Unlicense",
-      "source": {
-        "url": "https://github.com/dathere/qsv/archive/refs/tags/29.0.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "0220154ed1ef58e0124f47cd96f9c6dfe00ab133f8a187c9eaec9e3258000693"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/q/qsv.rb",
-      "formulaSHA256": "30beb266833740f4d4cd68071e00745adcc37cb39a9aaa10d2d8c9c9a508a91f",
-      "builtAt": "2026-11-15T21:52:46Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/qsv/manifests/sha256:6150eae0e9ec617e65c59f2889288ff30a66040cd9686ecc6b47d9fc8ec06aa9"
-    },
-    "rclone": {
-      "name": "rclone",
-      "version": "1.76.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any_skip_relocation",
-      "url": "https://ghcr.io/v2/homebrew/core/rclone/blobs/sha256:5929f2f0dd6357480d68bfa6b504238b36f18ea87bd82cd5abf29f7f27b73975",
-      "sha256": "5929f2f0dd6357480d68bfa6b504238b36f18ea87bd82cd5abf29f7f27b73975",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/rclone/rclone/archive/refs/tags/v1.76.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/r/rclone.rb",
-      "formulaSHA256": "6b92340dc1bc27e3091012c45f24f4caa9171077cdf7d404c370edd21b9aab69",
-      "builtAt": "2026-11-06T14:52:34Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/rclone/manifests/sha256:8434551f7b440c7d5b2511420da2764ebeef16045239b7676d00c87c8308ddcd"
     },
     "rdfind": {
       "name": "rdfind",
@@ -14752,54 +11599,6 @@
       "formulaPath": "Formula/u/unzip.rb",
       "formulaSHA256": "ddc5a6c6d4bb855b8052676f87ee747f3010cd7ddeed63e916e231cce50c91b7"
     },
-    "util-linux": {
-      "name": "util-linux",
-      "version": "2.42.4",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": "/opt/homebrew/Cellar",
-      "url": "https://ghcr.io/v2/homebrew/core/util-linux/blobs/sha256:46746bd46db509001b062ffe3d13b3428e7bf274884afbadd25e44bb400b4025",
-      "sha256": "46746bd46db509001b062ffe3d13b3428e7bf274884afbadd25e44bb400b4025",
-      "dependencies": [
-        "gettext"
-      ],
-      "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-      "source": {
-        "url": "https://mirrors.edge.kernel.org/pub/linux/utils/util-linux/v2.42/util-linux-2.42.4.tar.xz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec"
-      },
-      "formulaRevision": "c9ce0d148ac27f416af2b586999b162edaaca6e1",
-      "formulaPath": "Formula/u/util-linux.rb",
-      "formulaSHA256": "5f1b383f07e7e73bcf811f91faa6acc66a496007a275cc1a13ed3c41d92a9ea0",
-      "builtAt": "2026-09-21T12:08:30Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/util-linux/manifests/sha256:c67fe84512cde32b76af029e8455097795fd258b4be99267ed1f37bfb7800cbb"
-    },
-    "uutils-coreutils": {
-      "name": "uutils-coreutils",
-      "version": "0.12.0",
-      "revision": 0,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/uutils-coreutils/blobs/sha256:351f88ec6c0251f40877e4a274e5f9643d6b922d6ad372adafc00fd03f99b621",
-      "sha256": "351f88ec6c0251f40877e4a274e5f9643d6b922d6ad372adafc00fd03f99b621",
-      "dependencies": [],
-      "license": "MIT",
-      "source": {
-        "url": "https://github.com/uutils/coreutils/archive/refs/tags/0.12.0.tar.gz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122"
-      },
-      "formulaRevision": "bf7fae0d17abe54df625fae3ead6f4cb8cc35ae1",
-      "formulaPath": "Formula/u/uutils-coreutils.rb",
-      "formulaSHA256": "7d4b2b0bf8078ce65d3b770000245ed5f5a056c566543a31d26e9ce38ece4c10",
-      "builtAt": "2026-09-17T00:26:45Z",
-      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/uutils-coreutils/manifests/sha256:ef1cc5bd76ed6c5650c900d7c5b064005777714769bcd98787f96c964b24456c"
-    },
     "uutils-diffutils": {
       "name": "uutils-diffutils",
       "version": "0.6.0",
@@ -15206,6 +12005,80 @@
       "formulaSHA256": "d7659666a0827d341f9322372333a04facd85d359404abcf5e994a71241fc835",
       "builtAt": "2026-11-11T13:59:20Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/git/manifests/sha256:9cf42fee36999d5168d150749bf5b86438f22b16655f6e61bd259cf04cd09776"
+    },
+    "aria2": {
+      "name": "aria2",
+      "version": "1.37.0",
+      "revision": 3,
+      "tag": "arm64_sequoia",
+      "cellar": "/opt/homebrew/Cellar",
+      "url": "https://ghcr.io/v2/homebrew/core/aria2/blobs/sha256:bdf5d9688169b75c35997105456ea91ffcc3393cf68bc71e05702be85022b2a5",
+      "sha256": "bdf5d9688169b75c35997105456ea91ffcc3393cf68bc71e05702be85022b2a5",
+      "dependencies": [
+        "c-ares",
+        "libssh2",
+        "openssl@4",
+        "sqlite",
+        "gettext"
+      ],
+      "license": "GPL-2.0-or-later",
+      "source": {
+        "url": "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "60a420ad7085eb616cb6e2bdf0a7206d68ff3d37fb5a956dc44242eb2f79b66b"
+      },
+      "formulaRevision": "ff7668de6ae8dcc13e54f4b266f045c15050001d",
+      "formulaPath": "Formula/a/aria2.rb",
+      "formulaSHA256": "4519c6e4b241e18f4e42acd2bffc8e8a3fc19c3853985d6440f99e52ddbba622",
+      "builtAt": "2026-10-08T12:49:31Z",
+      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/aria2/manifests/sha256:dd8b4fc821d4d52d092a8b9b2c947a3ba5b4ae6fe2b7503fccf6845336b021a1"
+    },
+    "axel": {
+      "name": "axel",
+      "version": "2.17.14",
+      "revision": 1,
+      "tag": "arm64_sequoia",
+      "cellar": ":any",
+      "url": "https://ghcr.io/v2/homebrew/core/axel/blobs/sha256:95c51635ca58e485bd24471f4586bb1588a83abeefd50061bfb24494086696d7",
+      "sha256": "95c51635ca58e485bd24471f4586bb1588a83abeefd50061bfb24494086696d7",
+      "dependencies": [
+        "openssl@4",
+        "gettext"
+      ],
+      "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
+      "source": {
+        "url": "https://github.com/axel-download-accelerator/axel/releases/download/v2.17.14/axel-2.17.14.tar.xz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693"
+      },
+      "formulaRevision": "ff7668de6ae8dcc13e54f4b266f045c15050001d",
+      "formulaPath": "Formula/a/axel.rb",
+      "formulaSHA256": "798c185a0075a2f51bbc14e9a3ad2c8bc3b2d2de74e9ba8286c290b1140ebf2f"
+    },
+    "c-ares": {
+      "name": "c-ares",
+      "version": "1.34.9",
+      "revision": 0,
+      "tag": "arm64_sequoia",
+      "cellar": ":any",
+      "url": "https://ghcr.io/v2/homebrew/core/c-ares/blobs/sha256:ae8ba33a615c1738b0169d2f3f16f0d6b604bde0cd4fb05445c45c7b754d0636",
+      "sha256": "ae8ba33a615c1738b0169d2f3f16f0d6b604bde0cd4fb05445c45c7b754d0636",
+      "dependencies": [],
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/c-ares/c-ares/releases/download/v1.34.9/c-ares-1.34.9.tar.gz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "9364b70a12eb59a06830fb488d9357f90100dff0d98b23ea3593a183d43e6f2f"
+      },
+      "formulaRevision": "ff7668de6ae8dcc13e54f4b266f045c15050001d",
+      "formulaPath": "Formula/c/c-ares.rb",
+      "formulaSHA256": "0d6e516cdfac37e00bf121e61db1252ef4e8e89593568039862f081bd639e239"
     }
   },
   "homebrewTarget": {

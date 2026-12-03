@@ -74,6 +74,23 @@
     ]
   },
   {
+    "id": "aria2c",
+    "command": "aria2c",
+    "version": "1.37.0",
+    "license": "GPL-2.0-or-later",
+    "source": "60a420ad7085eb616cb6e2bdf0a7206d68ff3d37fb5a956dc44242eb2f79b66b",
+    "formula": "aria2",
+    "components": [
+      "aria2",
+      "c-ares",
+      "ca-certificates",
+      "gettext",
+      "libssh2",
+      "openssl@4",
+      "sqlite"
+    ]
+  },
+  {
     "id": "ast-grep",
     "command": "ast-grep",
     "version": "0.51.3",
@@ -109,6 +126,19 @@
       "gmp",
       "mpfr",
       "readline"
+    ]
+  },
+  {
+    "id": "axel",
+    "command": "axel",
+    "version": "2.17.14",
+    "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
+    "source": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
+    "formula": "axel",
+    "components": [
+      "axel",
+      "ca-certificates",
+      "openssl@4"
     ]
   },
   {
@@ -380,18 +410,6 @@
     ]
   },
   {
-    "id": "column",
-    "command": "column",
-    "version": "2.42.4",
-    "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-    "source": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-    "formula": "util-linux",
-    "components": [
-      "gettext",
-      "util-linux"
-    ]
-  },
-  {
     "id": "comm",
     "command": "comm",
     "version": "9.12",
@@ -411,18 +429,6 @@
     "formula": "ncompress",
     "components": [
       "ncompress"
-    ]
-  },
-  {
-    "id": "coreutils",
-    "command": "coreutils",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "ca-certificates",
-      "uutils-coreutils"
     ]
   },
   {
@@ -481,17 +487,6 @@
     ]
   },
   {
-    "id": "dasel",
-    "command": "dasel",
-    "version": "3.11.2",
-    "license": "MIT",
-    "source": "5471fe33b28c98efed2b1a13431ed24097785f56a24dc9fb15e37b1e266446e1",
-    "formula": "dasel",
-    "components": [
-      "dasel"
-    ]
-  },
-  {
     "id": "date",
     "command": "date",
     "version": "9.12",
@@ -500,22 +495,6 @@
     "formula": "coreutils",
     "components": [
       "coreutils"
-    ]
-  },
-  {
-    "id": "delta",
-    "command": "delta",
-    "version": "0.20.1",
-    "license": "MIT",
-    "source": "d9d502396e3595ee8fd926f1ed2e54ac9935baabd3569a3753efab36304f90fa",
-    "formula": "git-delta",
-    "components": [
-      "git-delta",
-      "libgit2",
-      "libssh2",
-      "llhttp",
-      "oniguruma",
-      "openssl@4"
     ]
   },
   {
@@ -604,39 +583,6 @@
     "formula": "dua-cli",
     "components": [
       "dua-cli"
-    ]
-  },
-  {
-    "id": "duckdb",
-    "command": "duckdb",
-    "version": "2.0.0",
-    "license": "MIT",
-    "source": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-    "formula": "duckdb",
-    "components": [
-      "duckdb"
-    ]
-  },
-  {
-    "id": "duckdb-cli",
-    "command": "duckdb_cli",
-    "version": "2.0.0",
-    "license": "MIT",
-    "source": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-    "formula": "duckdb",
-    "components": [
-      "duckdb"
-    ]
-  },
-  {
-    "id": "duf",
-    "command": "duf",
-    "version": "0.9.1",
-    "license": "MIT",
-    "source": "1334d8c1a7957d0aceebe651e3af9e1c1e0c6f298f1feb39643dd0bd8ad1e955",
-    "formula": "duf",
-    "components": [
-      "duf"
     ]
   },
   {
@@ -766,17 +712,6 @@
     "formula": "coreutils",
     "components": [
       "coreutils"
-    ]
-  },
-  {
-    "id": "fclones",
-    "command": "fclones",
-    "version": "0.35.0",
-    "license": "MIT",
-    "source": "9d8bb36076190f799f01470f80e64c6a1f15f0d938793f8f607a2544cdd6115a",
-    "formula": "fclones",
-    "components": [
-      "fclones"
     ]
   },
   {
@@ -920,18 +855,6 @@
     ]
   },
   {
-    "id": "gh",
-    "command": "gh",
-    "version": "2.104.0",
-    "license": "MIT",
-    "source": "779060cbdc5a354fa2fc8afb56e9277f64a29ac599daefd941558356509081e4",
-    "formula": "gh",
-    "components": [
-      "ca-certificates",
-      "gh"
-    ]
-  },
-  {
     "id": "gif2webp",
     "command": "gif2webp",
     "version": "1.6.0",
@@ -971,21 +894,7 @@
       "pcre2"
     ],
     "transportFor": [
-      "gh",
-      "glab",
       "git-client"
-    ]
-  },
-  {
-    "id": "glab",
-    "command": "glab",
-    "version": "1.130.0",
-    "license": "MIT",
-    "source": "fb0d1f5c81928e90ad5071c32cd05beb7b34df7521fc9329c774fc8584c1e174",
-    "formula": "glab",
-    "components": [
-      "ca-certificates",
-      "glab"
     ]
   },
   {
@@ -1031,18 +940,6 @@
     "formula": "grex",
     "components": [
       "grex"
-    ]
-  },
-  {
-    "id": "gron",
-    "command": "gron",
-    "version": "0.7.1",
-    "license": "MIT",
-    "source": "1c98f2ef2ba03558864b1ab5e9c4b47a2e89d3ffaf24cfa0ac75cd38d775feb4",
-    "formula": "gron",
-    "components": [
-      "ca-certificates",
-      "gron"
     ]
   },
   {
@@ -1113,30 +1010,6 @@
     ]
   },
   {
-    "id": "helm",
-    "command": "helm",
-    "version": "4.3.2",
-    "license": "Apache-2.0",
-    "source": "a8925a161c568522f6f4ca778446c06152e968c31e7f64bab8423de03f2e6cba",
-    "formula": "helm",
-    "components": [
-      "ca-certificates",
-      "helm"
-    ]
-  },
-  {
-    "id": "hexdump",
-    "command": "hexdump",
-    "version": "2.42.4",
-    "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-    "source": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-    "formula": "util-linux",
-    "components": [
-      "gettext",
-      "util-linux"
-    ]
-  },
-  {
     "id": "hexedit",
     "command": "hexedit",
     "version": "1.6",
@@ -1179,17 +1052,6 @@
     "formula": "hurl",
     "components": [
       "hurl"
-    ]
-  },
-  {
-    "id": "hyperfine",
-    "command": "hyperfine",
-    "version": "2.0.0",
-    "license": "Apache-2.0 OR MIT",
-    "source": "f4b71df3c78e4cf752ca6fb6ebc4b025f7ea6a5ca5c48fea75f8a1fdb4c7d721",
-    "formula": "hyperfine",
-    "components": [
-      "hyperfine"
     ]
   },
   {
@@ -1319,30 +1181,6 @@
     "formula": "jwt-cli",
     "components": [
       "jwt-cli"
-    ]
-  },
-  {
-    "id": "kubeconform",
-    "command": "kubeconform",
-    "version": "0.8.0",
-    "license": "Apache-2.0",
-    "source": "c345de9c3207f2d24628c64fe3cb9bed55c4248b12c181efe81ee907d6c994f2",
-    "formula": "kubeconform",
-    "components": [
-      "ca-certificates",
-      "kubeconform"
-    ]
-  },
-  {
-    "id": "kubectl",
-    "command": "kubectl",
-    "version": "1.37.2",
-    "license": "Apache-2.0",
-    "source": "98bba0e23e7c6b6d48947b1c8ea27d454d37797402b9f874b78a397c83c7a0de",
-    "formula": "kubernetes-cli",
-    "components": [
-      "ca-certificates",
-      "kubernetes-cli"
     ]
   },
   {
@@ -1623,17 +1461,6 @@
     ]
   },
   {
-    "id": "mlr",
-    "command": "mlr",
-    "version": "6.22.0",
-    "license": "BSD-2-Clause",
-    "source": "a6fba59814a49821896be2096aab80eb4818eb26fd2bfce72a231623be38b246",
-    "formula": "miller",
-    "components": [
-      "miller"
-    ]
-  },
-  {
     "id": "mv",
     "command": "mv",
     "version": "9.12",
@@ -1642,19 +1469,6 @@
     "formula": "coreutils",
     "components": [
       "coreutils"
-    ]
-  },
-  {
-    "id": "ncdu",
-    "command": "ncdu",
-    "version": "2.9.2",
-    "license": "MIT",
-    "source": "e91135281cb66569f2ca4c0bac277246991e7e52524c0ca8cba3de5c8e81cec9",
-    "formula": "ncdu",
-    "components": [
-      "ncdu",
-      "ncurses",
-      "zstd"
     ]
   },
   {
@@ -1783,18 +1597,6 @@
     ]
   },
   {
-    "id": "pv",
-    "command": "pv",
-    "version": "1.12.7",
-    "license": "Artistic-2.0",
-    "source": "5326ed7ee95ef18039390c0b17891ac28985ac7c7a4235070fab767c1fe37bd8",
-    "formula": "pv",
-    "components": [
-      "gettext",
-      "pv"
-    ]
-  },
-  {
     "id": "pwd",
     "command": "pwd",
     "version": "9.12",
@@ -1842,18 +1644,6 @@
     ]
   },
   {
-    "id": "qsv",
-    "command": "qsv",
-    "version": "29.0.0",
-    "license": "MIT OR Unlicense",
-    "source": "0220154ed1ef58e0124f47cd96f9c6dfe00ab133f8a187c9eaec9e3258000693",
-    "formula": "qsv",
-    "components": [
-      "ca-certificates",
-      "qsv"
-    ]
-  },
-  {
     "id": "qt-faststart",
     "command": "qt-faststart",
     "version": "9.0.2",
@@ -1862,18 +1652,6 @@
     "formula": "ffmpeg",
     "components": [
       "ffmpeg"
-    ]
-  },
-  {
-    "id": "rclone",
-    "command": "rclone",
-    "version": "1.76.0",
-    "license": "MIT",
-    "source": "8cb7e5d576fe9a3aef8b1a0785e2ffc6c1953f8ed109f42000b0b86718f6628b",
-    "formula": "rclone",
-    "components": [
-      "ca-certificates",
-      "rclone"
     ]
   },
   {
@@ -1909,18 +1687,6 @@
     "components": [
       "ca-certificates",
       "restic"
-    ]
-  },
-  {
-    "id": "rev",
-    "command": "rev",
-    "version": "2.42.4",
-    "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-    "source": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-    "formula": "util-linux",
-    "components": [
-      "gettext",
-      "util-linux"
     ]
   },
   {
@@ -1994,13 +1760,13 @@
     "version": "10.6p2",
     "license": "SSH-OpenSSH",
     "source": "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b",
-    "formula": "openssh",
-    "components": [
-      "ca-certificates",
-      "ldns",
-      "openssh",
-      "openssl@4"
-    ],
+    "build": {
+      "recipe": "rsync-ssh",
+      "dependencies": [],
+      "staticBottles": [
+        "openssl@4"
+      ]
+    },
     "transportFor": [
       "rsync",
       "restic",
@@ -2542,569 +2308,6 @@
       "lz4",
       "xz",
       "zstd"
-    ]
-  },
-  {
-    "id": "uuidgen",
-    "command": "uuidgen",
-    "version": "2.42.4",
-    "license": "BSD-3-Clause AND BSD-4-Clause-UC AND GPL-2.0-only AND GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-or-later AND LicenseRef-Homebrew-public-domain",
-    "source": "fbd62a100ab7bb8746ba0661255c3c48185b1e9021507c624da01fbc696330ec",
-    "formula": "util-linux",
-    "components": [
-      "gettext",
-      "util-linux"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-base64",
-    "command": "base64",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-basename",
-    "command": "basename",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-cat",
-    "command": "cat",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-chmod",
-    "command": "chmod",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-cksum",
-    "command": "cksum",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-comm",
-    "command": "comm",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-cp",
-    "command": "cp",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-cut",
-    "command": "cut",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-date",
-    "command": "date",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-df",
-    "command": "df",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-dirname",
-    "command": "dirname",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-du",
-    "command": "du",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-echo",
-    "command": "echo",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-env",
-    "command": "env",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "ca-certificates",
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-expand",
-    "command": "expand",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-expr",
-    "command": "expr",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-false",
-    "command": "false",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-fmt",
-    "command": "fmt",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-fold",
-    "command": "fold",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-head",
-    "command": "head",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-join",
-    "command": "join",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-ln",
-    "command": "ln",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-ls",
-    "command": "ls",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-mkdir",
-    "command": "mkdir",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-mktemp",
-    "command": "mktemp",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-mv",
-    "command": "mv",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-nl",
-    "command": "nl",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-od",
-    "command": "od",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-paste",
-    "command": "paste",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-printf",
-    "command": "printf",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-pwd",
-    "command": "pwd",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-readlink",
-    "command": "readlink",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-rm",
-    "command": "rm",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-rmdir",
-    "command": "rmdir",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-seq",
-    "command": "seq",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-sleep",
-    "command": "sleep",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-sort",
-    "command": "sort",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-split",
-    "command": "split",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-stat",
-    "command": "stat",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-tail",
-    "command": "tail",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-tee",
-    "command": "tee",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-touch",
-    "command": "touch",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-tr",
-    "command": "tr",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-true",
-    "command": "true",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-truncate",
-    "command": "truncate",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-uname",
-    "command": "uname",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-unexpand",
-    "command": "unexpand",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-uniq",
-    "command": "uniq",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-wc",
-    "command": "wc",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
-    ]
-  },
-  {
-    "id": "uutils-coreutils-whoami",
-    "command": "whoami",
-    "version": "0.12.0",
-    "license": "MIT",
-    "source": "4fb327655cb4ffcbf2f16550cf9234079ffe839692f7aa1a6eda104af684e122",
-    "formula": "uutils-coreutils",
-    "components": [
-      "uutils-coreutils"
     ]
   },
   {

@@ -15,16 +15,17 @@ The verifier checks the accompanying recipes and legal notices, each archive, an
 
 The source editions also include Cargo crates and pinned Git sources, Go modules and runtime sources, and Cabal packages and GHC runtime sources used by the Haskell tools. The Cabal inventory identifies the package versions found in Pandoc and ShellCheck. [Cabal package inventory](distribution/build/Tools/haskell-sources.json)
 
-## Midnight Commander and zsh
+## Midnight Commander, zsh and OpenSSH
 
 Use an Apple silicon Mac with the Apple SDK and command-line build tools. Midnight Commander also needs CMake, Ninja, pkg-config, and gettext's build tools available on PATH. The exact package versions and build options are in the recipes. The Python builder accepts separate, empty working directories without spaces. It applies the two dated MC patches in the order recorded in the lock. It builds zsh from its upstream source.
 
 ```sh
 python3 rebuild.py mc --sources ./materials --work /tmp/shellcrate-build-mc
 python3 rebuild.py zsh --sources ./materials --work /tmp/shellcrate-build-zsh
+python3 rebuild.py rsync-ssh --sources ./materials --work /tmp/shellcrate-build-ssh
 ```
 
-The last line gives the resulting executable. Build logs are in the work directory under `.build/logs`. For just one of these builds, the verifier can limit extraction to its inputs.
+Each command prints the path to its executable. The OpenSSH client uses the included OpenSSL headers and static library. You can supply your own build with `--crypto-prefix`. To extract just the inputs for one program, pass its name to the verifier.
 
 ```sh
 python3 verify_sources.py --assets ~/Downloads/shellcrate-source-assets --for-build mc --extract ./mc-materials

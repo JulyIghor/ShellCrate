@@ -53,6 +53,10 @@ def build_terminal_source(recipe, directory, source, prefix, env, jobs, log, run
              '-Dtests=false', '-Dinstalled_tests=false', '-Dnls=disabled', '-Dintrospection=disabled',
              '-Ddocumentation=false', '-Dman-pages=disabled', '-Dsysprof=disabled', '-Dlibmount=disabled',
              '-Dselinux=disabled', '-Ddtrace=disabled', '-Dsystemtap=disabled'], source, env, log)
+        # The SDK ships libproc.h but labels its interfaces private. Select
+        # GLib's upstream descriptor loop in the generated build configuration.
+        config = build / 'config.h'
+        config.write_text(config.read_text().replace('#define HAVE_LIBPROC_H 1\n', '/* #undef HAVE_LIBPROC_H */\n'))
         run(['ninja', '-C', build, '-j', jobs, 'glib/libglib-2.0.a', 'gmodule/libgmodule-2.0.a',
              'subprojects/proxy-libintl/libintl.a'], source, env, log)
         (prefix / 'lib/pkgconfig').mkdir(parents=True)

@@ -70,7 +70,8 @@
       "launchPolicy": "curl",
       "name": "curl",
       "summary": "Transfer data with URLs, inspect HTTP responses, and test APIs.",
-      "restrictions": "Choose Outgoing Only for HTTP, HTTPS, SFTP, SCP, and passive FTP. This build includes HTTP/2 and HTTP/3. Active FTP also needs incoming access."
+      "restrictions": "Choose Outgoing Only for HTTP, HTTPS, SFTP, SCP, and passive FTP. This build includes HTTP/2 and HTTP/3. Active FTP also needs incoming access.",
+      "category": "Downloads"
     },
     {
       "id": "wget",
@@ -85,7 +86,8 @@
       "launchPolicy": "wget",
       "name": "GNU Wget",
       "summary": "Download files and mirror websites from your terminal.",
-      "restrictions": "Networking starts Offline. Outgoing Only supports HTTP, HTTPS, and passive FTP. Active FTP also requires Incoming access. Configuration files, command-style settings, background mode, and external password helpers are disabled."
+      "restrictions": "Networking starts Offline. Outgoing Only supports HTTP, HTTPS, and passive FTP. Active FTP also requires Incoming access. Configuration files, command-style settings, background mode, and external password helpers are disabled.",
+      "category": "Downloads"
     },
     {
       "id": "rsync",
@@ -117,7 +119,9 @@
       "name": "OpenSSH",
       "xpcServices": [
         "OutgoingWorker"
-      ]
+      ],
+      "sourceBuild": true,
+      "reason": "Use the portable descriptor and program-name implementations for App Store distribution."
     },
     {
       "id": "mc",
@@ -350,21 +354,6 @@
       "name": "cmp",
       "variant": "GNU diffutils",
       "summary": "Compare two files byte by byte.",
-      "category": "Text & Search",
-      "symbol": "text.magnifyingglass",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
-      "id": "column",
-      "formula": "util-linux",
-      "binary": "bin/column",
-      "command": "column",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "column",
-      "variant": "util-linux",
-      "summary": "Arrange text into columns.",
       "category": "Text & Search",
       "symbol": "text.magnifyingglass",
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
@@ -743,21 +732,6 @@
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
     },
     {
-      "id": "hexdump",
-      "formula": "util-linux",
-      "binary": "bin/hexdump",
-      "command": "hexdump",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "hexdump",
-      "variant": "util-linux",
-      "summary": "Inspect data as hexadecimal bytes.",
-      "category": "Data & Formats",
-      "symbol": "curlybraces",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
       "id": "iconv",
       "formula": "libiconv",
       "binary": "bin/iconv",
@@ -980,21 +954,6 @@
       "summary": "Read the target of a symbolic link.",
       "category": "Files & Folders",
       "symbol": "folder",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
-      "id": "rev",
-      "formula": "util-linux",
-      "binary": "bin/rev",
-      "command": "rev",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "rev",
-      "variant": "util-linux",
-      "summary": "Reverse the characters on each line.",
-      "category": "Text & Search",
-      "symbol": "text.magnifyingglass",
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
     },
     {
@@ -1298,21 +1257,6 @@
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
     },
     {
-      "id": "uuidgen",
-      "formula": "util-linux",
-      "binary": "bin/uuidgen",
-      "command": "uuidgen",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "uuidgen",
-      "variant": "util-linux",
-      "summary": "Generate a UUID.",
-      "category": "Data & Formats",
-      "symbol": "curlybraces",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
       "id": "wc",
       "formula": "coreutils",
       "binary": "bin/gwc",
@@ -1609,18 +1553,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
-      "id": "dasel",
-      "formula": "dasel",
-      "binary": "bin/dasel",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "dasel",
-      "category": "Data & Formats",
-      "summary": "JSON, YAML, TOML, XML, and CSV query and modification tool",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
       "id": "difft",
       "formula": "difftastic",
       "binary": "bin/difft",
@@ -1694,52 +1626,6 @@
       "launchPolicy": "interactive"
     },
     {
-      "id": "duckdb",
-      "formula": "duckdb",
-      "binary": "bin/duckdb",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "duckdb",
-      "category": "Data & Formats",
-      "summary": "Embeddable SQL OLAP Database Management System",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "noticeSource": {
-        "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-        "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-        "version": "2.0.0"
-      }
-    },
-    {
-      "id": "duckdb-cli",
-      "formula": "duckdb",
-      "binary": "bin/duckdb_cli",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "duckdb_cli",
-      "category": "Data & Formats",
-      "summary": "Embeddable SQL OLAP Database Management System",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "noticeSource": {
-        "url": "https://github.com/duckdb/duckdb/archive/d54cbbe3df17e8e5ce68312f483b4155836112aa.tar.gz",
-        "sha256": "93e3d1f9c84b6ec3493237d21565c01c2c19b9862e54e5552d3d7999ccc3bbb4",
-        "version": "2.0.0"
-      }
-    },
-    {
-      "id": "duf",
-      "formula": "duf",
-      "binary": "bin/duf",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "duf",
-      "category": "Files & Folders",
-      "summary": "Disk Usage/Free Utility - a better 'df' alternative",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
       "id": "dust",
       "formula": "dust",
       "binary": "bin/dust",
@@ -1761,18 +1647,6 @@
       "name": "eza",
       "category": "Files & Folders",
       "summary": "Modern, maintained replacement for ls",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "fclones",
-      "formula": "fclones",
-      "binary": "bin/fclones",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "fclones",
-      "category": "Files & Folders",
-      "summary": "Efficient Duplicate File Finder",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
@@ -1857,49 +1731,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
-      "id": "gh",
-      "formula": "gh",
-      "binary": "bin/gh",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "gh",
-      "category": "Networking",
-      "summary": "GitHub command-line tool",
-      "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder."
-    },
-    {
-      "id": "delta",
-      "formula": "git-delta",
-      "binary": "bin/delta",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "delta",
-      "category": "Networking",
-      "summary": "Syntax-highlighting pager for git and diff output",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "glab",
-      "formula": "glab",
-      "binary": "bin/glab",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "glab",
-      "category": "Networking",
-      "summary": "Open-source GitLab command-line tool",
-      "restrictions": "Repository commands use bundled Git. Choose Outgoing Only for HTTPS clones and API requests. Grant write access to the checkout folder.",
-      "noticeSource": {
-        "url": "https://gitlab.com/gitlab-org/cli/-/archive/9b430a11f95ec78d87f19be071d1c381d8803630/cli-9b430a11f95ec78d87f19be071d1c381d8803630.tar.gz",
-        "sha256": "fb0d1f5c81928e90ad5071c32cd05beb7b34df7521fc9329c774fc8584c1e174",
-        "version": "1.130.0"
-      }
-    },
-    {
       "id": "grex",
       "formula": "grex",
       "binary": "bin/grex",
@@ -1910,19 +1741,6 @@
       "category": "Text & Search",
       "summary": "Command-line tool for generating regular expressions",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "gron",
-      "formula": "gron",
-      "binary": "bin/gron",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "gron",
-      "category": "Data & Formats",
-      "summary": "Make JSON greppable",
-      "restrictions": "Networking starts Offline. Outgoing access enables HTTP and HTTPS inputs. Files require folder access."
     },
     {
       "id": "grpcurl",
@@ -1936,24 +1754,6 @@
       "category": "Networking",
       "summary": "Like cURL, but for gRPC",
       "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "helm",
-      "formula": "helm",
-      "binary": "bin/helm",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "helm",
-      "category": "Networking",
-      "summary": "Kubernetes package manager",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "noticeSource": {
-        "url": "https://github.com/helm/helm/archive/8346aaa55e7161f7c547212d0a87f01367976727.tar.gz",
-        "sha256": "a8925a161c568522f6f4ca778446c06152e968c31e7f64bab8423de03f2e6cba",
-        "version": "4.3.2"
-      }
     },
     {
       "id": "hexedit",
@@ -2003,18 +1803,6 @@
       "name": "hurlfmt",
       "category": "Networking",
       "summary": "Run and Test HTTP Requests with plain text and curl",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "hyperfine",
-      "formula": "hyperfine",
-      "binary": "bin/hyperfine",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "hyperfine",
-      "category": "Developer Tools",
-      "summary": "Command-line benchmarking tool",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
@@ -2100,40 +1888,6 @@
       "category": "Utilities",
       "summary": "Super fast CLI tool to decode and encode JWTs built in Rust",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "kubeconform",
-      "formula": "kubeconform",
-      "binary": "bin/kubeconform",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "kubeconform",
-      "category": "Networking",
-      "summary": "FAST Kubernetes manifests validator, with support for Custom Resources!",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "kubectl",
-      "formula": "kubernetes-cli",
-      "binary": "bin/kubectl",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker",
-        "IncomingWorker",
-        "BidirectionalWorker"
-      ],
-      "name": "kubectl",
-      "category": "Networking",
-      "summary": "Kubernetes command-line interface",
-      "restrictions": "Grant access to your kubeconfig folder. Select a file with --kubeconfig or KUBECONFIG. Cluster connections need outgoing access. Use sourced Terminal Setup for interactive exec and attach.",
-      "noticeSource": {
-        "url": "https://github.com/kubernetes/kubernetes/archive/c50e5395f1ae2d4a2c05f28fdcc38c0916cc1a32.tar.gz",
-        "sha256": "98bba0e23e7c6b6d48947b1c8ea27d454d37797402b9f874b78a397c83c7a0de",
-        "version": "1.37.2"
-      },
-      "launchPolicy": "kubectl"
     },
     {
       "id": "kustomize",
@@ -2305,18 +2059,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
-      "id": "mlr",
-      "formula": "miller",
-      "binary": "bin/mlr",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "mlr",
-      "category": "Data & Formats",
-      "summary": "Like sed, awk, cut, join & sort for name-indexed data such as CSV",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
       "id": "minisign",
       "formula": "minisign",
       "binary": "bin/minisign",
@@ -2415,18 +2157,6 @@
       "restrictions": "Networking starts Offline. This is the current Datadog CLI named pup, not the older HTML selector. API requests require Outgoing Only and the user's Datadog credentials."
     },
     {
-      "id": "pv",
-      "formula": "pv",
-      "binary": "bin/pv",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "pv",
-      "category": "Files & Folders",
-      "summary": "Monitor data's progress through a pipe",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
       "id": "qpdf",
       "formula": "qpdf",
       "binary": "bin/qpdf",
@@ -2473,34 +2203,6 @@
       "category": "Documents & Media",
       "summary": "QR Code generation",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "qsv",
-      "formula": "qsv",
-      "binary": "bin/qsv",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "qsv",
-      "category": "Data & Formats",
-      "summary": "Ultra-fast CSV data-wrangling toolkit",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "rclone",
-      "formula": "rclone",
-      "binary": "bin/rclone",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker",
-        "IncomingWorker",
-        "BidirectionalWorker"
-      ],
-      "name": "rclone",
-      "category": "Networking",
-      "summary": "Rsync for cloud storage",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
       "id": "rdfind",
@@ -2887,726 +2589,6 @@
       "category": "Files & Folders",
       "summary": "Extract files from InstallShield cabinet files",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "uutils-coreutils-base64",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-base64",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "base64",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "base64",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-basename",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-basename",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "basename",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "basename",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-cat",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-cat",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "cat",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "cat",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-chmod",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-chmod",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "chmod",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "chmod",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-cksum",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-cksum",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "cksum",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "cksum",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-comm",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-comm",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "comm",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "comm",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-cp",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-cp",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "cp",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "cp",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-cut",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-cut",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "cut",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "cut",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-date",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-date",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "date",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "date",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-df",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-df",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "df",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "df",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-dirname",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-dirname",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "dirname",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "dirname",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-du",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-du",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "du",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "du",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-echo",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-echo",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "echo",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "echo",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-env",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-env",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker",
-        "IncomingWorker",
-        "BidirectionalWorker"
-      ],
-      "name": "env",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-      "command": "env",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-expand",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-expand",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "expand",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "expand",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-expr",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-expr",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "expr",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "expr",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-false",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-false",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "false",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "false",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-fmt",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-fmt",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "fmt",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "fmt",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-fold",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-fold",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "fold",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "fold",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-head",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-head",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "head",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "head",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-join",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-join",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "join",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "join",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-ln",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-ln",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "ln",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "ln",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-ls",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-ls",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "ls",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "ls",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-mkdir",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-mkdir",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "mkdir",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "mkdir",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-mktemp",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-mktemp",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "mktemp",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "mktemp",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-mv",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-mv",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "mv",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "mv",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-nl",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-nl",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "nl",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "nl",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-od",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-od",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "od",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "od",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-paste",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-paste",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "paste",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "paste",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-printf",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-printf",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "printf",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "printf",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-pwd",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-pwd",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "pwd",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "pwd",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-readlink",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-readlink",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "readlink",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "readlink",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-rm",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-rm",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "rm",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "rm",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-rmdir",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-rmdir",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "rmdir",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "rmdir",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-seq",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-seq",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "seq",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "seq",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-sleep",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-sleep",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "sleep",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "sleep",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-sort",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-sort",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "sort",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "sort",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-split",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-split",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "split",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "split",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-stat",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-stat",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "stat",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "stat",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-tail",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-tail",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "tail",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "tail",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-tee",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-tee",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "tee",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "tee",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-touch",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-touch",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "touch",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "touch",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-tr",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-tr",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "tr",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "tr",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-true",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-true",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "true",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "true",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-truncate",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-truncate",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "truncate",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "truncate",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-uname",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-uname",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "uname",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "uname",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-unexpand",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-unexpand",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "unexpand",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "unexpand",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-uniq",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-uniq",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "uniq",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "uniq",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-wc",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-wc",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "wc",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "wc",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "uutils-coreutils-whoami",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-whoami",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "whoami",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
-      "command": "whoami",
-      "variant": "uutils (Rust)"
-    },
-    {
-      "id": "coreutils",
-      "formula": "uutils-coreutils",
-      "binary": "bin/uu-coreutils",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker",
-        "IncomingWorker",
-        "BidirectionalWorker"
-      ],
-      "name": "coreutils",
-      "category": "Utilities",
-      "summary": "Cross-platform Rust rewrite of the GNU coreutils",
-      "restrictions": "Child commands inherit this invocation's folder and network permissions. Managed commands follow the selected call mode. Networking starts Offline.",
-      "command": "coreutils",
-      "variant": "uutils (Rust)"
     },
     {
       "id": "uutils-diffutils-diffutils",
@@ -4021,19 +3003,6 @@
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
-      "id": "ncdu",
-      "formula": "ncdu",
-      "binary": "bin/ncdu",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "ncdu",
-      "category": "Files & Folders",
-      "summary": "NCurses Disk Usage",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode. Interactive use requires sourced terminal setup. Batch and stream modes remain available.",
-      "launchPolicy": "interactive"
-    },
-    {
       "id": "git-client",
       "formula": "git",
       "binary": "bin/git",
@@ -4066,8 +3035,6 @@
       "binary": "libexec/git-core/git-remote-https",
       "command": "git-remote-https",
       "transportFor": [
-        "gh",
-        "glab",
         "git-client"
       ],
       "xpcServices": [
@@ -4080,6 +3047,36 @@
           "share/man/man1/git.1"
         ]
       }
+    },
+    {
+      "id": "aria2c",
+      "formula": "aria2",
+      "binary": "bin/aria2c",
+      "xpcServices": [
+        "OfflineWorker",
+        "OutgoingWorker",
+        "IncomingWorker",
+        "BidirectionalWorker"
+      ],
+      "name": "aria2",
+      "category": "Downloads",
+      "symbol": "arrow.down.circle",
+      "summary": "Resume downloads, fetch from multiple mirrors, and verify Metalink checksums.",
+      "restrictions": "Use Outgoing Only for web downloads and a writable destination folder. Peer transfers can use Outgoing + Incoming. ShellCrate runs aria2 in the foreground. External event hooks are unavailable."
+    },
+    {
+      "id": "axel",
+      "formula": "axel",
+      "binary": "bin/axel",
+      "xpcServices": [
+        "OfflineWorker",
+        "OutgoingWorker"
+      ],
+      "name": "Axel",
+      "category": "Downloads",
+      "symbol": "arrow.down.circle",
+      "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
+      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download."
     }
   ]
 }

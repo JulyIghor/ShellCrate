@@ -6,10 +6,12 @@ from pathlib import Path
 import plistlib
 import re
 import shutil
+import stat
 import subprocess
 import hashlib
 from package_metadata import POLICIES, locked_configuration, validate_argument_prefix
 from precompiled_tools import embedded_signing_identifier, valid_signing_identifier
+from public_api import check_imports, public_system_library
 
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / 'Tools/index.json'
@@ -36,7 +38,8 @@ def load_index(path=INDEX):
             raise ValueError('Invalid or duplicate tool identifier')
         ids.add(name)
         paths = tool['libraries']
-        if len(paths) != len(set(paths)) or any(not re.fullmatch(r'lib/lib[A-Za-z0-9_.-]+\.dylib', p) for p in paths):
+        modules = {'lib/legacy.dylib'} if tool.get('homebrewFormula') == 'aria2' else set()
+        if len(paths) != len(set(paths)) or any(p not in modules and not re.fullmatch(r'lib/lib[A-Za-z0-9_.-]+\.dylib', p) for p in paths):
             raise ValueError('Tool libraries must be unique files in the private lib folder')
         if tool['commandDependencies']:
             raise ValueError('Automatic command dependencies are not enabled in this build')
@@ -77,10 +80,12 @@ def load_index(path=INDEX):
         else:
             from source_tools import RECIPES, source_patches, upstream_patches
             recipe = tool['sourceBuild']
-            if recipe.get('recipe') != policy or policy not in RECIPES or paths:
+            expected_recipe = 'rsync-ssh' if name == 'rsync-ssh' else policy
+            if recipe.get('recipe') != expected_recipe or expected_recipe not in RECIPES or paths:
                 raise ValueError('Unsupported source build recipe')
             static_bottles = recipe.get('staticBottles', [])
-            if static_bottles and (policy != 'mc' or static_bottles != ['libssh2', 'openssl@4'] or not set(static_bottles) <= bottles.keys()):
+            expected_bottles = {'mc': ['libssh2', 'openssl@4'], 'rsync-ssh': ['openssl@4']}.get(expected_recipe, [])
+            if static_bottles != expected_bottles or not set(static_bottles) <= bottles.keys():
                 raise ValueError('Unsupported static bottle inputs')
             dependencies = {entry['id'] for entry in index.get('buildDependencies', [])}
             if not set(recipe.get('dependencies', [])) <= dependencies:
@@ -257,13 +262,24 @@ def check_binary(binary, install_name=None, private_libraries=(), private_rpath=
             raise ValueError('Library identity is missing in ' + str(binary))
     for line in dependencies:
         dependency = line.strip().split(' (')[0]
-        if dependency.startswith(('/usr/lib/', '/System/Library/')) and '..' not in Path(dependency).parts:
+        if dependency.startswith('/') and public_system_library(dependency):
             continue
         if rpaths and dependency in {'@rpath/' + name for name in private_libraries}:
             continue
         if dependency in {path + '/' + name for path in safe_rpaths if path for name in private_libraries}:
             continue
         raise ValueError('Unbundled or unsafe library dependency in ' + str(binary) + ' - ' + dependency)
+    check_imports(binary)
+
+
+def check_private_library(binary, names):
+    if binary.name == 'legacy.dylib':
+        # OpenSSL providers are MH_BUNDLE plug-ins and have no LC_ID_DYLIB.
+        if not re.search(r'\bBUNDLE\b', output('/usr/bin/otool', '-hv', str(binary))):
+            raise ValueError('The OpenSSL legacy provider must be a Mach-O bundle')
+        check_binary(binary, private_libraries=names, private_rpath='@loader_path')
+    else:
+        check_binary(binary, '@rpath/' + binary.name, names, '@loader_path')
 
 
 def check_tool(tool, build=BUILD):
@@ -271,15 +287,28 @@ def check_tool(tool, build=BUILD):
     expected = {tool['executable'], *tool['libraries'], *resource_metadata(tool)}
     if not directory.is_dir() or directory.is_symlink():
         raise ValueError('Missing private tool build folder ' + str(directory))
-    actual = {str(p.relative_to(directory)) for p in directory.rglob('*') if p.is_file() or p.is_symlink()}
+    actual = set()
+    for path in directory.rglob('*'):
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            continue  # Any missing manifest entry still fails the comparison below.
+        if stat.S_ISDIR(mode):
+            continue
+        # Finder writes view settings even while Xcode is preparing a package.
+        # The embedder copies only the executable, libraries and resources in the manifest.
+        if path.name == '.DS_Store' and stat.S_ISREG(mode) and not mode & 0o111:
+            continue
+        actual.add(str(path.relative_to(directory)))
     if actual != expected:
-        raise ValueError('Unindexed or missing tool files in ' + str(directory))
+        raise ValueError(f'Unindexed or missing tool files in {directory}. '
+                         f'Missing {sorted(expected - actual)!r}. Unexpected {sorted(actual - expected)!r}.')
     check_resources(tool, directory)
     names = [Path(p).name for p in tool['libraries']]
     check_binary(directory / tool['executable'], private_libraries=names,
                  private_rpath=('@executable_path/../lib', '@loader_path/../lib'))
     for library in tool['libraries']:
-        check_binary(directory / library, '@rpath/' + Path(library).name, names, '@loader_path')
+        check_private_library(directory / library, names)
         if hashlib.sha256((directory / library).read_bytes()).hexdigest() != artifact_metadata(tool)['librarySHA256'][library]:
             raise ValueError('Private library differs from its pinned upstream input')
     executable = directory / tool['executable']
