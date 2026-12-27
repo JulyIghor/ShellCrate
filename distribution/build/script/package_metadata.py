@@ -18,6 +18,12 @@ def relative_path(value):
     return bool(value) and not path.is_absolute() and '..' not in path.parts and str(path) == value
 
 
+def bottle_executable(value):
+    # Some formulas install a shell wrapper in bin and the Mach-O directly in libexec.
+    return (isinstance(value, str) and relative_path(value)
+            and re.fullmatch(r'(?:bin|libexec(?:/bin|/git-core)?)/[A-Za-z0-9._+-]+', value) is not None)
+
+
 def pinned_archive(value):
     return (isinstance(value, dict) and isinstance(value.get('url'), str)
             and value['url'].startswith('https://')
@@ -108,6 +114,10 @@ def license_expression(value):
     raise ValueError('Missing or unsupported Homebrew license expression')
 
 
+LIBARCHIVE_COMMANDS = ('bsdtar', 'bsdcpio', 'bsdunzip', 'bsdcat')
+ARCHIVE_RECIPES = {'7zz': '7zz', **dict.fromkeys(LIBARCHIVE_COMMANDS, 'libarchive')}
+
+
 def catalog_record(entry, formula, previous=None):
     version = formula['versions']['stable']
     if not isinstance(version, str) or not version:
@@ -126,7 +136,10 @@ def catalog_record(entry, formula, previous=None):
         if not same_release or 'sourceBuild' not in tool:
             raise ValueError('Update the reviewed source recipe for ' + entry['id'] + ' before changing its release')
         source = formula['urls']['stable']
-        if source.get('checksum') != tool['sha256']:
+        # 7-Zip publishes a separate source tarball with the release. Pin the
+        # release archive independently of GitHub's auto-generated tag archive.
+        checksum = tool['homebrewRelease']['sourceSHA256'] if entry['id'] == '7zz' else tool['sha256']
+        if source.get('checksum') != checksum:
             raise ValueError('Source exception differs from the Homebrew release ' + entry['id'])
         tool['homebrewRelease'] = {'version': version, 'sourceSHA256': source['checksum'],
                                   'formulaRevision': formula['tap_git_head']}

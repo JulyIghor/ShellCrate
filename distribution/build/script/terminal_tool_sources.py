@@ -39,7 +39,10 @@ def build_terminal_source(recipe, directory, source, prefix, env, jobs, log, run
         build = directory / 'meson'
         meson = [sys.executable, str(BUILD / 'meson/source/meson.py')]
         shutil.copytree(BUILD / 'gvdb/source', source / 'subprojects/gvdb', dirs_exist_ok=True)
-        shutil.copytree(BUILD / 'proxy-libintl/source', source / 'subprojects/proxy-libintl', dirs_exist_ok=True)
+        # GLib's wrap chooses the subdirectory name. Supply our separately
+        # pinned static stub there and keep Meson in no-download mode.
+        intl = Path('subprojects/proxy-libintl-0.5')
+        shutil.copytree(BUILD / 'proxy-libintl/source', source / intl)
         # GObject is configured by upstream Meson but is not linked or shipped.
         # Its configure-time libffi dependency comes from the macOS SDK.
         system_pc = directory / 'sdk-pkgconfig'
@@ -58,14 +61,14 @@ def build_terminal_source(recipe, directory, source, prefix, env, jobs, log, run
         config = build / 'config.h'
         config.write_text(config.read_text().replace('#define HAVE_LIBPROC_H 1\n', '/* #undef HAVE_LIBPROC_H */\n'))
         run(['ninja', '-C', build, '-j', jobs, 'glib/libglib-2.0.a', 'gmodule/libgmodule-2.0.a',
-             'subprojects/proxy-libintl/libintl.a'], source, env, log)
+             intl / 'libintl.a'], source, env, log)
         (prefix / 'lib/pkgconfig').mkdir(parents=True)
         (prefix / 'lib/glib-2.0/include').mkdir(parents=True)
         (prefix / 'include/glib-2.0/glib').mkdir(parents=True)
         for name in ['glib', 'gmodule']:
             shutil.copy2(build / name / ('lib' + name + '-2.0.a'), prefix / 'lib')
-        shutil.copy2(build / 'subprojects/proxy-libintl/libintl.a', prefix / 'lib')
-        shutil.copy2(source / 'subprojects/proxy-libintl/libintl.h', prefix / 'include')
+        shutil.copy2(build / intl / 'libintl.a', prefix / 'lib')
+        shutil.copy2(source / intl / 'libintl.h', prefix / 'include')
         for header in (source / 'glib').rglob('*.h'):
             target = prefix / 'include/glib-2.0/glib' / header.relative_to(source / 'glib')
             target.parent.mkdir(parents=True, exist_ok=True)

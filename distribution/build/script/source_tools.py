@@ -13,10 +13,11 @@ import tarfile
 import time
 
 from precompiled_tools import fetch, program_digest
+from package_metadata import LIBARCHIVE_COMMANDS
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / '.build'
-RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh'}
+RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh', '7zz', 'libarchive'}
 DEPENDENCY_RECIPES = {'openssl', 'pcre2', 'meson', 'glib', 'gvdb', 'proxy-libintl', 'slang'}
 
 
@@ -31,19 +32,25 @@ def digest(path):
 
 def source_patches(entry):
     patches = entry.get('sourceBuild', {}).get('patches', [])
-    approved = {'Tools/mc/patches/0001-relocatable-data.patch', 'Tools/mc/patches/0002-sftp-configured-home.patch'}
+    recipe = entry.get('sourceBuild', {}).get('recipe')
+    approved = {
+        'mc': {'Tools/mc/patches/0001-relocatable-data.patch', 'Tools/mc/patches/0002-sftp-configured-home.patch'},
+        '7zz': {'Tools/archive/patches/7zz-remove-legacy-zip-and-rar2.patch'},
+        'libarchive': {'Tools/archive/patches/libarchive-remove-legacy-zip.patch'},
+    }.get(recipe, set())
     if not isinstance(patches, list) or len(patches) > len(approved):
         raise ValueError('Invalid source patch inventory')
     result = []
     for record in patches:
-        if (entry.get('sourceBuild', {}).get('recipe') != 'mc' or not isinstance(record, dict)
-                or record.get('path') not in approved):
-            raise ValueError('Unreviewed Midnight Commander source patch')
+        if not isinstance(record, dict) or record.get('path') not in approved:
+            raise ValueError('Unreviewed source patch')
         approved.remove(record['path'])
         path = ROOT / record['path']
         if not path.is_file() or path.is_symlink() or digest(path) != record.get('sha256'):
             raise ValueError('Source patch checksum mismatch')
         result.append(path)
+    if recipe in {'7zz', 'libarchive'} and approved:
+        raise ValueError('Missing required archive patch')
     return result
 
 
@@ -139,6 +146,44 @@ def run(arguments, directory, env, log):
     subprocess.run(list(map(str, arguments)), cwd=directory, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
 
 
+def prepare_7zip_patch(source, patch):
+    # The release tarball mixes CRLF and LF and marks some inputs read-only.
+    # Normalize only the reviewed patch targets in the private build copy.
+    for name in re.findall(r'^--- a/(.+)$', patch.read_text(), re.M):
+        target = source / name
+        if not target.resolve().is_relative_to(source.resolve()) or target.is_symlink():
+            raise ValueError('Invalid 7-Zip patch path')
+        data = target.read_bytes()
+        target.chmod(0o644)
+        target.write_bytes(data.replace(b'\r\n', b'\n'))
+
+
+def build_libarchive(directory, source, bottles, env, jobs, log):
+    from homebrew_tools import unpack
+    # Expose only these static compression libraries and the system SDK.
+    static = directory / 'static'
+    static.mkdir()
+    headers = []
+    for name, library in [('lz4', 'liblz4.a'), ('xz', 'liblzma.a'), ('zstd', 'libzstd.a')]:
+        root = unpack(bottles[name])
+        (static / library).symlink_to(root / 'lib' / library)
+        headers.append('-I' + str(root / 'include'))
+    env = dict(env, PATH='/usr/bin:/bin:/usr/sbin:/sbin', CPPFLAGS=' '.join(headers),
+               LDFLAGS=env['LDFLAGS'] + ' -L' + str(static))
+    # Document-source extraction intentionally strips executable bits.
+    run(['/bin/sh', './configure', '--disable-shared', '--enable-static', '--disable-dependency-tracking',
+         '--without-openssl', '--without-nettle', '--without-mbedtls', '--without-xml2'], source, env, log)
+    # The pinned distribution contains generated makefiles. Extraction order
+    # must not trigger regeneration using an unpinned copy of Autotools.
+    run(['/usr/bin/make', '-j' + jobs, '-o', 'Makefile.in', '-o', 'configure', '-o', 'aclocal.m4',
+         '-o', 'config.h.in', *LIBARCHIVE_COMMANDS], source, env, log)
+    config = (source / 'config.h').read_text()
+    for feature in ('HAVE_LIBLZMA', 'HAVE_LIBLZ4', 'HAVE_LIBZSTD'):
+        if '#define ' + feature + ' 1' not in config:
+            raise ValueError('Missing compression library in libarchive build: ' + feature)
+    return ['source/' + name for name in LIBARCHIVE_COMMANDS]
+
+
 def build(entry, dependencies=(), bottles=None):
     name = entry['id']
     recipe = entry.get('sourceBuild', {}).get('recipe', name)
@@ -177,8 +222,17 @@ def build(entry, dependencies=(), bottles=None):
         for patch in upstream_patches(entry, download=True):
             run(['/usr/bin/patch', '-p0', '-F0', '--batch', '--forward', '-i', patch], source, env, log)
         for patch in patches:
+            if recipe == '7zz':
+                prepare_7zip_patch(source, patch)
             run(['/usr/bin/patch', '-p1', '-F0', '--batch', '--forward', '-i', patch], source, env, log)
-        if recipe == 'openssl':
+        if recipe == '7zz':
+            bundle = 'CPP/7zip/Bundles/Alone2'
+            run(['/usr/bin/make', '-j' + jobs, '-f', '../../cmpl_mac_arm64.mak',
+                 'MY_ARCH=' + env['LDFLAGS']], source / bundle, env, log)
+            outputs = ['source/' + bundle + '/b/m_arm64/7zz']
+        elif recipe == 'libarchive':
+            outputs = build_libarchive(directory, source, bottles, env, jobs, log)
+        elif recipe == 'openssl':
             run(['./Configure', 'darwin64-arm64-cc', 'no-shared', 'no-module', 'no-engine', 'no-tests',
                  '--prefix=' + str(prefix), '--openssldir=/etc/ssl', '-mmacosx-version-min=14.0'], source, env, log)
             run(['/usr/bin/make', '-j' + jobs, 'build_libs'], source, env, log)
@@ -250,7 +304,13 @@ def build(entry, dependencies=(), bottles=None):
                 env['LIBSSH_LIBS'] = f'-L{static} -lssh2 -lcrypto -lz -framework Security -framework CoreFoundation'
             outputs = build_terminal_source(recipe, directory, source, prefix, env, jobs, log, run)
     receipt = {'fingerprint': fingerprint, 'outputs': {path: digest(directory / path) for path in outputs}}
-    if recipe in RECIPES:
+    if recipe == 'libarchive':
+        receipt['artifacts'] = {}
+        for path in outputs:
+            receipt['artifacts'][Path(path).name] = {
+                'executableSHA256': receipt['outputs'][path], 'programSHA256': program_digest(directory / path),
+                'builtAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    elif recipe in RECIPES:
         binary = directory / outputs[0]
         receipt['artifact'] = {'executableSHA256': digest(binary), 'programSHA256': program_digest(binary),
                                'builtAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
@@ -270,5 +330,12 @@ def build_sources(index):
         _, receipts[entry['id']] = build(entry, [receipts[name] for name in entry.get('dependencies', [])])
     for tool in index['tools']:
         if 'sourceBuild' in tool:
-            directory, receipt = build(tool, [receipts[name] for name in tool['sourceBuild']['dependencies']], index.get('homebrewBottles', {}))
-            yield tool, directory / receipt['executable'], receipt['artifact']
+            # Share a build receipt across the four executables. The fingerprint
+            # still validates all source inputs, patches and static library pins.
+            shared = tool['sourceBuild']['recipe'] == 'libarchive'
+            entry = dict(tool, id='libarchive') if shared else tool
+            directory, receipt = build(entry, [receipts[name] for name in tool['sourceBuild']['dependencies']], index.get('homebrewBottles', {}))
+            if shared:
+                yield tool, directory / 'source' / tool['id'], receipt['artifacts'][tool['id']]
+            else:
+                yield tool, directory / receipt['executable'], receipt['artifact']

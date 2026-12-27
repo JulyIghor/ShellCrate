@@ -1,9 +1,9 @@
 class Sqlite < Formula
   desc "Command-line interface for SQLite"
   homepage "https://sqlite.org/index.html"
-  url "https://www.sqlite.org/2026/sqlite-autoconf-3540100.tar.gz"
-  version "3.54.1"
-  sha256 "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e"
+  url "https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz"
+  version "3.55.0"
+  sha256 "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
   license "blessing"
   compatibility_version 1
 
@@ -28,6 +28,9 @@ class Sqlite < Formula
   deny_network_access!
 
   def install
+    # Remove unused zlib linkage from libsqlite
+    ENV.append "LDFLAGS", "-Wl,-dead_strip_dylibs" if OS.mac?
+
     # Default value of MAX_VARIABLE_NUMBER is 999 which is too low for many
     # applications. Set to 250000 (Same value used in Debian and Ubuntu).
     ENV.append "CPPFLAGS", %w[
@@ -48,6 +51,7 @@ class Sqlite < Formula
     ].join(" ")
 
     args = [
+      "--disable-static-shell",
       "--enable-readline",
       "--disable-editline",
       "--enable-session",

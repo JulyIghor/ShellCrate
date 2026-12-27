@@ -8,10 +8,13 @@ Each source archive contains its upstream licensing terms. The accompanying noti
 
 The source editions retain the original documentation sources. The 7-Zip manual comes from the matching macOS release and is included as editable HTML with its upstream license. [7-Zip manual sources](distribution/manuals/7zz)
 
-- Midnight Commander carries the GNU GPL. The two ShellCrate patches include the dates and descriptions of the changes. The source edition includes the library sources, build recipes, and the inputs needed to relink the executable with modified libraries. [Patches](distribution/build/Tools/mc/patches) and [rebuild instructions](BUILDING.md)
-- The included FFmpeg recipe enables GPL and version 3 features. 7-Zip includes LGPL code and components with additional terms, including the unRAR restriction. Read the notices for the version you received. [FFmpeg licensing](https://ffmpeg.org/legal.html) and [7-Zip licensing](https://www.7-zip.org/license.txt)
-- The Mozilla-derived certificate bundle ships as editable PEM data. The source edition includes the distributed PEM, upstream input, and Homebrew's recipe. [Distributed certificate data](distribution/data/cacert.pem) and [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/)
-- libvterm retains its MIT license. Homebrew's formula collection retains its BSD 2-Clause license. Files included by an upstream patch or formula can carry their own copyright notices and terms. [libvterm license](distribution/licenses/libvterm.txt) and [Homebrew license](distribution/homebrew/LICENSE.txt)
+Midnight Commander is distributed under the GNU GPL. The [Midnight Commander patches](distribution/build/Tools/mc/patches) and [archive patches](distribution/build/Tools/archive/patches) include the dates and descriptions of ShellCrate's changes. The source edition includes the library sources, recipes and link inputs used to [rebuild the programs with modified libraries](BUILDING.md).
+
+7-Zip is primarily licensed under the GNU LGPL, with BSD licenses and the unRAR restriction applying to parts of the code. The [7-Zip distribution terms](distribution/manuals/7zz/License.txt) and the source license texts are included in this edition. The libarchive commands carry the BSD 2-Clause license and additional notices for their bundled libraries. The [FFmpeg recipe](distribution/homebrew/Formula/f/ffmpeg.rb) enables GPL and version 3 features. [FFmpeg licensing](https://ffmpeg.org/legal.html)
+
+The Mozilla-derived certificate bundle ships as [editable PEM data](distribution/data/cacert.pem) under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/). The source edition includes the distributed PEM, upstream input and Homebrew's recipe.
+
+libvterm retains its [MIT license](distribution/licenses/libvterm.txt). Homebrew's formula collection retains its [BSD 2-Clause license](distribution/homebrew/LICENSE.txt). Files included by an upstream patch or formula can carry their own copyright notices and terms.
 
 ## ShellCrate build utilities
 

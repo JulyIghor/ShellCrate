@@ -2,8 +2,8 @@ class Vim < Formula
   desc "Vi 'workalike' with many additional features"
   homepage "https://www.vim.org/"
   # vim should only be updated once a day
-  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1355.tar.gz"
-  sha256 "4290f6ca08613564329d8e384ab2406d75ba5dca3971b824238967c4e0090665"
+  url "https://github.com/vim/vim/archive/refs/tags/v9.2.1590.tar.gz"
+  sha256 "9d26894ae80c464a413041c147158964fdb185e29fa013416a3bff63beb6bec3"
   license "Vim"
   compatibility_version 1
   head "https://github.com/vim/vim.git", branch: "master"
@@ -22,10 +22,12 @@ class Vim < Formula
 
   depends_on "gettext" => :build
   depends_on "lua" => [:build, :test]
+  depends_on "pkgconf" => :build
   depends_on "python@3.15" => [:build, :test]
   depends_on "ruby" => [:build, :test]
   depends_on "libsodium"
   depends_on "ncurses"
+  depends_on "pixman"
 
   uses_from_macos "perl" => [:build, :test]
 
@@ -41,7 +43,7 @@ class Vim < Formula
   conflicts_with "macvim", because: "vim and macvim both install vi* binaries"
   conflicts_with "vim-classic", because: "vim and vim-classic both install vi* binaries"
 
-  def extra_deps = deps.select { |dep| dep.build? && dep.test? }
+  def extra_deps = deps.build.select(&:test?)
 
   deny_network_access!
 
@@ -50,7 +52,7 @@ class Vim < Formula
 
     # Allow dynamically loading formulae libraries when not linked
     extra_deps.each do |dep|
-      extra_rpath = dep.to_formula.opt_lib
+      extra_rpath = dep.opt_lib
       extra_rpath = rpath(target: extra_rpath) if OS.mac? # cannot use $ORIGIN
       ENV.append "LDFLAGS", "-Wl,-rpath,#{extra_rpath}"
     end
@@ -59,6 +61,7 @@ class Vim < Formula
     # the right place (HOMEBREW_PREFIX/share/vim/{vimrc,vimfiles}) for
     # system vimscript files. We specify the normal installation prefix
     # when calling "make install".
+    perl_linkage = "=dynamic" unless OS.mac?
     system "./configure", "--prefix=#{HOMEBREW_PREFIX}",
                           "--mandir=#{man}",
                           "--enable-multibyte",
@@ -66,7 +69,8 @@ class Vim < Formula
                           "--with-compiledby=Homebrew",
                           "--enable-cscope",
                           "--enable-terminal",
-                          "--enable-perlinterp#{"=dynamic" unless OS.mac?}",
+                          "--enable-pixman",
+                          "--enable-perlinterp#{perl_linkage}",
                           "--enable-python3interp=dynamic",
                           "--enable-rubyinterp=dynamic",
                           "--disable-gui",
@@ -82,7 +86,8 @@ class Vim < Formula
   end
 
   def caveats
-    "Additional features can be enabled by installing: #{extra_deps.map(&:name).join(", ")}"
+    dependency_names = extra_deps.map(&:name).join(", ")
+    "Additional features can be enabled by installing: #{dependency_names}"
   end
 
   test do
@@ -95,7 +100,10 @@ class Vim < Formula
     VIM
     system bin/"vim", "-T", "dumb", "-s", "commands.vim", "test.txt"
     assert_equal "hello perl\nhello ruby\nhello python3\nhello lua", File.read("test.txt").chomp
-    assert_match "+gettext", shell_output("#{bin}/vim --version")
-    assert_match "+sodium", shell_output("#{bin}/vim --version")
+    features = shell_output("#{bin}/vim --version").split
+    assert_includes features, "+gettext"
+    assert_includes features, "+image"
+    assert_includes features, "+image_popup"
+    assert_includes features, "+sodium"
   end
 end

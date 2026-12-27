@@ -1,0 +1,5 @@
+# Keep file checksums and byte offsets stable across checkout settings.
+distribution/** -text
+# Upstream text and unified diff context lines must stay byte-for-byte intact.
+distribution/licenses/ThirdPartyNotices.txt whitespace=-blank-at-eol,-space-before-tab conflict-marker-size=32
+distribution/build/Tools/**/patches/*.patch whitespace=-blank-at-eol,-space-before-tab

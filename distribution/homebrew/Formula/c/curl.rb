@@ -2,11 +2,11 @@ class Curl < Formula
   desc "Get a file from an HTTP, HTTPS or FTP server"
   homepage "https://curl.se"
   # Don't forget to update both instances of the version in the GitHub mirror URL.
-  url "https://curl.se/download/curl-8.23.0.tar.bz2"
-  mirror "https://github.com/curl/curl/releases/download/curl-8_23_0/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/curl-8.23.0.tar.bz2"
-  mirror "http://fresh-center.net/linux/www/legacy/curl-8.23.0.tar.bz2"
-  sha256 "95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854"
+  url "https://curl.se/download/curl-8.24.0.tar.bz2"
+  mirror "https://github.com/curl/curl/releases/download/curl-8_24_0/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/curl-8.24.0.tar.bz2"
+  mirror "http://fresh-center.net/linux/www/legacy/curl-8.24.0.tar.bz2"
+  sha256 "ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822"
   license "curl"
   compatibility_version 1
 
@@ -50,7 +50,8 @@ class Curl < Formula
   allow_network_access! :test
 
   def install
-    tag_name = "curl-#{version.to_s.tr(".", "_")}"
+    archive_version = version.to_s.tr(".", "_")
+    tag_name = "curl-#{archive_version}"
     if build.stable? && stable.mirrors.grep(%r{\Ahttps?://(www\.)?github\.com/}).first.exclude?(tag_name)
       odie "Tag name #{tag_name} is not found in the GitHub mirror URL! " \
            "Please make sure the URL is correct."
@@ -61,9 +62,10 @@ class Curl < Formula
 
     system "autoreconf", "--force", "--install", "--verbose" if build.head?
 
+    openssl_prefix = dep("openssl").opt_prefix
     args = %W[
       --disable-silent-rules
-      --with-ssl=#{formula_opt_prefix("openssl@4")}
+      --with-ssl=#{openssl_prefix}
       --without-ca-bundle
       --without-ca-path
       --with-ca-fallback
@@ -128,7 +130,6 @@ class Curl < Formula
     assert_path_exists testpath/"certdata.txt"
 
     ENV["PKG_CONFIG_PATH"] = lib/"pkgconfig"
-    ENV.append_path "PKG_CONFIG_PATH", formula_opt_lib("openssl@4")/"pkgconfig"
     system "pkgconf", "--cflags", "libcurl"
   end
 end

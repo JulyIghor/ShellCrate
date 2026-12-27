@@ -1,8 +1,4 @@
 {
-  "git+https://github.com/DataDog/datadog-api-client-rust?rev=c05aa43035c88828d0633a97dbf086fc507dfe36#c05aa43035c88828d0633a97dbf086fc507dfe36": {
-    "url": "https://github.com/DataDog/datadog-api-client-rust/archive/c05aa43035c88828d0633a97dbf086fc507dfe36.tar.gz",
-    "sha256": "11cd4a5dd5e1f6de855078915b1babdea57bed2b4fd7af9654692e3f62a3f29b"
-  },
   "git+https://github.com/react/react?rev=78c2d377d79a7284339fc24b560dd503daf314cc#78c2d377d79a7284339fc24b560dd503daf314cc": {
     "url": "https://github.com/react/react/archive/78c2d377d79a7284339fc24b560dd503daf314cc.tar.gz",
     "sha256": "918185ccc8f6c996847e1b2ec6492199fb6b4fd35f493ecf59ad86b924eafcae"

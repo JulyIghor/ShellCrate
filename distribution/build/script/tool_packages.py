@@ -9,7 +9,7 @@ import shutil
 import stat
 import subprocess
 import hashlib
-from package_metadata import POLICIES, locked_configuration, validate_argument_prefix
+from package_metadata import ARCHIVE_RECIPES, POLICIES, bottle_executable, locked_configuration, validate_argument_prefix
 from precompiled_tools import embedded_signing_identifier, valid_signing_identifier
 from public_api import check_imports, public_system_library
 
@@ -75,16 +75,17 @@ def load_index(path=INDEX):
                     or not re.fullmatch(r'[0-9a-f]{64}', bottle.get('sha256', ''))
                     or not bottle.get('url', '').startswith('https://ghcr.io/v2/homebrew/core/')
                     or bottle.get('tag') not in ('all', index.get('homebrewTarget', {}).get('bottleTag'))
-                    or not re.fullmatch(r'(?:bin|libexec/bin|libexec/git-core)/[A-Za-z0-9._+-]+', homebrew.get('binary', ''))):
+                    or not bottle_executable(homebrew.get('binary'))):
                 raise ValueError('Unpinned or mismatched Homebrew input')
         else:
             from source_tools import RECIPES, source_patches, upstream_patches
             recipe = tool['sourceBuild']
-            expected_recipe = 'rsync-ssh' if name == 'rsync-ssh' else policy
+            expected_recipe = ARCHIVE_RECIPES.get(name, 'rsync-ssh' if name == 'rsync-ssh' else policy)
             if recipe.get('recipe') != expected_recipe or expected_recipe not in RECIPES or paths:
                 raise ValueError('Unsupported source build recipe')
             static_bottles = recipe.get('staticBottles', [])
-            expected_bottles = {'mc': ['libssh2', 'openssl@4'], 'rsync-ssh': ['openssl@4']}.get(expected_recipe, [])
+            expected_bottles = {'mc': ['libssh2', 'openssl@4'], 'rsync-ssh': ['openssl@4'],
+                                'libarchive': ['lz4', 'xz', 'zstd']}.get(expected_recipe, [])
             if static_bottles != expected_bottles or not set(static_bottles) <= bottles.keys():
                 raise ValueError('Unsupported static bottle inputs')
             dependencies = {entry['id'] for entry in index.get('buildDependencies', [])}

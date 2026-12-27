@@ -3,12 +3,18 @@
     "id": "7zz",
     "command": "7zz",
     "version": "26.06",
-    "license": "LGPL-2.1-or-later AND BSD-3-Clause",
-    "source": "63bbf0ede83e4286ec8a2905ed732a12acc36dd4771984d870b054240ce761fa",
-    "formula": "sevenzip",
-    "components": [
-      "sevenzip"
-    ],
+    "license": "LGPL-2.1-or-later AND BSD-3-Clause AND BSD-2-Clause AND LicenseRef-Homebrew-public-domain",
+    "source": "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4",
+    "build": {
+      "recipe": "7zz",
+      "dependencies": [],
+      "patches": [
+        {
+          "path": "Tools/archive/patches/7zz-remove-legacy-zip-and-rar2.patch",
+          "sha256": "9b7a2e66412ddd209a2e8c224519b5de782a3213ccc0852430f363c12424a6a2"
+        }
+      ]
+    },
     "manual": {
       "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz",
       "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
@@ -43,9 +49,9 @@
   {
     "id": "age",
     "command": "age",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "license": "BSD-3-Clause",
-    "source": "b07c28c6c4bdafa272073a310b75bc22c49da8904585a89c30e5ca4233e63843",
+    "source": "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72",
     "formula": "age",
     "components": [
       "age"
@@ -54,9 +60,9 @@
   {
     "id": "age-inspect",
     "command": "age-inspect",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "license": "BSD-3-Clause",
-    "source": "b07c28c6c4bdafa272073a310b75bc22c49da8904585a89c30e5ca4233e63843",
+    "source": "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72",
     "formula": "age",
     "components": [
       "age"
@@ -65,9 +71,9 @@
   {
     "id": "age-keygen",
     "command": "age-keygen",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "license": "BSD-3-Clause",
-    "source": "b07c28c6c4bdafa272073a310b75bc22c49da8904585a89c30e5ca4233e63843",
+    "source": "9f0d15f26b5cc6c8f5770ba7442c3d42196eb8a10f9ac136c8dae06408a74a72",
     "formula": "age",
     "components": [
       "age"
@@ -93,9 +99,9 @@
   {
     "id": "ast-grep",
     "command": "ast-grep",
-    "version": "0.51.3",
+    "version": "0.51.4",
     "license": "MIT",
-    "source": "2a40a15fe439f24e24a88d2dd0bd3433a47bbd5032d43f6a4aa2522e397e8def",
+    "source": "b6a87a22016482fdb4e5850c06235c48bb30d16c21ff13947b867a800820396d",
     "formula": "ast-grep",
     "components": [
       "ast-grep"
@@ -104,9 +110,9 @@
   {
     "id": "astyle",
     "command": "astyle",
-    "version": "3.6.25",
+    "version": "3.6.30",
     "license": "MIT",
-    "source": "eb3d5d799cd204183896800b2186aa87131eb144c0e8df7a5e00c5efe4def037",
+    "source": "0036c79b9ec127c2650a445d67e348eb37e4e2cc29a1f0daac6ec2cb7b1dc793",
     "formula": "astyle",
     "components": [
       "astyle"
@@ -144,9 +150,9 @@
   {
     "id": "b3sum",
     "command": "b3sum",
-    "version": "1.8.7",
+    "version": "1.8.9",
     "license": "CC0-1.0 OR Apache-2.0 OR (Apache-2.0 WITH LLVM-exception)",
-    "source": "c6782a28842b1c0478524ac06a4f2ede784038ee298d6e2162c0b089c4306a3c",
+    "source": "e5c4e4cc0cf38530aa34ed9db3579e0bcfb8a130029f724196a7e8ec9be69748",
     "formula": "b3sum",
     "components": [
       "b3sum"
@@ -155,9 +161,9 @@
   {
     "id": "base64",
     "command": "base64",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -166,9 +172,9 @@
   {
     "id": "basename",
     "command": "basename",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -192,17 +198,13 @@
   {
     "id": "bat",
     "command": "bat",
-    "version": "0.26.1",
+    "version": "0.27.0",
     "license": "Apache-2.0 OR MIT",
-    "source": "4474de87e084953eefc1120cf905a79f72bbbf85091e30cf37c9214eafcaa9c9",
+    "source": "e7da57c30a7bf3c731bbc95d0be29ef14bab9e26ef8f0871df8ccaee241678dc",
     "formula": "bat",
     "components": [
       "bat",
-      "libgit2",
-      "libssh2",
-      "llhttp",
-      "oniguruma",
-      "openssl@4"
+      "oniguruma"
     ]
   },
   {
@@ -219,9 +221,9 @@
   {
     "id": "biome",
     "command": "biome",
-    "version": "2.6.8",
+    "version": "2.6.12",
     "license": "Apache-2.0 OR MIT",
-    "source": "14e8a90df2b74e24bcee56065fc076c672deacc26b31767983f3df0860abcc1e",
+    "source": "cc09654435a55849d9852af815674501778fa4eb5616f464404ec70e6b537c1e",
     "formula": "biome",
     "components": [
       "biome"
@@ -241,62 +243,90 @@
   {
     "id": "bsdcat",
     "command": "bsdcat",
-    "version": "3.8.11",
+    "version": "3.8.12",
     "license": "BSD-2-Clause",
-    "source": "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2",
-    "formula": "libarchive",
-    "components": [
-      "libarchive",
-      "libb2",
-      "lz4",
-      "xz",
-      "zstd"
-    ]
+    "source": "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950",
+    "build": {
+      "recipe": "libarchive",
+      "dependencies": [],
+      "patches": [
+        {
+          "path": "Tools/archive/patches/libarchive-remove-legacy-zip.patch",
+          "sha256": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42"
+        }
+      ],
+      "staticBottles": [
+        "lz4",
+        "xz",
+        "zstd"
+      ]
+    }
   },
   {
     "id": "bsdcpio",
     "command": "bsdcpio",
-    "version": "3.8.11",
+    "version": "3.8.12",
     "license": "BSD-2-Clause",
-    "source": "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2",
-    "formula": "libarchive",
-    "components": [
-      "libarchive",
-      "libb2",
-      "lz4",
-      "xz",
-      "zstd"
-    ]
+    "source": "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950",
+    "build": {
+      "recipe": "libarchive",
+      "dependencies": [],
+      "patches": [
+        {
+          "path": "Tools/archive/patches/libarchive-remove-legacy-zip.patch",
+          "sha256": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42"
+        }
+      ],
+      "staticBottles": [
+        "lz4",
+        "xz",
+        "zstd"
+      ]
+    }
   },
   {
     "id": "bsdtar",
     "command": "bsdtar",
-    "version": "3.8.11",
+    "version": "3.8.12",
     "license": "BSD-2-Clause",
-    "source": "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2",
-    "formula": "libarchive",
-    "components": [
-      "libarchive",
-      "libb2",
-      "lz4",
-      "xz",
-      "zstd"
-    ]
+    "source": "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950",
+    "build": {
+      "recipe": "libarchive",
+      "dependencies": [],
+      "patches": [
+        {
+          "path": "Tools/archive/patches/libarchive-remove-legacy-zip.patch",
+          "sha256": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42"
+        }
+      ],
+      "staticBottles": [
+        "lz4",
+        "xz",
+        "zstd"
+      ]
+    }
   },
   {
     "id": "bsdunzip",
     "command": "bsdunzip",
-    "version": "3.8.11",
+    "version": "3.8.12",
     "license": "BSD-2-Clause",
-    "source": "a3dc0872b1b39da34dc18ef1b944f0f11ffd37425d70ae04be679279f1cf43d2",
-    "formula": "libarchive",
-    "components": [
-      "libarchive",
-      "libb2",
-      "lz4",
-      "xz",
-      "zstd"
-    ]
+    "source": "eee4c0cd98fd69ca77fa1d8aaca8fc5ecbb93551f3f577ab4fa81cee86faa950",
+    "build": {
+      "recipe": "libarchive",
+      "dependencies": [],
+      "patches": [
+        {
+          "path": "Tools/archive/patches/libarchive-remove-legacy-zip.patch",
+          "sha256": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42"
+        }
+      ],
+      "staticBottles": [
+        "lz4",
+        "xz",
+        "zstd"
+      ]
+    }
   },
   {
     "id": "bzcat",
@@ -345,9 +375,9 @@
   {
     "id": "cat",
     "command": "cat",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -356,9 +386,9 @@
   {
     "id": "chmod",
     "command": "chmod",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -367,9 +397,9 @@
   {
     "id": "cksum",
     "command": "cksum",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils",
@@ -390,9 +420,9 @@
   {
     "id": "cmark-gfm",
     "command": "cmark-gfm",
-    "version": "0.29.0.gfm.13",
+    "version": "0.29.0.gfm.14",
     "license": "BSD-2-Clause",
-    "source": "5abc61798ebd9de5660bc076443c07abad2b8d15dbc11094a3a79644b8ad243a",
+    "source": "1c1acf50c5e9939e170b6e017ec06fcf94abeb383670b819d091a285b7ba11fe",
     "formula": "cmark-gfm",
     "components": [
       "cmark-gfm"
@@ -412,9 +442,9 @@
   {
     "id": "comm",
     "command": "comm",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -434,9 +464,9 @@
   {
     "id": "cp",
     "command": "cp",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -445,9 +475,9 @@
   {
     "id": "curl",
     "command": "curl",
-    "version": "8.23.0",
+    "version": "8.24.0",
     "license": "curl",
-    "source": "95b22eb32bf6d1fa6e3e9463bdb61cece3efc56d86576a9b3cbd428246a6d854",
+    "source": "ceb3210eb2fb7b7fe7f461fb128da4eb7e71214717d7418ecfd01149041e7822",
     "formula": "curl",
     "components": [
       "brotli",
@@ -465,9 +495,9 @@
   {
     "id": "cut",
     "command": "cut",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -489,9 +519,9 @@
   {
     "id": "date",
     "command": "date",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -500,9 +530,9 @@
   {
     "id": "df",
     "command": "df",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -544,9 +574,9 @@
   {
     "id": "dirname",
     "command": "dirname",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -555,9 +585,9 @@
   {
     "id": "dos2unix",
     "command": "dos2unix",
-    "version": "7.5.7",
+    "version": "7.5.8",
     "license": "BSD-2-Clause",
-    "source": "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa",
+    "source": "2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232",
     "formula": "dos2unix",
     "components": [
       "dos2unix"
@@ -566,9 +596,9 @@
   {
     "id": "du",
     "command": "du",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -577,9 +607,9 @@
   {
     "id": "dua",
     "command": "dua",
-    "version": "3.0.3",
+    "version": "3.2.0",
     "license": "MIT",
-    "source": "e1918a15a39ec1f25a2f16f8395512b21025221ff9b0a5ba9bb8eb6b17a4178a",
+    "source": "d7ad7bb2c70ce81ec4758e1076c27a33fce0ceaf3cc03278f821572cd2763c34",
     "formula": "dua-cli",
     "components": [
       "dua-cli"
@@ -588,9 +618,9 @@
   {
     "id": "dust",
     "command": "dust",
-    "version": "1.2.7",
+    "version": "1.2.8",
     "license": "Apache-2.0",
-    "source": "923a2eed637d2ea5f4ad5f820b6f87cc6e0081cfa4bc5ed1fe09278dd74db963",
+    "source": "2df7ea0258025b2061e1a1819ee7fc48b69fbf8c084c5f0e51a457f37695453e",
     "formula": "dust",
     "components": [
       "dust"
@@ -612,9 +642,9 @@
   {
     "id": "echo",
     "command": "echo",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -623,9 +653,9 @@
   {
     "id": "ed2k-link",
     "command": "ed2k-link",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -634,9 +664,9 @@
   {
     "id": "edonr256-hash",
     "command": "edonr256-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -645,9 +675,9 @@
   {
     "id": "edonr512-hash",
     "command": "edonr512-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -656,9 +686,9 @@
   {
     "id": "env",
     "command": "env",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "ca-certificates",
@@ -668,9 +698,9 @@
   {
     "id": "expand",
     "command": "expand",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -679,9 +709,9 @@
   {
     "id": "expr",
     "command": "expr",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils",
@@ -706,9 +736,9 @@
   {
     "id": "false",
     "command": "false",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -728,9 +758,9 @@
   {
     "id": "fdupes",
     "command": "fdupes",
-    "version": "2.4.0",
+    "version": "2.5.2",
     "license": "MIT",
-    "source": "527b27a39d031dcbe1d29a220b3423228c28366c2412887eb72c25473d7b1736",
+    "source": "6348b11315381125360a8b9d212926de696142066bd1ddd3fd88cd080d13a18f",
     "formula": "fdupes",
     "components": [
       "fdupes",
@@ -740,9 +770,9 @@
   {
     "id": "ffmpeg",
     "command": "ffmpeg",
-    "version": "9.0.2",
+    "version": "9.1",
     "license": "GPL-3.0-or-later",
-    "source": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+    "source": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
     "formula": "ffmpeg",
     "components": [
       "ca-certificates",
@@ -763,9 +793,9 @@
   {
     "id": "ffprobe",
     "command": "ffprobe",
-    "version": "9.0.2",
+    "version": "9.1",
     "license": "GPL-3.0-or-later",
-    "source": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+    "source": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
     "formula": "ffmpeg",
     "components": [
       "ca-certificates",
@@ -810,9 +840,9 @@
   {
     "id": "fix-qdf",
     "command": "fix-qdf",
-    "version": "12.4.2",
+    "version": "12.4.4",
     "license": "Apache-2.0",
-    "source": "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397",
+    "source": "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef",
     "formula": "qpdf",
     "components": [
       "jpeg-turbo",
@@ -835,9 +865,9 @@
   {
     "id": "fmt",
     "command": "fmt",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -846,9 +876,9 @@
   {
     "id": "fold",
     "command": "fold",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -869,9 +899,9 @@
   {
     "id": "git-client",
     "command": "git",
-    "version": "2.56.1",
+    "version": "2.98.0",
     "license": "GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause AND MIT",
-    "source": "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f",
+    "source": "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725",
     "formula": "git",
     "components": [
       "ca-certificates",
@@ -883,9 +913,9 @@
   {
     "id": "git-https",
     "command": "git-remote-https",
-    "version": "2.56.1",
+    "version": "2.98.0",
     "license": "GPL-2.0-only AND GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause AND MIT",
-    "source": "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f",
+    "source": "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725",
     "formula": "git",
     "components": [
       "ca-certificates",
@@ -900,9 +930,9 @@
   {
     "id": "gost12-256-hash",
     "command": "gost12-256-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -911,9 +941,9 @@
   {
     "id": "gost12-512-hash",
     "command": "gost12-512-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -990,9 +1020,9 @@
   {
     "id": "has160-hash",
     "command": "has160-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -1001,9 +1031,9 @@
   {
     "id": "head",
     "command": "head",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1095,9 +1125,9 @@
   {
     "id": "jaq",
     "command": "jaq",
-    "version": "3.1.2",
+    "version": "3.2.0",
     "license": "MIT",
-    "source": "54ac66fac30a1d28c54f19716215cf4256877c69964c1c0150c3976bde618b93",
+    "source": "5478dd880f98abe4fdf13e7c38289aaa98b25e063ba40e8b9e69b22e2dc64ce7",
     "formula": "jaq",
     "components": [
       "jaq"
@@ -1118,9 +1148,9 @@
   {
     "id": "join",
     "command": "join",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1129,9 +1159,9 @@
   {
     "id": "jpegoptim",
     "command": "jpegoptim",
-    "version": "1.5.6",
+    "version": "1.5.7",
     "license": "GPL-3.0-or-later",
-    "source": "661a808dfffa933d78c6beb47a2937d572b9f03e94cbaaab3d4c0d72f410e9be",
+    "source": "f64fabd10137999fb57478c71dd315b589fef1b4f2e4c42eefab81ddf464a826",
     "formula": "jpegoptim",
     "components": [
       "jpeg-turbo",
@@ -1198,9 +1228,9 @@
   {
     "id": "ln",
     "command": "ln",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1231,9 +1261,9 @@
   {
     "id": "ls",
     "command": "ls",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1286,9 +1316,9 @@
   {
     "id": "lzcat",
     "command": "lzcat",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -1297,9 +1327,9 @@
   {
     "id": "lzma",
     "command": "lzma",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -1308,9 +1338,9 @@
   {
     "id": "lzmadec",
     "command": "lzmadec",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -1319,9 +1349,9 @@
   {
     "id": "lzmainfo",
     "command": "lzmainfo",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -1330,9 +1360,9 @@
   {
     "id": "mac2unix",
     "command": "mac2unix",
-    "version": "7.5.7",
+    "version": "7.5.8",
     "license": "BSD-2-Clause",
-    "source": "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa",
+    "source": "2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232",
     "formula": "dos2unix",
     "components": [
       "dos2unix"
@@ -1341,9 +1371,9 @@
   {
     "id": "magnet-link",
     "command": "magnet-link",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -1404,11 +1434,12 @@
   {
     "id": "mediainfo",
     "command": "mediainfo",
-    "version": "26.10",
+    "version": "26.12",
     "license": "BSD-2-Clause",
-    "source": "82f6bce8e58818509022f0bbcc87fce0c6da21822fb2a2a9573b5e3950d8e5f6",
+    "source": "d6861f5d30b3d55a57a08b1e194438c4a5e3f057320deaf88667ab78d2f481e2",
     "formula": "media-info",
     "components": [
+      "brotli",
       "libmediainfo",
       "libzen",
       "media-info"
@@ -1429,9 +1460,9 @@
   {
     "id": "minisign",
     "command": "minisign",
-    "version": "0.12",
+    "version": "2.0.1",
     "license": "ISC",
-    "source": "796dce1376f9bcb1a19ece729c075c47054364355fe0c0c1ebe5104d508c7db0",
+    "source": "7e3667e239d991f4741e2ad5471e789007fdd76bc753a20e9147c942ff47a6fb",
     "formula": "minisign",
     "components": [
       "libsodium",
@@ -1441,9 +1472,9 @@
   {
     "id": "mkdir",
     "command": "mkdir",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1452,9 +1483,9 @@
   {
     "id": "mktemp",
     "command": "mktemp",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1463,9 +1494,9 @@
   {
     "id": "mv",
     "command": "mv",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1474,9 +1505,9 @@
   {
     "id": "nl",
     "command": "nl",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1485,9 +1516,9 @@
   {
     "id": "od",
     "command": "od",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1519,9 +1550,9 @@
   {
     "id": "pandoc",
     "command": "pandoc",
-    "version": "3.14",
+    "version": "3.15",
     "license": "GPL-2.0-or-later",
-    "source": "e4c4292642531b94793c2f5dea38f3b8d5424b2d048818a4d047f8b8320b999a",
+    "source": "c41e209961b9efa4323996253178e2f649920c780539de7f4625db49c31cbb50",
     "formula": "pandoc",
     "components": [
       "ca-certificates",
@@ -1532,9 +1563,9 @@
   {
     "id": "paste",
     "command": "paste",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1576,32 +1607,20 @@
   {
     "id": "printf",
     "command": "printf",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
     ]
   },
   {
-    "id": "pup",
-    "command": "pup",
-    "version": "2.5.0",
-    "license": "Apache-2.0",
-    "source": "03a7a6579f367392d2eca4fb89babf94e25b0d5ed25989957078ad67e8176098",
-    "formula": "pup",
-    "components": [
-      "ca-certificates",
-      "pup"
-    ]
-  },
-  {
     "id": "pwd",
     "command": "pwd",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1610,9 +1629,9 @@
   {
     "id": "pzstd",
     "command": "pzstd",
-    "version": "1.5.7",
+    "version": "1.6.0",
     "license": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-    "source": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "source": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
     "formula": "zstd",
     "components": [
       "zstd"
@@ -1621,9 +1640,9 @@
   {
     "id": "qpdf",
     "command": "qpdf",
-    "version": "12.4.2",
+    "version": "12.4.4",
     "license": "Apache-2.0",
-    "source": "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397",
+    "source": "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef",
     "formula": "qpdf",
     "components": [
       "jpeg-turbo",
@@ -1646,9 +1665,9 @@
   {
     "id": "qt-faststart",
     "command": "qt-faststart",
-    "version": "9.0.2",
+    "version": "9.1",
     "license": "GPL-3.0-or-later",
-    "source": "8c3850283eb25fa026482078a04051e0be17347b09ef81a0849bec15a96e002e",
+    "source": "1a4d394ae63d190a526cd052eb4415c156b5c5e2df37efab41a7de0b8fde2433",
     "formula": "ffmpeg",
     "components": [
       "ffmpeg"
@@ -1669,9 +1688,9 @@
   {
     "id": "readlink",
     "command": "readlink",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1680,9 +1699,9 @@
   {
     "id": "restic",
     "command": "restic",
-    "version": "0.19.1",
+    "version": "0.20.0",
     "license": "BSD-2-Clause",
-    "source": "bb9b1a19040744d26d8a79be029d4e6b189c45ccc9d8831d7fe367d3c33df725",
+    "source": "7def5bbe05e62640f7b030b865b6f304701fd876f7836f5a6a603b56e1f4e30a",
     "formula": "restic",
     "components": [
       "ca-certificates",
@@ -1692,9 +1711,9 @@
   {
     "id": "rg",
     "command": "rg",
-    "version": "15.2.0",
+    "version": "16.0.0",
     "license": "Unlicense",
-    "source": "7605249d3eb0d5f170e3414498e3344e26b1e7a147aec518b57090b80036a562",
+    "source": "17e7a1a0db80ed9618a0963c7ae4aecb8fce25c70cf7ebed514daf2b38a0d153",
     "formula": "ripgrep",
     "components": [
       "pcre2",
@@ -1704,9 +1723,9 @@
   {
     "id": "rhash",
     "command": "rhash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -1715,9 +1734,9 @@
   {
     "id": "rm",
     "command": "rm",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1726,9 +1745,9 @@
   {
     "id": "rmdir",
     "command": "rmdir",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1771,17 +1790,6 @@
       "rsync",
       "restic",
       "git-client"
-    ]
-  },
-  {
-    "id": "ruff",
-    "command": "ruff",
-    "version": "0.17.5",
-    "license": "MIT",
-    "source": "3d920afb666d51ebec3c80ec2847ae7ad14cca3badaaf39f1c0a175d100a4506",
-    "formula": "ruff",
-    "components": [
-      "ruff"
     ]
   },
   {
@@ -1831,9 +1839,9 @@
   {
     "id": "seq",
     "command": "seq",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1842,9 +1850,9 @@
   {
     "id": "sfv-hash",
     "command": "sfv-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -1853,9 +1861,9 @@
   {
     "id": "shellcheck",
     "command": "shellcheck",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "license": "GPL-3.0-or-later",
-    "source": "8b07554f92e4fbfc33f1539a1f475f21c6503ceae8f806efcc518b1f529f7102",
+    "source": "613e86f171ea29e9078e0503c7a97e0059fec6f9d77f10e314d7c7aea81dac2a",
     "formula": "shellcheck",
     "components": [
       "gmp",
@@ -1865,9 +1873,9 @@
   {
     "id": "shfmt",
     "command": "shfmt",
-    "version": "3.14.1",
+    "version": "3.15.0",
     "license": "BSD-3-Clause",
-    "source": "ec4bdb88ab6c95686be3a4eeb4ad77d2b49d33d2ed7b0a65035cd52d2d87c443",
+    "source": "ca93e26f8270722b2185245238e32a83a605334f51f3f76384d7e3cb19410f35",
     "formula": "shfmt",
     "components": [
       "shfmt"
@@ -1876,9 +1884,9 @@
   {
     "id": "sleep",
     "command": "sleep",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1887,9 +1895,9 @@
   {
     "id": "sort",
     "command": "sort",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils",
@@ -1941,9 +1949,9 @@
   {
     "id": "split",
     "command": "split",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1952,9 +1960,9 @@
   {
     "id": "sqlite3",
     "command": "sqlite3",
-    "version": "3.54.1",
+    "version": "3.55.0",
     "license": "blessing",
-    "source": "926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e",
+    "source": "1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8",
     "formula": "sqlite",
     "components": [
       "readline",
@@ -1964,9 +1972,9 @@
   {
     "id": "stat",
     "command": "stat",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -1975,9 +1983,9 @@
   {
     "id": "tail",
     "command": "tail",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2009,9 +2017,9 @@
   {
     "id": "tee",
     "command": "tee",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2031,9 +2039,9 @@
   {
     "id": "tiger-hash",
     "command": "tiger-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -2053,9 +2061,9 @@
   {
     "id": "touch",
     "command": "touch",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2064,9 +2072,9 @@
   {
     "id": "tr",
     "command": "tr",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2086,9 +2094,9 @@
   {
     "id": "true",
     "command": "true",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2097,9 +2105,9 @@
   {
     "id": "truncate",
     "command": "truncate",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2108,9 +2116,9 @@
   {
     "id": "tth-hash",
     "command": "tth-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -2119,9 +2127,9 @@
   {
     "id": "typos",
     "command": "typos",
-    "version": "1.52.2",
+    "version": "1.53.0",
     "license": "Apache-2.0 OR MIT",
-    "source": "72d8b9ab9cc54512865f51d8ff65903532785b1c32d58fc4e179ddf89299c5be",
+    "source": "ff47281e0ca32edd8489910d5e34c74236b65ccb271acc5f92c7d32eff8012a4",
     "formula": "typos-cli",
     "components": [
       "typos-cli"
@@ -2178,9 +2186,9 @@
   {
     "id": "uname",
     "command": "uname",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2189,9 +2197,9 @@
   {
     "id": "unexpand",
     "command": "unexpand",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2200,9 +2208,9 @@
   {
     "id": "uniq",
     "command": "uniq",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2211,9 +2219,9 @@
   {
     "id": "unix2dos",
     "command": "unix2dos",
-    "version": "7.5.7",
+    "version": "7.5.8",
     "license": "BSD-2-Clause",
-    "source": "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa",
+    "source": "2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232",
     "formula": "dos2unix",
     "components": [
       "dos2unix"
@@ -2222,9 +2230,9 @@
   {
     "id": "unix2mac",
     "command": "unix2mac",
-    "version": "7.5.7",
+    "version": "7.5.8",
     "license": "BSD-2-Clause",
-    "source": "669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa",
+    "source": "2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232",
     "formula": "dos2unix",
     "components": [
       "dos2unix"
@@ -2244,9 +2252,9 @@
   {
     "id": "unlzma",
     "command": "unlzma",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -2278,31 +2286,20 @@
   {
     "id": "unxz",
     "command": "unxz",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
     ]
   },
   {
-    "id": "unzip",
-    "command": "unzip",
-    "version": "6.0",
-    "license": "Info-ZIP",
-    "source": "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37",
-    "formula": "unzip",
-    "components": [
-      "unzip"
-    ]
-  },
-  {
     "id": "unzstd",
     "command": "unzstd",
-    "version": "1.5.7",
+    "version": "1.6.0",
     "license": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-    "source": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "source": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
     "formula": "zstd",
     "components": [
       "lz4",
@@ -2350,9 +2347,9 @@
   {
     "id": "wc",
     "command": "wc",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2400,9 +2397,9 @@
   {
     "id": "which",
     "command": "which",
-    "version": "2.25",
+    "version": "2.26",
     "license": "GPL-3.0-or-later",
-    "source": "1cb83e4f702e60b8211ab5ec4c2afbab1b1dec80209456a7d2faf7584ed225ea",
+    "source": "758dc7d6fb44b9a2812a2884cacc6d19227dd3258d165357381a752cfa94f4b2",
     "formula": "gnu-which",
     "components": [
       "gnu-which"
@@ -2411,9 +2408,9 @@
   {
     "id": "whirlpool-hash",
     "command": "whirlpool-hash",
-    "version": "1.4.6",
+    "version": "1.4.7",
     "license": "0BSD",
-    "source": "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a",
+    "source": "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6",
     "formula": "rhash",
     "components": [
       "rhash"
@@ -2422,9 +2419,9 @@
   {
     "id": "whoami",
     "command": "whoami",
-    "version": "9.12",
+    "version": "9.13",
     "license": "GPL-3.0-or-later",
-    "source": "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210",
+    "source": "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9",
     "formula": "coreutils",
     "components": [
       "coreutils"
@@ -2443,18 +2440,6 @@
       "libidn2",
       "libunistring",
       "whois"
-    ]
-  },
-  {
-    "id": "xan",
-    "command": "xan",
-    "version": "0.61.0",
-    "license": "MIT OR Unlicense",
-    "source": "cd675a4ce734438f5b6b0eba28f5f1e275fdd58c387f03afc9eb37146779e18c",
-    "formula": "xan",
-    "components": [
-      "ca-certificates",
-      "xan"
     ]
   },
   {
@@ -2537,9 +2522,9 @@
   {
     "id": "xxd",
     "command": "xxd",
-    "version": "9.2.1355",
+    "version": "9.2.1590",
     "license": "Vim",
-    "source": "4290f6ca08613564329d8e384ab2406d75ba5dca3971b824238967c4e0090665",
+    "source": "9d26894ae80c464a413041c147158964fdb185e29fa013416a3bff63beb6bec3",
     "formula": "vim",
     "components": [
       "vim"
@@ -2603,9 +2588,9 @@
   {
     "id": "xz",
     "command": "xz",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -2614,9 +2599,9 @@
   {
     "id": "xzcat",
     "command": "xzcat",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -2625,9 +2610,9 @@
   {
     "id": "xzdec",
     "command": "xzdec",
-    "version": "5.8.4",
+    "version": "5.8.5",
     "license": "0BSD AND GPL-2.0-or-later",
-    "source": "0014c7886930454fe8bd4228665b51af55eeae560ea135c9c4cd33f55b2591d9",
+    "source": "7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789",
     "formula": "xz",
     "components": [
       "xz"
@@ -2636,42 +2621,20 @@
   {
     "id": "yq",
     "command": "yq",
-    "version": "4.54.3",
+    "version": "4.55.1",
     "license": "MIT",
-    "source": "93143d49b2a3bd6cb723477f585366b29f70c636af4653191d61b49b0c47de7f",
+    "source": "5b1d6a76c9e2f86dc7b8440605de6416701fcfcd0749ddf98aef5dbd9dd16678",
     "formula": "yq",
     "components": [
       "yq"
     ]
   },
   {
-    "id": "zip",
-    "command": "zip",
-    "version": "3.0",
-    "license": "Info-ZIP",
-    "source": "f0e8bb1f9b7eb0b01285495a2699df3a4b766784c1765a8f1aeedf63c0806369",
-    "formula": "zip",
-    "components": [
-      "zip"
-    ]
-  },
-  {
-    "id": "zipinfo",
-    "command": "zipinfo",
-    "version": "6.0",
-    "license": "Info-ZIP",
-    "source": "036d96991646d0449ed0aa952e4fbe21b476ce994abc276e49d30e686708bd37",
-    "formula": "unzip",
-    "components": [
-      "unzip"
-    ]
-  },
-  {
     "id": "zlib-flate",
     "command": "zlib-flate",
-    "version": "12.4.2",
+    "version": "12.4.4",
     "license": "Apache-2.0",
-    "source": "8a58af5b6141319287c1883bec8bd1bd545b7567b7fc5e6ce5d25a1c85f36397",
+    "source": "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef",
     "formula": "qpdf",
     "components": [
       "jpeg-turbo",
@@ -2682,9 +2645,9 @@
   {
     "id": "zsh",
     "command": "zsh",
-    "version": "5.9.2",
+    "version": "5.9.3",
     "license": "MIT-Modern-Variant AND GPL-2.0-only AND GPL-2.0-or-later AND ISC",
-    "source": "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81",
+    "source": "460a07591097aab196da8befad6941e9495bd8412d1470e2fc3fac6b74d40c26",
     "build": {
       "recipe": "zsh",
       "dependencies": []
@@ -2693,9 +2656,9 @@
   {
     "id": "zstd",
     "command": "zstd",
-    "version": "1.5.7",
+    "version": "1.6.0",
     "license": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-    "source": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "source": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
     "formula": "zstd",
     "components": [
       "lz4",
@@ -2706,9 +2669,9 @@
   {
     "id": "zstdcat",
     "command": "zstdcat",
-    "version": "1.5.7",
+    "version": "1.6.0",
     "license": "(BSD-3-Clause OR GPL-2.0-only) AND BSD-2-Clause AND MIT",
-    "source": "37d7284556b20954e56e1ca85b80226768902e2edabd3b649e9e72c0c9012ee3",
+    "source": "289bb207935e5b4f241239f9832e665fa6b9636c3f87f479e125371e13842b8e",
     "formula": "zstd",
     "components": [
       "lz4",

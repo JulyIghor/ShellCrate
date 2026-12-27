@@ -1,11 +1,10 @@
 class Coreutils < Formula
   desc "GNU File, Shell, and Text utilities"
   homepage "https://www.gnu.org/software/coreutils/"
-  url "https://ftpmirror.gnu.org/coreutils/coreutils-9.12.tar.xz"
-  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz"
-  sha256 "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210"
+  url "https://ftpmirror.gnu.org/coreutils/coreutils-9.13.tar.xz"
+  mirror "https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz"
+  sha256 "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9"
   license "GPL-3.0-or-later"
-  revision 1
   compatibility_version 1
 
   head do
@@ -45,17 +44,6 @@ class Coreutils < Formula
     %w[dir dircolors vdir]
   end
 
-  # GNU coreutils-9.12 added quoting to 'env' and 'printenv'. This has caused
-  # some unforeseen issues in some invocations. Use a patch from upstream which
-  # only quotes when standard output is not a terminal. See the following
-  # mailing list discussion:
-  # https://lists.gnu.org/archive/html/coreutils/2026-09/msg00061.html
-  patch do
-    url "https://github.com/coreutils/coreutils/commit/782a1e5bc2090212273bb731dceee2cc2a071e54.patch?full_index=1"
-    sha256 "d93cf338341d9418522a637e3c99c4211a25a967d0cffd2f036fd18871f15e35"
-    type :backport
-  end
-
   deny_network_access!
 
   def install
@@ -69,8 +57,9 @@ class Coreutils < Formula
     ]
 
     if OS.mac?
-      ENV.append "CPPFLAGS", "-I#{formula_opt_include("openssl@4")}"
-      ENV.append "LDFLAGS", "-L#{formula_opt_lib("openssl@4")}"
+      openssl = dep("openssl")
+      ENV.append "CPPFLAGS", "-I#{openssl.opt_include}"
+      ENV.append "LDFLAGS", "-L#{openssl.opt_lib}"
     end
 
     system "./configure", *args, *std_configure_args

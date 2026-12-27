@@ -1,8 +1,8 @@
 class Git < Formula
   desc "Distributed revision control system"
   homepage "https://git-scm.com"
-  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz"
-  sha256 "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f"
+  url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz"
+  sha256 "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725"
   license all_of: [
     "GPL-2.0-only",
     "GPL-2.0-or-later",  # imap-send.c; trace.c; ...
@@ -43,8 +43,8 @@ class Git < Formula
   end
 
   resource "html" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.56.1.tar.xz"
-    sha256 "e4ef5070b48658d72a301a69c72c7a227e6444258663ee8f93ddfa5ae9d6ff02"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-htmldocs-2.98.0.tar.xz"
+    sha256 "4e60669613ddf2a06ffb68f8ea2d7010b2292133c07f25aece3552f13d365ab9"
 
     livecheck do
       formula :parent
@@ -52,8 +52,8 @@ class Git < Formula
   end
 
   resource "man" do
-    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.56.1.tar.xz"
-    sha256 "6ea093f15745a9ac85fe1b1d4fe488413d54e68d0fcb10bab62f047f362cf6de"
+    url "https://mirrors.edge.kernel.org/pub/software/scm/git/git-manpages-2.98.0.tar.xz"
+    sha256 "36be2202577841bf61fbf5c7fe52bc82e9ad0656df4d01633353396c0df2b39d"
 
     livecheck do
       formula :parent
@@ -110,8 +110,7 @@ class Git < Formula
     args += if OS.mac?
       %w[NO_OPENSSL=1 APPLE_COMMON_CRYPTO=1]
     else
-      openssl_prefix = formula_opt_prefix("openssl@4")
-
+      openssl_prefix = dep("openssl").opt_prefix
       %W[NO_APPLE_COMMON_CRYPTO=1 OPENSSLDIR=#{openssl_prefix}]
     end
 

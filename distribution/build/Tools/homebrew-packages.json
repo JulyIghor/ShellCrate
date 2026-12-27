@@ -43,19 +43,21 @@
     {
       "id": "7zz",
       "formula": "sevenzip",
-      "binary": "bin/7zz",
+      "binary": "libexec/7zz",
       "xpcServices": [
         "OfflineWorker"
       ],
       "launchPolicy": "7zz",
       "name": "7-Zip",
       "summary": "Create, inspect, test, and extract archives in your approved folders.",
-      "restrictions": "Offline only. Archive inputs and outputs require folder access. Use 7zz in place of 7z in upstream examples. Playground commands have the usual time and output limits.",
+      "restrictions": "Offline only. Files require folder access. Password-protected ZIP archives use AES-256 by default. ZipCrypto and encrypted RAR 2 files are unsupported.",
       "manualArchive": {
         "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz",
         "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
         "version": "26.06"
-      }
+      },
+      "sourceBuild": true,
+      "reason": "Exclude traditional ZIP encryption and the RAR 2 cipher."
     },
     {
       "id": "curl",
@@ -1242,21 +1244,6 @@
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
     },
     {
-      "id": "unzip",
-      "formula": "unzip",
-      "binary": "bin/unzip",
-      "command": "unzip",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "unzip",
-      "variant": "Info-ZIP",
-      "summary": "Inspect and extract ZIP archives.",
-      "category": "Archives & Compression",
-      "symbol": "archivebox",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
       "id": "wc",
       "formula": "coreutils",
       "binary": "bin/gwc",
@@ -1364,36 +1351,6 @@
       "summary": "Create or reverse a hexadecimal dump.",
       "category": "Data & Formats",
       "symbol": "curlybraces",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
-      "id": "zip",
-      "formula": "zip",
-      "binary": "bin/zip",
-      "command": "zip",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "zip",
-      "variant": "Info-ZIP",
-      "summary": "Create and update ZIP archives.",
-      "category": "Archives & Compression",
-      "symbol": "archivebox",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
-    },
-    {
-      "id": "zipinfo",
-      "formula": "unzip",
-      "binary": "bin/zipinfo",
-      "command": "zipinfo",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "zipinfo",
-      "variant": "Info-ZIP",
-      "summary": "Inspect detailed ZIP archive metadata.",
-      "category": "Archives & Compression",
-      "symbol": "archivebox",
       "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
     },
     {
@@ -1661,7 +1618,9 @@
       "summary": "Identify or delete duplicate files",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "extraNotices": [
-        "README"
+        "confirmmatch.h",
+        "exclude.h",
+        "md5/md5.h"
       ]
     },
     {
@@ -1912,7 +1871,9 @@
       "name": "bsdtar",
       "category": "Files & Folders",
       "summary": "Multi-format archive and compression library",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+      "restrictions": "Offline only. Files require folder access. Traditional ZIP encryption is unsupported.",
+      "sourceBuild": true,
+      "reason": "Exclude traditional ZIP encryption."
     },
     {
       "id": "bsdcpio",
@@ -1924,7 +1885,9 @@
       "name": "bsdcpio",
       "category": "Files & Folders",
       "summary": "Multi-format archive and compression library",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+      "restrictions": "Offline only. Files require folder access. Traditional ZIP encryption is unsupported.",
+      "sourceBuild": true,
+      "reason": "Exclude traditional ZIP encryption."
     },
     {
       "id": "bsdcat",
@@ -1936,7 +1899,9 @@
       "name": "bsdcat",
       "category": "Files & Folders",
       "summary": "Multi-format archive and compression library",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
+      "sourceBuild": true,
+      "reason": "Exclude traditional ZIP encryption."
     },
     {
       "id": "bsdunzip",
@@ -1948,7 +1913,9 @@
       "name": "bsdunzip",
       "category": "Files & Folders",
       "summary": "Multi-format archive and compression library",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+      "restrictions": "Offline only. Files require folder access. Traditional ZIP encryption is unsupported.",
+      "sourceBuild": true,
+      "reason": "Exclude traditional ZIP encryption."
     },
     {
       "id": "lowdown",
@@ -2142,19 +2109,6 @@
       "category": "Documents & Media",
       "summary": "Print info and check PNG, JNG, and MNG files",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "pup",
-      "formula": "pup",
-      "binary": "bin/pup",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "pup (Datadog)",
-      "category": "Networking",
-      "summary": "CLI companion with 200+ commands across 33+ Datadog products",
-      "restrictions": "Networking starts Offline. This is the current Datadog CLI named pup, not the older HTML selector. API requests require Outgoing Only and the user's Datadog credentials."
     },
     {
       "id": "qpdf",
@@ -2371,18 +2325,6 @@
       "name": "whirlpool-hash",
       "category": "Utilities",
       "summary": "Utility for computing and verifying hash sums of files",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "ruff",
-      "formula": "ruff",
-      "binary": "bin/ruff",
-      "xpcServices": [
-        "OfflineWorker"
-      ],
-      "name": "ruff",
-      "category": "Developer Tools",
-      "summary": "Extremely fast Python linter, written in Rust",
       "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
@@ -2720,19 +2662,6 @@
       "name": "whois",
       "category": "Networking",
       "summary": "Lookup tool for domain names and other internet resources",
-      "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
-    },
-    {
-      "id": "xan",
-      "formula": "xan",
-      "binary": "bin/xan",
-      "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
-      ],
-      "name": "xan",
-      "category": "Data & Formats",
-      "summary": "CSV CLI magician written in Rust",
       "restrictions": "Networking starts Offline. Select a supported network profile in Permissions. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {

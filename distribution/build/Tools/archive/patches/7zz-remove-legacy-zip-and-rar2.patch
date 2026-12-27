@@ -1,0 +1,295 @@
+ShellCrate modification to 7-Zip 26.06
+Modified December 26, 2026
+
+Remove the traditional ZIP and RAR 2 ciphers. Reject those methods and
+use AES-256 by default for password-protected ZIP output.
+
+--- a/CPP/7zip/Bundles/Format7zF/Arc_gcc.mak
++++ b/CPP/7zip/Bundles/Format7zF/Arc_gcc.mak
+@@ -1,3 +1,4 @@
++# Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ include ../../LzmaDec_gcc.mak
+ 
+ LOCAL_FLAGS_ST =
+@@ -305,12 +306,10 @@
+   $O/Pbkdf2HmacSha1.o \
+   $O/RandGen.o \
+   $O/WzAes.o \
+-  $O/ZipCrypto.o \
+   $O/ZipStrong.o \
+ 
+ ifndef DISABLE_RAR
+ CRYPTO_OBJS += \
+-  $O/Rar20Crypto.o \
+   $O/Rar5Aes.o \
+   $O/RarAes.o \
+ 
+--- a/CPP/7zip/Archive/Rar/RarHandler.cpp
++++ b/CPP/7zip/Archive/Rar/RarHandler.cpp
+@@ -1,3 +1,4 @@
++// Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ // RarHandler.cpp
+ 
+ #include "StdAfx.h"
+@@ -25,7 +26,6 @@
+ 
+ #include "../../Compress/CopyCoder.h"
+ 
+-#include "../../Crypto/Rar20Crypto.h"
+ #include "../../Crypto/RarAes.h"
+ 
+ #include "../Common/FindSignature.h"
+@@ -1477,7 +1477,6 @@
+   CFilterCoder *filterStreamSpec = new CFilterCoder(false);
+   CMyComPtr<ISequentialInStream> filterStream = filterStreamSpec;
+ 
+-  CMyComPtr2<ICompressFilter, NCrypto::NRar2::CDecoder> rar20CryptoDecoder;
+   CMyComPtr2<ICompressFilter, NCrypto::NRar3::CDecoder> rar3CryptoDecoder;
+ 
+   CMyComPtr2<ISequentialInStream, CVolsInStream> volsInStream;
+@@ -1588,11 +1587,6 @@
+         */
+         RINOK(rar3CryptoDecoder->SetDecoderProperties2(item.Salt, item.HasSalt() ? sizeof(item.Salt) : 0))
+         filterStreamSpec->Filter = rar3CryptoDecoder;
+-      }
+-      else if (item.UnPackVersion >= 20)
+-      {
+-        rar20CryptoDecoder.Create_if_Empty();
+-        filterStreamSpec->Filter = rar20CryptoDecoder;
+       }
+       else
+       {
+@@ -1634,19 +1628,6 @@
+           }
+           rar3CryptoDecoder->SetPassword((const Byte *)buffer, len * 2);
+         }
+-        else
+-        {
+-          AString_Wipe oemPassword;
+-          if (password)
+-          {
+-            UString_Wipe unicode;
+-            unicode.SetFromBstr(password);
+-            if (unicode.Len() > kPasswordLen_MAX)
+-              unicode.DeleteFrom(kPasswordLen_MAX);
+-            UnicodeStringToMultiByte2(oemPassword, unicode, CP_OEMCP);
+-          }
+-          rar20CryptoDecoder->SetPassword((const Byte *)(const char *)oemPassword, oemPassword.Len());
+-        }
+       }
+       /*
+       else
+--- a/CPP/7zip/Archive/Zip/ZipAddCommon.h
++++ b/CPP/7zip/Archive/Zip/ZipAddCommon.h
+@@ -1,3 +1,4 @@
++// Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ // ZipAddCommon.h
+ 
+ #ifndef ZIP7_INC_ZIP_ADD_COMMON_H
+@@ -11,7 +12,6 @@
+ 
+ #include "../../Compress/CopyCoder.h"
+ 
+-#include "../../Crypto/ZipCrypto.h"
+ #include "../../Crypto/WzAes.h"
+ 
+ #include "ZipCompressionMode.h"
+@@ -47,7 +47,6 @@
+ 
+   CMyComPtr2<ISequentialOutStream, CFilterCoder> _cryptoStream;
+ 
+-  NCrypto::NZip::CEncoder *_filterSpec;
+   NCrypto::NWzAes::CEncoder *_filterAesSpec;
+ 
+   Byte *_buf;
+--- a/CPP/7zip/Archive/Zip/ZipAddCommon.cpp
++++ b/CPP/7zip/Archive/Zip/ZipAddCommon.cpp
+@@ -1,3 +1,4 @@
++// Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ // ZipAddCommon.cpp
+ 
+ #include "StdAfx.h"
+@@ -186,7 +187,7 @@
+     DECL_EXTERNAL_CODECS_LOC_VARS
+     ISequentialInStream *inStream, IOutStream *outStream,
+     bool inSeqMode, bool outSeqMode,
+-    UInt32 fileTime,
++    UInt32 /* fileTime */,
+     UInt64 expectedDataSize, bool expectedDataSize_IsConfirmed,
+     ICompressProgressInfo *progress, CCompressingResult &opRes)
+ {
+@@ -234,8 +235,6 @@
+     if (inSeqMode || outSeqMode || !inStream2)
+       numTestMethods = 1;
+ 
+-  UInt32 crc = 0;
+-  bool crc_IsCalculated = false;
+   
+   CFilterCoder::C_OutStream_Releaser outStreamReleaser;
+   // opRes.ExtractVersion = NCompressionMethod::kExtractVersion_Default;
+@@ -285,34 +284,7 @@
+         RINOK(_filterAesSpec->WriteHeader(outStream))
+       }
+       else
+-      {
+-        if (!_cryptoStream->Filter)
+-        {
+-          _cryptoStream->Filter = _filterSpec = new NCrypto::NZip::CEncoder;
+-          _filterSpec->CryptoSetPassword((const Byte *)(const char *)_options.Password, _options.Password.Len());
+-        }
+-        
+-        UInt32 check;
+-        
+-        if (descriptorMode)
+-        {
+-          // it's Info-ZIP modification for stream_mode descriptor_mode (bit 3 of the general purpose bit flag is set)
+-          check = (fileTime & 0xFFFF);
+-        }
+-        else
+-        {
+-          if (!crc_IsCalculated)
+-          {
+-            RINOK(CalcStreamCRC(inStream, crc))
+-            crc_IsCalculated = true;
+-            RINOK(InStream_SeekToBegin(inStream2))
+-            inCrcStream->Init();
+-          }
+-          check = (crc >> 16);
+-        }
+-        
+-        RINOK(_filterSpec->WriteHeader_Check16(outStream, (UInt16)check))
+-      }
++        return E_NOTIMPL;
+       
+       if (method == NCompressionMethod::kStore)
+       {
+@@ -471,7 +443,7 @@
+     if (_options.Password_Defined)
+     {
+       if (opRes.PackSize < opRes.UnpackSize +
+-          (_options.IsAesMode ? _filterAesSpec->GetAddPackSize() : NCrypto::NZip::kHeaderSize))
++          _filterAesSpec->GetAddPackSize())
+         break;
+     }
+     else if (opRes.PackSize < opRes.UnpackSize)
+--- a/CPP/7zip/Archive/Zip/ZipHandler.cpp
++++ b/CPP/7zip/Archive/Zip/ZipHandler.cpp
+@@ -1,3 +1,4 @@
++// Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ // ZipHandler.cpp
+ 
+ #include "StdAfx.h"
+@@ -29,7 +30,6 @@
+ #include "../../Compress/ZstdDecoder.h"
+ 
+ #include "../../Crypto/WzAes.h"
+-#include "../../Crypto/ZipCrypto.h"
+ #include "../../Crypto/ZipStrong.h"
+ 
+ #include "../Common/ItemNameUtils.h"
+@@ -108,7 +108,7 @@
+ };
+ 
+ #define kMethod_AES "AES"
+-#define kMethod_ZipCrypto "ZipCrypto"
++#define kMethod_ZipCrypto "ZipCrypto (unsupported)"
+ #define kMethod_StrongCrypto "StrongCrypto"
+ 
+ static const char * const kDeflateLevels[4] =
+@@ -855,7 +855,6 @@
+ 
+ class CZipDecoder
+ {
+-  CMyComPtr2<ICompressFilter, NCrypto::NZip::CDecoder> _zipCryptoDecoder;
+   CMyComPtr2<ICompressFilter, NCrypto::NZipStrong::CDecoder> _pkAesDecoder;
+   CMyComPtr2<ICompressFilter, NCrypto::NWzAes::CDecoder> _wzAesDecoder;
+ 
+@@ -1078,8 +1077,8 @@
+     }
+     else
+     {
+-      _zipCryptoDecoder.Create_if_Empty();
+-      cryptoFilter = _zipCryptoDecoder;
++      res = NExtract::NOperationResult::kUnsupportedMethod;
++      return S_OK;
+     }
+     
+     CMyComPtr<ICryptoSetPassword> cryptoSetPassword;
+@@ -1288,31 +1287,7 @@
+         }
+       }
+       else
+-      {
+-        result = _zipCryptoDecoder->ReadHeader(inStream);
+-        if (result == S_OK)
+-        {
+-          _zipCryptoDecoder->Init_BeforeDecode();
+-          
+-          /* Info-ZIP modification to ZipCrypto format:
+-               if bit 3 of the general purpose bit flag is set,
+-               it uses high byte of 16-bit File Time.
+-             Info-ZIP code probably writes 2 bytes of File Time.
+-             We check only 1 byte. */
+-
+-          // UInt32 v1 = GetUi16(_zipCryptoDecoder->_header + NCrypto::NZip::kHeaderSize - 2);
+-          // UInt32 v2 = (item.HasDescriptor() ? (item.Time & 0xFFFF) : (item.Crc >> 16));
+-
+-          Byte v1 = _zipCryptoDecoder->_header[NCrypto::NZip::kHeaderSize - 1];
+-          Byte v2 = (Byte)(item.HasDescriptor() ? (item.Time >> 8) : (item.Crc >> 24));
+-
+-          if (v1 != v2)
+-          {
+-            res = NExtract::NOperationResult::kWrongPassword;
+-            return S_OK;
+-          }
+-        }
+-      }
++        return E_NOTIMPL;
+     }
+ 
+     if (result == S_OK)
+--- a/CPP/7zip/Archive/Zip/ZipHandlerOut.cpp
++++ b/CPP/7zip/Archive/Zip/ZipHandlerOut.cpp
+@@ -1,3 +1,4 @@
++// Modified by Ighor July on 2026-12-26 to exclude legacy ZIP and RAR 2 encryption.
+ // ZipHandlerOut.cpp
+ 
+ #include "StdAfx.h"
+@@ -102,7 +103,6 @@
+   CObjectVector<CUpdateItem> updateItems;
+   updateItems.ClearAndReserve(numItems);
+ 
+-  bool thereAreAesUpdates = false;
+   UInt64 largestSize = 0;
+   bool largestSizeDefined = false;
+ 
+@@ -136,8 +136,6 @@
+     if (existInArchive)
+     {
+       const CItemEx &inputItem = m_Items[indexInArc];
+-      if (inputItem.IsAesEncrypted())
+-        thereAreAesUpdates = true;
+       if (!IntToBool(newProps))
+         ui.IsDir = inputItem.IsDir();
+       // ui.IsAltStream = inputItem.IsAltStream();
+@@ -410,7 +408,7 @@
+     if (options.Password_Defined)
+     {
+       if (!m_ForceAesMode)
+-        options.IsAesMode = thereAreAesUpdates;
++        options.IsAesMode = true;  // Use AES-256 by default for password-protected ZIP.
+ 
+       if (!IsSimpleAsciiString(password))
+         return E_INVALIDARG;
+@@ -537,11 +535,6 @@
+           _props.IsAesMode = true;
+           m_ForceAesMode = true;
+         }
+-        else if (StringsAreEqualNoCase_Ascii(m, "ZipCrypto"))
+-        {
+-          _props.IsAesMode = false;
+-          m_ForceAesMode = true;
+-        }
+         else
+           return E_INVALIDARG;
+       }

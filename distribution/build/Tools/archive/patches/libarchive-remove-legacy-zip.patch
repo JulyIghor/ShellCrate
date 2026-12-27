@@ -1,0 +1,695 @@
+ShellCrate modification to libarchive 3.8.12
+Modified December 26, 2026
+
+Remove traditional ZIP encryption and decryption. Keep explicit AES options
+and reject unsupported encryption requests.
+
+--- a/libarchive/archive_read_support_format_zip.c
++++ b/libarchive/archive_read_support_format_zip.c
+@@ -1,3 +1,4 @@
++/* Modified by Ighor July on 2026-12-26 to exclude traditional ZIP encryption. */
+ /*-
+  * Copyright (c) 2004-2013 Tim Kientzle
+  * Copyright (c) 2011-2012,2014 Michihiro NAKAJIMA
+@@ -130,10 +131,6 @@
+ 	}			aes_extra;
+ };
+ 
+-struct trad_enc_ctx {
+-	uint32_t	keys[3];
+-};
+-
+ /* Bits used in zip_flags. */
+ #define ZIP_ENCRYPTED	(1 << 0)
+ #define ZIP_LENGTH_AT_END	(1 << 3) /* Also called "Streaming bit" */
+@@ -248,8 +245,6 @@
+ 	size_t 			decrypted_bytes_remaining;
+ 
+ 	/* Traditional PKWARE decryption. */
+-	struct trad_enc_ctx	tctx;
+-	char			tctx_valid;
+ 
+ 	/* WinZip AES decryption. */
+ 	/* Contexts used for AES decryption. */
+@@ -294,10 +289,6 @@
+ 	size_t *size, int64_t *offset);
+ #endif
+ 
+-static void
+-trad_enc_decrypt_update(struct trad_enc_ctx *, const uint8_t *, size_t,
+-    uint8_t *, size_t);
+-
+ /* This function is used by Ppmd8_DecodeSymbol during decompression of Ppmd8
+  * streams inside ZIP files. It has 2 purposes: one is to fetch the next
+  * compressed byte from the stream, second one is to increase the counter how
+@@ -315,12 +306,9 @@
+ 		return 0;
+ 	}
+ 
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		uint8_t val;
+-		if (zip->tctx_valid) {
+-			trad_enc_decrypt_update(&zip->tctx,
+-			    data, 1, &val, 1);
+-		} else {
++		{
+ 			size_t dsize = 1;
+ 			archive_decrypto_aes_ctr_update(&zip->cctx,
+ 			    data, 1, &val, &dsize);
+@@ -343,69 +331,6 @@
+ }
+ 
+ /* ------------------------------------------------------------------------ */
+-
+-/*
+-  Traditional PKWARE Decryption functions.
+- */
+-
+-static void
+-trad_enc_update_keys(struct trad_enc_ctx *ctx, uint8_t c)
+-{
+-	uint8_t t;
+-#define CRC32(c, b) (__archive_crc32(c ^ 0xffffffffUL, &b, 1) ^ 0xffffffffUL)
+-
+-	ctx->keys[0] = CRC32(ctx->keys[0], c);
+-	ctx->keys[1] = (ctx->keys[1] + (ctx->keys[0] & 0xff)) * 134775813L + 1;
+-	t = (ctx->keys[1] >> 24) & 0xff;
+-	ctx->keys[2] = CRC32(ctx->keys[2], t);
+-#undef CRC32
+-}
+-
+-static uint8_t
+-trad_enc_decrypt_byte(struct trad_enc_ctx *ctx)
+-{
+-	unsigned temp = ctx->keys[2] | 2;
+-	return (uint8_t)((temp * (temp ^ 1)) >> 8) & 0xff;
+-}
+-
+-static void
+-trad_enc_decrypt_update(struct trad_enc_ctx *ctx, const uint8_t *in,
+-    size_t in_len, uint8_t *out, size_t out_len)
+-{
+-	unsigned i, max;
+-
+-	max = (unsigned)((in_len < out_len)? in_len: out_len);
+-
+-	for (i = 0; i < max; i++) {
+-		uint8_t t = in[i] ^ trad_enc_decrypt_byte(ctx);
+-		out[i] = t;
+-		trad_enc_update_keys(ctx, t);
+-	}
+-}
+-
+-static int
+-trad_enc_init(struct trad_enc_ctx *ctx, const char *pw, size_t pw_len,
+-    const uint8_t *key, size_t key_len, uint8_t *crcchk)
+-{
+-	uint8_t header[12];
+-
+-	if (key_len < 12) {
+-		*crcchk = 0xff;
+-		return -1;
+-	}
+-
+-	ctx->keys[0] = 305419896L;
+-	ctx->keys[1] = 591751049L;
+-	ctx->keys[2] = 878082192L;
+-
+-	for (;pw_len; --pw_len)
+-		trad_enc_update_keys(ctx, *pw++);
+-
+-	trad_enc_decrypt_update(ctx, key, 12, header, 12);
+-	/* Return the last byte for CRC check. */
+-	*crcchk = header[11];
+-	return 0;
+-}
+ 
+ #if 0
+ static void
+@@ -464,16 +389,12 @@
+ 		return (ARCHIVE_FATAL);
+ 	}
+ 
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		to_decrypt = in_len;
+ 		if (to_decrypt > zip->decrypted_buffer_size)
+ 			to_decrypt = zip->decrypted_buffer_size;
+ 
+-		if (zip->tctx_valid) {
+-			trad_enc_decrypt_update(&zip->tctx,
+-			    raw, to_decrypt,
+-			    zip->decrypted_buffer, to_decrypt);
+-		} else {
++		{
+ 			size_t dsize = to_decrypt;
+ 			archive_decrypto_aes_ctr_update(&zip->cctx,
+ 			    raw, to_decrypt,
+@@ -512,7 +433,7 @@
+ 	if (bytes_avail < 0)
+ 		bytes_avail = 0;
+ 
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		if (zip->decrypted_bytes_remaining < (size_t)bytes_avail) {
+ 			size_t buff_remaining =
+ 			    (zip->decrypted_buffer +
+@@ -544,15 +465,7 @@
+ 				}
+ 			}
+ 			if (buff_remaining > 0) {
+-				if (zip->tctx_valid) {
+-					trad_enc_decrypt_update(&zip->tctx,
+-					    (const uint8_t *)compressed_buff
+-					      + zip->decrypted_bytes_remaining,
+-					    buff_remaining,
+-					    zip->decrypted_ptr
+-					      + zip->decrypted_bytes_remaining,
+-					    buff_remaining);
+-				} else {
++				{
+ 					size_t dsize = buff_remaining;
+ 					archive_decrypto_aes_ctr_update(
+ 					    &zip->cctx,
+@@ -581,7 +494,7 @@
+ static void
+ zip_read_decrypt_update(struct zip *zip, ssize_t to_consume, const void *sp)
+ {
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		zip->decrypted_bytes_remaining -= to_consume;
+ 		if (zip->decrypted_bytes_remaining == 0)
+ 			zip->decrypted_ptr = zip->decrypted_buffer;
+@@ -2057,16 +1970,12 @@
+ 		if (bytes_avail > zip->entry_bytes_remaining)
+ 			bytes_avail = (ssize_t)zip->entry_bytes_remaining;
+ 	}
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		size_t dec_size = bytes_avail;
+ 
+ 		if (dec_size > zip->decrypted_buffer_size)
+ 			dec_size = zip->decrypted_buffer_size;
+-		if (zip->tctx_valid) {
+-			trad_enc_decrypt_update(&zip->tctx,
+-			    (const uint8_t *)buff, dec_size,
+-			    zip->decrypted_buffer, dec_size);
+-		} else {
++		{
+ 			size_t dsize = dec_size;
+ 			archive_hmac_sha1_update(&zip->hctx,
+ 			    (const uint8_t *)buff, dec_size);
+@@ -2217,7 +2126,7 @@
+ 		return (ARCHIVE_FATAL);
+ 	}
+ 
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		const void *decrypted;
+ 		size_t out_len;
+ 		size_t consumed;
+@@ -2587,7 +2496,7 @@
+ 	zip->zipx_ppmd_read_compressed = 0;
+ 
+ 	/* Read Ppmd8 header (2 bytes). */
+-	if (zip->tctx_valid || zip->cctx_valid) {
++	if (zip->cctx_valid) {
+ 		size_t out_len;
+ 		size_t consumed;
+ 		int ret;
+@@ -3385,73 +3294,9 @@
+ static int
+ init_traditional_PKWARE_decryption(struct archive_read *a)
+ {
+-	struct zip *zip = a->format->data;
+-	const void *p;
+-	int retry;
+-	int r;
+-
+-	if (zip->tctx_valid)
+-		return (ARCHIVE_OK);
+-
+-	/*
+-	   Read the 12 bytes encryption header stored at
+-	   the start of the data area.
+-	 */
+-#define ENC_HEADER_SIZE	12
+-	if (0 == (zip->entry->zip_flags & ZIP_LENGTH_AT_END)
+-	    && zip->entry_bytes_remaining < ENC_HEADER_SIZE) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+-		    "Truncated Zip encrypted body: only %jd bytes available",
+-		    (intmax_t)zip->entry_bytes_remaining);
+-		return (ARCHIVE_FATAL);
+-	}
+-
+-	p = __archive_read_ahead(a, ENC_HEADER_SIZE, NULL);
+-	if (p == NULL) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_FILE_FORMAT,
+-		    "Truncated ZIP file data");
+-		return (ARCHIVE_FATAL);
+-	}
+-
+-	for (retry = 0;; retry++) {
+-		const char *passphrase;
+-		uint8_t crcchk;
+-
+-		passphrase = __archive_read_next_passphrase(a);
+-		if (passphrase == NULL) {
+-			archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-			    (retry > 0)?
+-				"Incorrect passphrase":
+-				"Passphrase required for this entry");
+-			return (ARCHIVE_FAILED);
+-		}
+-
+-		/*
+-		 * Initialize ctx for Traditional PKWARE Decryption.
+-		 */
+-		r = trad_enc_init(&zip->tctx, passphrase, strlen(passphrase),
+-			p, ENC_HEADER_SIZE, &crcchk);
+-		if (r == 0 && crcchk == zip->entry->decdat)
+-			break;/* The passphrase is OK. */
+-		if (retry > 10000) {
+-			/* Avoid infinity loop. */
+-			archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-			    "Too many incorrect passphrases");
+-			return (ARCHIVE_FAILED);
+-		}
+-	}
+-
+-	__archive_read_consume(a, ENC_HEADER_SIZE);
+-	zip->tctx_valid = 1;
+-	if (0 == (zip->entry->zip_flags & ZIP_LENGTH_AT_END)) {
+-	    zip->entry_bytes_remaining -= ENC_HEADER_SIZE;
+-	}
+-	/*zip->entry_uncompressed_bytes_read += ENC_HEADER_SIZE;*/
+-	zip->entry_compressed_bytes_read += ENC_HEADER_SIZE;
+-	zip->decrypted_bytes_remaining = 0;
+-
+-	return (zip_alloc_decryption_buffer(a));
+-#undef ENC_HEADER_SIZE
++	archive_set_error(&a->archive, ENOTSUP,
++	    "Traditional ZIP encryption is unsupported. Use AES.");
++	return (ARCHIVE_FAILED);
+ }
+ 
+ static int
+@@ -3924,7 +3769,7 @@
+ 		archive_decrypto_aes_ctr_release(&zip->cctx);
+ 	if (zip->hctx_valid)
+ 		archive_hmac_sha1_cleanup(&zip->hctx);
+-	zip->tctx_valid = zip->cctx_valid = zip->hctx_valid = 0;
++	zip->cctx_valid = zip->hctx_valid = 0;
+ 	__archive_read_reset_passphrase(a);
+ 
+ 	/* Search ahead for the next local file header. */
+@@ -4805,7 +4650,7 @@
+ 		archive_decrypto_aes_ctr_release(&zip->cctx);
+ 	if (zip->hctx_valid)
+ 		archive_hmac_sha1_cleanup(&zip->hctx);
+-	zip->tctx_valid = zip->cctx_valid = zip->hctx_valid = 0;
++	zip->cctx_valid = zip->hctx_valid = 0;
+ 	__archive_read_reset_passphrase(a);
+ 
+ 	/* File entries are sorted by the header offset, we should mostly
+--- a/libarchive/archive_write_set_format_zip.c
++++ b/libarchive/archive_write_set_format_zip.c
+@@ -1,3 +1,4 @@
++/* Modified by Ighor July on 2026-12-26 to exclude traditional ZIP encryption. */
+ /*-
+  * Copyright (c) 2008 Anselm Strauss
+  * Copyright (c) 2009 Joerg Sonnenberger
+@@ -106,12 +107,10 @@
+ 
+ enum encryption {
+ 	ENCRYPTION_NONE	= 0,
+-	ENCRYPTION_TRADITIONAL, /* Traditional PKWARE encryption. */
+ 	ENCRYPTION_WINZIP_AES128, /* WinZIP AES-128 encryption. */
+ 	ENCRYPTION_WINZIP_AES256, /* WinZIP AES-256 encryption. */
+ };
+ 
+-#define TRAD_HEADER_SIZE	12
+ /*
+  * See "WinZip - AES Encryption Information"
+  *     http://www.winzip.com/aes_info.htm
+@@ -137,10 +136,6 @@
+ 	unsigned char *p;
+ };
+ 
+-struct trad_enc_ctx {
+-	uint32_t keys[3];
+-};
+-
+ struct zip {
+ 	int64_t entry_offset;
+ 	int64_t entry_compressed_size;
+@@ -153,9 +148,6 @@
+ 	enum compression entry_compression;
+ 	enum encryption  entry_encryption;
+ 	int entry_flags;
+-	struct trad_enc_ctx tctx;
+-	char tctx_valid;
+-	unsigned char trad_chkdat;
+ 	unsigned aes_vendor;
+ 	archive_crypto_ctx cctx;
+ 	char cctx_valid;
+@@ -236,11 +228,6 @@
+ static int write_path(struct archive_entry *, struct archive_write *);
+ static void copy_path(struct archive_entry *, unsigned char *);
+ static struct archive_string_conv *get_sconv(struct archive_write *, struct zip *);
+-static int trad_enc_init(struct trad_enc_ctx *, const char *, size_t);
+-static unsigned trad_enc_encrypt_update(struct trad_enc_ctx *, const uint8_t *,
+-    size_t, uint8_t *, size_t);
+-static int init_traditional_pkware_encryption(struct archive_write *);
+-static int is_traditional_pkware_encryption_supported(void);
+ static int init_winzip_aes_encryption(struct archive_write *);
+ static int is_winzip_aes_encryption_supported(int encryption);
+ 
+@@ -470,13 +457,9 @@
+ 		} else if (val[0] == '1' || strcmp(val, "traditional") == 0
+ 		    || strcmp(val, "zipcrypt") == 0
+ 		    || strcmp(val, "ZipCrypt") == 0) {
+-			if (is_traditional_pkware_encryption_supported()) {
+-				zip->encryption_type = ENCRYPTION_TRADITIONAL;
+-				ret = ARCHIVE_OK;
+-			} else {
+-				archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-				    "encryption not supported");
+-			}
++			archive_set_error(&a->archive, ENOTSUP,
++			    "Traditional ZIP encryption is unsupported. Specify aes256.");
++			return (ARCHIVE_FAILED);
+ 		} else if (strcmp(val, "aes128") == 0) {
+ 			if (is_winzip_aes_encryption_supported(
+ 			    ENCRYPTION_WINZIP_AES128)) {
+@@ -847,13 +830,12 @@
+ 		archive_encrypto_aes_ctr_release(&zip->cctx);
+ 	if (zip->hctx_valid)
+ 		archive_hmac_sha1_cleanup(&zip->hctx);
+-	zip->tctx_valid = zip->cctx_valid = zip->hctx_valid = 0;
++	zip->cctx_valid = zip->hctx_valid = 0;
+ 
+ 	if (type == AE_IFREG
+ 		    &&(!archive_entry_size_is_set(entry)
+ 			|| archive_entry_size(entry) > 0)) {
+ 		switch (zip->encryption_type) {
+-		case ENCRYPTION_TRADITIONAL:
+ 		case ENCRYPTION_WINZIP_AES128:
+ 		case ENCRYPTION_WINZIP_AES256:
+ 			zip->entry_flags |= ZIP_ENTRY_FLAG_ENCRYPTED;
+@@ -1033,10 +1015,6 @@
+ 
+ 		if (zip->entry_flags & ZIP_ENTRY_FLAG_ENCRYPTED) {
+ 			switch (zip->entry_encryption) {
+-			case ENCRYPTION_TRADITIONAL:
+-				additional_size = TRAD_HEADER_SIZE;
+-				MIN_VERSION_NEEDED(20);
+-				break;
+ 			case ENCRYPTION_WINZIP_AES128:
+ 				additional_size = WINZIP_AES128_HEADER_SIZE
+ 				    + AUTH_CODE_SIZE;
+@@ -1133,7 +1111,6 @@
+ 
+ 		if (zip->entry_flags & ZIP_ENTRY_FLAG_ENCRYPTED) {
+ 			switch (zip->entry_encryption) {
+-			case ENCRYPTION_TRADITIONAL:
+ 			case ENCRYPTION_WINZIP_AES128:
+ 			case ENCRYPTION_WINZIP_AES256:
+ 				MIN_VERSION_NEEDED(20);
+@@ -1163,13 +1140,6 @@
+ 		archive_le32enc(local_header + 22, (uint32_t)zip->entry_uncompressed_size);
+ 	}
+ 	archive_le16enc(local_header + 26, (uint16_t)filename_length);
+-
+-	if (zip->entry_encryption == ENCRYPTION_TRADITIONAL) {
+-		if (zip->entry_flags & ZIP_ENTRY_FLAG_LENGTH_AT_END)
+-			zip->trad_chkdat = local_header[11];
+-		else
+-			zip->trad_chkdat = local_header[17];
+-	}
+ 
+ 	/* Format as much of central directory file header as we can: */
+ 	zip->file_header = cd_alloc(zip, 46);
+@@ -1516,15 +1486,6 @@
+ 
+ 	if (zip->entry_flags & ZIP_ENTRY_FLAG_ENCRYPTED) {
+ 		switch (zip->entry_encryption) {
+-		case ENCRYPTION_TRADITIONAL:
+-			/* Initialize traditional PKWARE encryption context. */
+-			if (!zip->tctx_valid) {
+-				ret = init_traditional_pkware_encryption(a);
+-				if (ret != ARCHIVE_OK)
+-					return (ret);
+-				zip->tctx_valid = 1;
+-			}
+-			break;
+ 		case ENCRYPTION_WINZIP_AES128:
+ 		case ENCRYPTION_WINZIP_AES256:
+ 			if (!zip->cctx_valid) {
+@@ -1542,18 +1503,14 @@
+ 
+ 	switch (zip->entry_compression) {
+ 	case COMPRESSION_STORE:
+-		if (zip->tctx_valid || zip->cctx_valid) {
++		if (zip->cctx_valid) {
+ 			const uint8_t *rb = (const uint8_t *)buff;
+ 			const uint8_t * const re = rb + s;
+ 
+ 			while (rb < re) {
+ 				size_t l;
+ 
+-				if (zip->tctx_valid) {
+-					l = trad_enc_encrypt_update(&zip->tctx,
+-					    rb, re - rb,
+-					    zip->buf, zip->len_buf);
+-				} else {
++				{
+ 					l = zip->len_buf;
+ 					ret = archive_encrypto_aes_ctr_update(
+ 					    &zip->cctx,
+@@ -1591,11 +1548,7 @@
+ 			if (ret == Z_STREAM_ERROR)
+ 				return (ARCHIVE_FATAL);
+ 			if (zip->stream.deflate.avail_out == 0) {
+-				if (zip->tctx_valid) {
+-					trad_enc_encrypt_update(&zip->tctx,
+-					    zip->buf, zip->len_buf,
+-					    zip->buf, zip->len_buf);
+-				} else if (zip->cctx_valid) {
++				if (zip->cctx_valid) {
+ 					size_t outl = zip->len_buf;
+ 					ret = archive_encrypto_aes_ctr_update(
+ 					    &zip->cctx,
+@@ -1633,11 +1586,7 @@
+ 			if (ZSTD_isError(zret))
+ 				return (ARCHIVE_FATAL);
+ 			if (zip->stream.zstd.out.pos == zip->stream.zstd.out.size) {
+-				if (zip->tctx_valid) {
+-					trad_enc_encrypt_update(&zip->tctx,
+-						zip->buf, zip->len_buf,
+-						zip->buf, zip->len_buf);
+-				} else if (zip->cctx_valid) {
++				if (zip->cctx_valid) {
+ 					size_t outl = zip->len_buf;
+ 					ret = archive_encrypto_aes_ctr_update(
+ 						&zip->cctx,
+@@ -1674,11 +1623,7 @@
+ 			if (ret != BZ_RUN_OK)
+ 				return (ARCHIVE_FATAL);
+ 			if (zip->stream.bzip2.avail_out == 0) {
+-				if (zip->tctx_valid) {
+-					trad_enc_encrypt_update(&zip->tctx,
+-						zip->buf, zip->len_buf,
+-						zip->buf, zip->len_buf);
+-				} else if (zip->cctx_valid) {
++				if (zip->cctx_valid) {
+ 					size_t outl = zip->len_buf;
+ 					ret = archive_encrypto_aes_ctr_update(
+ 						&zip->cctx,
+@@ -1752,18 +1697,14 @@
+ 			uint8_t buf[9] = { LZMA_VERSION_MAJOR, LZMA_VERSION_MINOR, 5, 0 };
+ 			lzma_lzma_props_encode(&zip->stream.lzma.options, buf + 4);
+ 			const size_t sh = 9;
+-			if (zip->tctx_valid || zip->cctx_valid) {
++			if (zip->cctx_valid) {
+ 				uint8_t* header = buf;
+ 				const uint8_t * const rh = header + sh;
+ 
+ 				while (header < rh) {
+ 					size_t l;
+ 
+-					if (zip->tctx_valid) {
+-						l = trad_enc_encrypt_update(&zip->tctx,
+-							header, rh - header,
+-							zip->buf, zip->len_buf);
+-					} else {
++					{
+ 						l = zip->len_buf;
+ 						ret = archive_encrypto_aes_ctr_update(
+ 							&zip->cctx,
+@@ -1802,11 +1743,7 @@
+ 			if (ret == LZMA_MEM_ERROR)
+ 				return (ARCHIVE_FATAL);
+ 			if (zip->stream.lzma.context.avail_out == 0) {
+-				if (zip->tctx_valid) {
+-					trad_enc_encrypt_update(&zip->tctx,
+-						zip->buf, zip->len_buf,
+-						zip->buf, zip->len_buf);
+-				} else if (zip->cctx_valid) {
++				if (zip->cctx_valid) {
+ 					size_t outl = zip->len_buf;
+ 					ret = archive_encrypto_aes_ctr_update(
+ 						&zip->cctx,
+@@ -1866,10 +1803,7 @@
+ 			if (ret == Z_STREAM_ERROR)
+ 				return (ARCHIVE_FATAL);
+ 			remainder = zip->len_buf - zip->stream.deflate.avail_out;
+-			if (zip->tctx_valid) {
+-				trad_enc_encrypt_update(&zip->tctx,
+-				    zip->buf, remainder, zip->buf, remainder);
+-			} else if (zip->cctx_valid) {
++			if (zip->cctx_valid) {
+ 				size_t outl = remainder;
+ 				ret = archive_encrypto_aes_ctr_update(
+ 				    &zip->cctx, zip->buf, remainder,
+@@ -1911,10 +1845,7 @@
+ 			else if (ret != BZ_RUN_OK && ret != BZ_FINISH_OK)
+ 				return (ARCHIVE_FATAL);
+ 			remainder = zip->len_buf - zip->stream.bzip2.avail_out;
+-			if (zip->tctx_valid) {
+-				trad_enc_encrypt_update(&zip->tctx,
+-				    zip->buf, remainder, zip->buf, remainder);
+-			} else if (zip->cctx_valid) {
++			if (zip->cctx_valid) {
+ 				size_t outl = remainder;
+ 				ret = archive_encrypto_aes_ctr_update(
+ 				    &zip->cctx, zip->buf, remainder,
+@@ -1956,10 +1887,7 @@
+ 			else if (ZSTD_isError(zret))
+ 				return (ARCHIVE_FATAL);
+ 			remainder = zip->len_buf - (zip->stream.zstd.out.size - zip->stream.zstd.out.pos);
+-			if (zip->tctx_valid) {
+-				trad_enc_encrypt_update(&zip->tctx,
+-				    zip->buf, remainder, zip->buf, remainder);
+-			} else if (zip->cctx_valid) {
++			if (zip->cctx_valid) {
+ 				size_t outl = remainder;
+ 				ret = archive_encrypto_aes_ctr_update(
+ 				    &zip->cctx, zip->buf, remainder,
+@@ -2004,10 +1932,7 @@
+ 			else if (ret == LZMA_MEM_ERROR)
+ 				return (ARCHIVE_FATAL);
+ 			remainder = zip->len_buf - zip->stream.lzma.context.avail_out;
+-			if (zip->tctx_valid) {
+-				trad_enc_encrypt_update(&zip->tctx,
+-				    zip->buf, remainder, zip->buf, remainder);
+-			} else if (zip->cctx_valid) {
++			if (zip->cctx_valid) {
+ 				size_t outl = remainder;
+ 				ret = archive_encrypto_aes_ctr_update(
+ 				    &zip->cctx, zip->buf, remainder,
+@@ -2331,103 +2256,6 @@
+ 	return (zip->sconv_default);
+ }
+ 
+-/*
+-  Traditional PKWARE Decryption functions.
+- */
+-
+-static void
+-trad_enc_update_keys(struct trad_enc_ctx *ctx, uint8_t c)
+-{
+-	uint8_t t;
+-#define CRC32(c, b) (__archive_crc32(c ^ 0xffffffffUL, &b, 1) ^ 0xffffffffUL)
+-
+-	ctx->keys[0] = CRC32(ctx->keys[0], c);
+-	ctx->keys[1] = (ctx->keys[1] + (ctx->keys[0] & 0xff)) * 134775813L + 1;
+-	t = (ctx->keys[1] >> 24) & 0xff;
+-	ctx->keys[2] = CRC32(ctx->keys[2], t);
+-#undef CRC32
+-}
+-
+-static uint8_t
+-trad_enc_decrypt_byte(struct trad_enc_ctx *ctx)
+-{
+-	unsigned temp = ctx->keys[2] | 2;
+-	return (uint8_t)((temp * (temp ^ 1)) >> 8) & 0xff;
+-}
+-
+-static unsigned
+-trad_enc_encrypt_update(struct trad_enc_ctx *ctx, const uint8_t *in,
+-    size_t in_len, uint8_t *out, size_t out_len)
+-{
+-	unsigned i, max;
+-
+-	max = (unsigned)((in_len < out_len)? in_len: out_len);
+-
+-	for (i = 0; i < max; i++) {
+-		uint8_t t = in[i];
+-		out[i] = t ^ trad_enc_decrypt_byte(ctx);
+-		trad_enc_update_keys(ctx, t);
+-	}
+-	return i;
+-}
+-
+-static int
+-trad_enc_init(struct trad_enc_ctx *ctx, const char *pw, size_t pw_len)
+-{
+-	ctx->keys[0] = 305419896L;
+-	ctx->keys[1] = 591751049L;
+-	ctx->keys[2] = 878082192L;
+-
+-	for (;pw_len; --pw_len)
+-		trad_enc_update_keys(ctx, *pw++);
+-	return 0;
+-}
+-
+-static int
+-is_traditional_pkware_encryption_supported(void)
+-{
+-	uint8_t key[TRAD_HEADER_SIZE];
+-
+-	if (archive_random(key, sizeof(key)-1) != ARCHIVE_OK)
+-		return (0);
+-	return (1);
+-}
+-
+-static int
+-init_traditional_pkware_encryption(struct archive_write *a)
+-{
+-	struct zip *zip = a->format_data;
+-	const char *passphrase;
+-	uint8_t key[TRAD_HEADER_SIZE];
+-	uint8_t key_encrypted[TRAD_HEADER_SIZE];
+-	int ret;
+-
+-	passphrase = __archive_write_get_passphrase(a);
+-	if (passphrase == NULL) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-		    "Encryption needs passphrase");
+-		return ARCHIVE_FAILED;
+-	}
+-	if (archive_random(key, sizeof(key)-1) != ARCHIVE_OK) {
+-		archive_set_error(&a->archive, ARCHIVE_ERRNO_MISC,
+-		    "Can't generate random number for encryption");
+-		return ARCHIVE_FATAL;
+-	}
+-	trad_enc_init(&zip->tctx, passphrase, strlen(passphrase));
+-	/* Set the last key code which will be used as a check code
+-	 * for verifying passphrase in decryption. */
+-	key[TRAD_HEADER_SIZE-1] = zip->trad_chkdat;
+-	trad_enc_encrypt_update(&zip->tctx, key, TRAD_HEADER_SIZE,
+-	    key_encrypted, TRAD_HEADER_SIZE);
+-	/* Write encrypted keys in the top of the file content. */
+-	ret = __archive_write_output(a, key_encrypted, TRAD_HEADER_SIZE);
+-	if (ret != ARCHIVE_OK)
+-		return (ret);
+-	zip->written_bytes += TRAD_HEADER_SIZE;
+-	zip->entry_compressed_written += TRAD_HEADER_SIZE;
+-	return (ret);
+-}
+-
+ static int
+ init_winzip_aes_encryption(struct archive_write *a)
+ {

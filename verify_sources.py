@@ -9,6 +9,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
+BUILD_COMMANDS = ('mc', 'zsh', 'rsync-ssh', '7zz', 'bsdtar', 'bsdcpio', 'bsdcat', 'bsdunzip')
 
 
 def safe_path(name):
@@ -32,12 +33,22 @@ def hash_stream(stream, output=None):
     return h.hexdigest()
 
 
+def dependencies(lock, entry):
+    required = set(entry['sourceBuild']['dependencies'])
+    for dep in reversed(lock['buildDependencies']):
+        if dep['id'] in required:
+            required.update(dep.get('dependencies', []))
+    selected = [t for t in lock['buildDependencies'] if t['id'] in required]
+    if {t['id'] for t in selected} != required:
+        raise ValueError('Missing build dependency for ' + entry['id'])
+    return selected
+
+
 def build_hashes(dist, index, command):
     lock = json.loads((dist / 'build/Tools/index.json').read_text())
     entry = next(t for t in lock['tools'] if t['id'] == command and t.get('sourceBuild'))
     hashes = {entry['sha256']}
-    if command == 'mc':
-        hashes.update(t['sha256'] for t in lock['buildDependencies'])
+    hashes.update(t['sha256'] for t in dependencies(lock, entry))
     for formula in entry['sourceBuild'].get('staticBottles', []):
         hashes.update(index['linkInputs'][formula].values())
     return hashes
@@ -48,6 +59,11 @@ def verify_references(dist, index, digests):
     packages = json.loads((dist / 'packages.json').read_text())
     lock = json.loads((dist / 'build/Tools/index.json').read_text())
     locked = {tool['id']: tool for tool in lock['tools']}
+    if {name for name, t in locked.items() if 'sourceBuild' in t} != set(BUILD_COMMANDS):
+        raise ValueError('Rebuild command list differs from the source recipes')
+    static = {name for t in locked.values() for name in t.get('sourceBuild', {}).get('staticBottles', [])}
+    if static != index['linkInputs'].keys() or not static <= formulae.keys():
+        raise ValueError('Static dependencies differ from the link inputs or recipes')
     if len(packages) != len(locked) or {p['id']: p['version'] for p in packages} != {
         name: tool['version'] for name, tool in locked.items()
     }:
@@ -78,6 +94,10 @@ def verify_references(dist, index, digests):
                     raise ValueError('Patch differs from its source archive')
                 needed.add(actual)
     for files in index['linkInputs'].values():
+        if not any(name.startswith('lib/') and name.endswith('.a') for name in files):
+            raise ValueError('Static link kit is missing a library')
+        for name in files:
+            safe_path(name)
         needed.update(files.values())
     haskell = json.loads((dist / 'build/Tools/haskell-sources.json').read_text())
     needed.update(p['sha256'] for p in haskell['packages'].values())
@@ -97,6 +117,26 @@ def verify_references(dist, index, digests):
         raise ValueError('License inventory differs from the packaged tools')
     if notice_index['noticeSHA256'] != index['files']['licenses/ThirdPartyNotices.txt']:
         raise ValueError('Notices and license index differ')
+    notices = (dist / 'licenses/ThirdPartyNotices.txt').read_bytes()
+    for tool in notice_index['tools']:
+        if not any(c['primary'] for c in tool['components']):
+            raise ValueError('Missing primary license for ' + tool['id'])
+        patches = {Path(p['path']).name: p['sha256']
+                   for p in locked[tool['id']].get('sourceBuild', {}).get('patches', [])}
+        for component in tool['components']:
+            if not component['notices']:
+                raise ValueError('Missing notices for ' + component['id'])
+            for notice in component['notices']:
+                start, count = notice['offset'], notice['byteCount']
+                if start < 0 or count <= 0 or start + count > len(notices):
+                    raise ValueError('Invalid notice range for ' + component['id'])
+                body = notices[start:start + count]
+                if not body.strip():
+                    raise ValueError('Empty notice for ' + component['id'])
+                if notice['name'] in patches and patches.pop(notice['name']) != hashlib.sha256(body).hexdigest():
+                    raise ValueError('Published patch differs from the notice for ' + tool['id'])
+        if patches:
+            raise ValueError('Missing patch in the notices for ' + tool['id'])
 
 
 def verify(dist, assets=None, extract=None, command=None):
@@ -173,7 +213,7 @@ if __name__ == '__main__':
     parser.add_argument('--distribution', type=Path, default=ROOT / 'distribution')
     parser.add_argument('--assets', type=Path, help='Directory containing the downloaded .tar files')
     parser.add_argument('--extract', type=Path, help='Write original archives and link inputs to a new directory')
-    parser.add_argument('--for-build', choices=('mc', 'zsh', 'rsync-ssh'), help='Verify only the archives required for this build')
+    parser.add_argument('--for-build', choices=BUILD_COMMANDS, help='Verify only the archives required for this build')
     args = parser.parse_args()
     try:
         verify(args.distribution.resolve(), args.assets, args.extract, args.for_build)

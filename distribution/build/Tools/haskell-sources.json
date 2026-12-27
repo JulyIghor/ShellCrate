@@ -1,22 +1,22 @@
 {
   "bottles": {
     "pandoc": {
-      "builtAt": "2026-11-12T05:55:15Z",
-      "sha256": "f08452641481cdb0a29e8c5b2029395b32756185153f691094bc857e8f1cbc35"
+      "builtAt": "2026-12-19T10:02:42Z",
+      "sha256": "fc79b21e67fe02c4ce04efd4c791ec2f59a64c6e8af5a30dd91c9004bc6c53e2"
     },
     "shellcheck": {
-      "builtAt": "2026-07-22T14:59:41Z",
-      "sha256": "7fda74bb60ad4ea2b2a7a6f75ed9d51457a0e238a6abb8c91ad7ce63f4d4d517"
+      "builtAt": "2026-12-03T05:50:32Z",
+      "sha256": "13e470091ae07c804f7ac0dcfcea8045df825d06d3873f16ba1d654df48e4065"
     }
   },
-  "noticeSHA256": "afdef4eb4996407db8fcbbc181f77cfb8a319c434891bf2af50948c4c37d79fa",
+  "noticeSHA256": "8b0de68ebf554f3f0defdc258f839a3b3d3381e1e51ce4eb29abe4ae3cd20e15",
   "packages": {
-    "Diff@1.0.2": {
+    "Diff@2.0.1": {
       "cabalRevisions": [
         {
-          "date": "2024-11-15T17:54:12Z",
-          "sha256": "39d55f9d86e54939b7cf443fb3a3970d98341073dfda7d52cfa9bc6562f139d9",
-          "url": "https://hackage-content.haskell.org/package/Diff-1.0.2/revision/0.cabal"
+          "date": "2026-09-06T17:03:29Z",
+          "sha256": "37e0673e20221b76f43ffe08c9a06082d33a70c1a1c26085156687c3607f788e",
+          "url": "https://hackage-content.haskell.org/package/Diff-2.0.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -28,12 +28,12 @@
           "offset": 52
         }
       ],
-      "sha256": "cd7e26d3d5ebf7f2c1a7525aebe251fbcbffee2a6362db634b4be23b9e354d85",
+      "sha256": "073fe8f4d3094f1e49d329a2daffc929cc83ac5516731c93b530171faff2e0f4",
       "tools": [
         "shellcheck"
       ],
-      "url": "https://hackage-content.haskell.org/package/Diff-1.0.2/Diff-1.0.2.tar.gz",
-      "version": "1.0.2"
+      "url": "https://hackage-content.haskell.org/package/Diff-2.0.1/Diff-2.0.1.tar.gz",
+      "version": "2.0.1"
     },
     "GHC runtime@9.14.1": {
       "license": "See GHC and library notices",
@@ -293,17 +293,12 @@
       "url": "https://hackage-content.haskell.org/package/Glob-0.10.2/Glob-0.10.2.tar.gz",
       "version": "0.10.2"
     },
-    "JuicyPixels@3.3.9": {
+    "JuicyPixels@3.3.10": {
       "cabalRevisions": [
         {
-          "date": "2024-06-06T18:35:17Z",
-          "sha256": "8ccf945dfe1628b63985b0fd3a9b8248e9f5a2c1f2a75808c04b9fd530a04dbc",
-          "url": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.9/revision/0.cabal"
-        },
-        {
-          "date": "2026-01-15T19:34:45Z",
-          "sha256": "bf5797222c7f3580b84b43cef84a51237b30d6be00a010d94ede59deeda19e06",
-          "url": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.9/revision/1.cabal"
+          "date": "2026-11-17T07:56:55Z",
+          "sha256": "179a31a89e3e2ae046bf97eeeb4aaec71ba7aae0679059ef976f49fbd78eada6",
+          "url": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.10/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -312,39 +307,15 @@
         {
           "byteCount": 1529,
           "name": "LICENSE",
-          "offset": 68520
+          "offset": 68521
         }
       ],
-      "sha256": "3e44ac5d3e684b65e9efaf60ca9a907a86edc879dfcf63f86eebc721e542864d",
+      "sha256": "9e255e036b30964a5ec374dca372d0610bcefa5630e1de845f2b2569cc01028a",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.9/JuicyPixels-3.3.9.tar.gz",
-      "version": "3.3.9"
-    },
-    "QuickCheck@2.16.0.0": {
-      "cabalRevisions": [
-        {
-          "date": "2025-06-17T07:53:04Z",
-          "sha256": "f4210647167f873196b01050ac074a44821b6687e26f792ad3474b6388c5f8b7",
-          "url": "https://hackage-content.haskell.org/package/QuickCheck-2.16.0.0/revision/0.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "QuickCheck",
-      "notices": [
-        {
-          "byteCount": 1600,
-          "name": "LICENSE",
-          "offset": 70082
-        }
-      ],
-      "sha256": "0b563fa6ea11653d76d57e96625f4a476e02b9fdaeba9c05d2ccc10d8da802c0",
-      "tools": [
-        "shellcheck"
-      ],
-      "url": "https://hackage-content.haskell.org/package/QuickCheck-2.16.0.0/QuickCheck-2.16.0.0.tar.gz",
-      "version": "2.16.0.0"
+      "url": "https://hackage-content.haskell.org/package/JuicyPixels-3.3.10/JuicyPixels-3.3.10.tar.gz",
+      "version": "3.3.10"
     },
     "QuickCheck@2.18.0.0": {
       "cabalRevisions": [
@@ -360,7 +331,7 @@
         {
           "byteCount": 1600,
           "name": "LICENSE",
-          "offset": 70082
+          "offset": 70083
         }
       ],
       "sha256": "fd8462ad3b1c3bb90465ec581356cf5214673c1015d73f28f2e7a3df179bbc55",
@@ -370,12 +341,36 @@
       "url": "https://hackage-content.haskell.org/package/QuickCheck-2.18.0.0/QuickCheck-2.18.0.0.tar.gz",
       "version": "2.18.0.0"
     },
-    "ShellCheck@0.11.0": {
+    "QuickCheck@2.19.0.0": {
       "cabalRevisions": [
         {
-          "date": "2025-08-04T00:51:39Z",
-          "sha256": "2f5210cf9b14b9ec487e683a418f188400ff5a703b9fbc6385244fc81dacf92e",
-          "url": "https://hackage-content.haskell.org/package/ShellCheck-0.11.0/revision/0.cabal"
+          "date": "2026-09-16T11:18:29Z",
+          "sha256": "8f8602ba510e19558ca8eb7eabf5830981068504d93dbac4525ecb669f178407",
+          "url": "https://hackage-content.haskell.org/package/QuickCheck-2.19.0.0/revision/0.cabal"
+        }
+      ],
+      "license": "BSD3",
+      "name": "QuickCheck",
+      "notices": [
+        {
+          "byteCount": 1600,
+          "name": "LICENSE",
+          "offset": 70083
+        }
+      ],
+      "sha256": "1eefbb5fcceb444ea146ba06407586a8679b76ff78a971cc2c888f79c28816ad",
+      "tools": [
+        "shellcheck"
+      ],
+      "url": "https://hackage-content.haskell.org/package/QuickCheck-2.19.0.0/QuickCheck-2.19.0.0.tar.gz",
+      "version": "2.19.0.0"
+    },
+    "ShellCheck@0.12.0": {
+      "cabalRevisions": [
+        {
+          "date": "2026-12-03T04:57:43Z",
+          "sha256": "0309d52320eee36127bcbfb438c79086ac989f17f967d56b620f80d0dd137053",
+          "url": "https://hackage-content.haskell.org/package/ShellCheck-0.12.0/revision/0.cabal"
         }
       ],
       "license": "GPL-3",
@@ -384,15 +379,15 @@
         {
           "byteCount": 35149,
           "name": "LICENSE",
-          "offset": 71713
+          "offset": 71714
         }
       ],
-      "sha256": "81a72e9c195788301f38e4b2e250ab916cf3778993d428786bfb2fac2a847400",
+      "sha256": "a82490087c5ab6b9992ad2db05c0966c92a7522e9f3493ff2e416904e44e30e9",
       "tools": [
         "shellcheck"
       ],
-      "url": "https://hackage-content.haskell.org/package/ShellCheck-0.11.0/ShellCheck-0.11.0.tar.gz",
-      "version": "0.11.0"
+      "url": "https://hackage-content.haskell.org/package/ShellCheck-0.12.0/ShellCheck-0.12.0.tar.gz",
+      "version": "0.12.0"
     },
     "aeson-pretty@0.8.11": {
       "cabalRevisions": [
@@ -408,7 +403,7 @@
         {
           "byteCount": 1521,
           "name": "LICENSE",
-          "offset": 106895
+          "offset": 106896
         }
       ],
       "sha256": "d25ce5aa8e447d64dce5b721dfc3f9563ab534cb4388e959645bcf03e23b156e",
@@ -418,12 +413,12 @@
       "url": "https://hackage-content.haskell.org/package/aeson-pretty-0.8.11/aeson-pretty-0.8.11.tar.gz",
       "version": "0.8.11"
     },
-    "aeson@2.2.5.0": {
+    "aeson@2.3.3.0": {
       "cabalRevisions": [
         {
-          "date": "2026-05-12T15:10:27Z",
-          "sha256": "adeba3289a7d47a09c45c094c6b28dd0ebd35ffaf1f3cbde12541dadd49974bc",
-          "url": "https://hackage-content.haskell.org/package/aeson-2.2.5.0/revision/0.cabal"
+          "date": "2026-11-23T21:23:23Z",
+          "sha256": "97aef017d687560f6a9fa9e770f29bd672a57721ea1af85e0f77d3a2b1c3d817",
+          "url": "https://hackage-content.haskell.org/package/aeson-2.3.3.0/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -432,44 +427,16 @@
         {
           "byteCount": 1500,
           "name": "LICENSE",
-          "offset": 108443
+          "offset": 108444
         }
       ],
-      "sha256": "e22f9883adce9e02d77de6a1bba36f2f98d322c8a9fa3bc51596d31493d00ac5",
+      "sha256": "8ad42c9c10f64d51534a61feb5021cdd647999b5a7cbe14f03c5bb91f6ef8353",
       "tools": [
+        "pandoc",
         "shellcheck"
       ],
-      "url": "https://hackage-content.haskell.org/package/aeson-2.2.5.0/aeson-2.2.5.0.tar.gz",
-      "version": "2.2.5.0"
-    },
-    "aeson@2.3.2.0": {
-      "cabalRevisions": [
-        {
-          "date": "2026-09-12T18:04:12Z",
-          "sha256": "9d6c5c6288b90c63694ebd045f6ec244aa24eb264050adc0882ea447bc6de5e8",
-          "url": "https://hackage-content.haskell.org/package/aeson-2.3.2.0/revision/0.cabal"
-        },
-        {
-          "date": "2026-09-17T21:39:03Z",
-          "sha256": "9adf079015348cf24eacbe1f474c549aa7ccb59a412a61997368bf87cb732c66",
-          "url": "https://hackage-content.haskell.org/package/aeson-2.3.2.0/revision/1.cabal"
-        }
-      ],
-      "license": "BSD-3-Clause",
-      "name": "aeson",
-      "notices": [
-        {
-          "byteCount": 1500,
-          "name": "LICENSE",
-          "offset": 109970
-        }
-      ],
-      "sha256": "c30d187d60fb81b0f93f72442ee6b1abd2709fc3b5e3befcf4173f6b30983458",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/aeson-2.3.2.0/aeson-2.3.2.0.tar.gz",
-      "version": "2.3.2.0"
+      "url": "https://hackage-content.haskell.org/package/aeson-2.3.3.0/aeson-2.3.3.0.tar.gz",
+      "version": "2.3.3.0"
     },
     "ansi-terminal-types@1.1.3": {
       "cabalRevisions": [
@@ -485,7 +452,7 @@
         {
           "byteCount": 1501,
           "name": "LICENSE",
-          "offset": 111509
+          "offset": 109983
         }
       ],
       "sha256": "9fc9ce2157f1889bd99a4d22c9f1c64589590be0f797c3efe71c8fa17a11a689",
@@ -509,7 +476,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 113035
+          "offset": 111509
         }
       ],
       "sha256": "c4ceeddc26525b58d82c41b6d3e32141371a200a6794aae185b6266ccc81631f",
@@ -568,7 +535,7 @@
         {
           "byteCount": 2798,
           "name": "LICENSE",
-          "offset": 114590
+          "offset": 113064
         }
       ],
       "sha256": "53fa47116cb76b02499d36da1056d1d7f8f1ec7d36f8b4a1fa170a087fe02b90",
@@ -602,7 +569,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 117413
+          "offset": 115887
         }
       ],
       "sha256": "231149b7fef09f5dd95af51228615e3b296dbd0faadeca053e0644a4b13b0ff6",
@@ -627,7 +594,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 118960
+          "offset": 117434
         }
       ],
       "sha256": "148571bc188003101241da6c49131d07324e63a88ed283a84def2e9694599619",
@@ -705,7 +672,7 @@
         {
           "byteCount": 1059,
           "name": "LICENSE",
-          "offset": 120513
+          "offset": 118987
         }
       ],
       "sha256": "cfe1f949514987d2ae3dfcd0c445d8c3bb55e951b3f90da443d0cf2bc337fe7d",
@@ -734,7 +701,7 @@
         {
           "byteCount": 1462,
           "name": "LICENSE",
-          "offset": 121611
+          "offset": 120085
         }
       ],
       "sha256": "1d5a91143ef0e22157536093ec8e59d226a68220ec89378d5dcaeea86472c784",
@@ -758,7 +725,7 @@
         {
           "byteCount": 1531,
           "name": "LICENSE",
-          "offset": 123097
+          "offset": 121571
         }
       ],
       "sha256": "862cd4a904063e22801abb2bd0aa5aa70306feaa1bbe0d59e225929993c2aa93",
@@ -787,7 +754,7 @@
         {
           "byteCount": 1485,
           "name": "LICENSE",
-          "offset": 124667
+          "offset": 123141
         }
       ],
       "sha256": "fbf8ed30edde271eb605352021431d8f1b055f95a56af31fe2eacf6bdfdc49c9",
@@ -811,7 +778,7 @@
         {
           "byteCount": 1531,
           "name": "LICENSE",
-          "offset": 126176
+          "offset": 124650
         }
       ],
       "sha256": "9cf10b04af874d25a15535ca9ae0cb380241ddd3bf42e035f355c50a016bfe9c",
@@ -865,7 +832,7 @@
         {
           "byteCount": 1268,
           "name": "LICENSE",
-          "offset": 127737
+          "offset": 126211
         }
       ],
       "sha256": "ad7a357f022f4c780c505040d73f1c06a4fd697b4a0bab6123bbd73b55d8115c",
@@ -914,7 +881,7 @@
         {
           "byteCount": 1558,
           "name": "LICENSE",
-          "offset": 129040
+          "offset": 127514
         }
       ],
       "sha256": "971d360428ac97af9a4e55e4f2c23649f6cedc0ce5d6e94d520e663f33ea5113",
@@ -943,7 +910,7 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 130630
+          "offset": 129104
         }
       ],
       "sha256": "65542ef39f7644a3d76afcadeb976d3e334c6947516b7313fcb59165cea1608f",
@@ -977,7 +944,7 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 130630
+          "offset": 129104
         }
       ],
       "sha256": "8606ac8b4a1f7f8f1bbc0770b2752e9b6f88ccc9fbdcbb33aa20577d0e5930e8",
@@ -1021,7 +988,7 @@
         {
           "byteCount": 1558,
           "name": "LICENSE",
-          "offset": 129040
+          "offset": 127514
         }
       ],
       "sha256": "148309e23eb8b261c1de374712372d62d8c8dc8ee504c392809c7ec33c0a0e7c",
@@ -1075,7 +1042,7 @@
         {
           "byteCount": 1516,
           "name": "LICENSE",
-          "offset": 132201
+          "offset": 130675
         }
       ],
       "sha256": "54125d4bfa3199730787e050dde8ee5e0e2e28a07f67adcae89f72f3f5d132cc",
@@ -1099,7 +1066,7 @@
         {
           "byteCount": 1521,
           "name": "LICENSE",
-          "offset": 133746
+          "offset": 132220
         }
       ],
       "sha256": "d40636f530737a99c0282084322230d04d6e1b445e779a0d0a5005f6285a495f",
@@ -1108,45 +1075,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/cassava-0.5.4.1/cassava-0.5.4.1.tar.gz",
       "version": "0.5.4.1"
-    },
-    "cborg@0.2.10.0": {
-      "cabalRevisions": [
-        {
-          "date": "2023-11-14T01:01:02Z",
-          "sha256": "61655189275a1d3f74553e918c90ae87448bc4af6c5f41159c01849b22b1ee75",
-          "url": "https://hackage-content.haskell.org/package/cborg-0.2.10.0/revision/0.cabal"
-        },
-        {
-          "date": "2024-06-10T20:33:52Z",
-          "sha256": "f7b2cbd8a73f511d5ddc249f27b1ee3c48c5b4522b763a0cb4e830fb05498874",
-          "url": "https://hackage-content.haskell.org/package/cborg-0.2.10.0/revision/1.cabal"
-        },
-        {
-          "date": "2025-03-01T00:26:25Z",
-          "sha256": "a52224590aca5c992a5ca0c6713439587076ad1f9c8e04ce2dca7ba2026e3654",
-          "url": "https://hackage-content.haskell.org/package/cborg-0.2.10.0/revision/2.cabal"
-        },
-        {
-          "date": "2025-06-17T18:47:42Z",
-          "sha256": "47c044ade185e59433ec301fd3d85c7a1b9709cc752daf8b6388c9190aa618aa",
-          "url": "https://hackage-content.haskell.org/package/cborg-0.2.10.0/revision/3.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "cborg",
-      "notices": [
-        {
-          "byteCount": 1606,
-          "name": "LICENSE.txt",
-          "offset": 135299
-        }
-      ],
-      "sha256": "17fe070c38fc498cab49bcb9d6215b7747d53bedf96502e9bcce9cad73b9c797",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/cborg-0.2.10.0/cborg-0.2.10.0.tar.gz",
-      "version": "0.2.10.0"
     },
     "cereal@0.5.8.3": {
       "cabalRevisions": [
@@ -1162,7 +1090,7 @@
         {
           "byteCount": 1473,
           "name": "LICENSE",
-          "offset": 136933
+          "offset": 133769
         }
       ],
       "sha256": "99905220661b26e5bd91130bd9772554938608a5b1d717240a6eb331121e0f6a",
@@ -1172,12 +1100,12 @@
       "url": "https://hackage-content.haskell.org/package/cereal-0.5.8.3/cereal-0.5.8.3.tar.gz",
       "version": "0.5.8.3"
     },
-    "citeproc@0.14.2": {
+    "citeproc@0.14.3": {
       "cabalRevisions": [
         {
-          "date": "2026-11-10T16:50:31Z",
-          "sha256": "426680c59930896b3c19b9cb4012e0562bf04130be08066c93abdd50b5bb92f3",
-          "url": "https://hackage-content.haskell.org/package/citeproc-0.14.2/revision/0.cabal"
+          "date": "2026-12-16T17:35:56Z",
+          "sha256": "f18b346bbeb2f5c3faaa4d57f627057dd717d9f9fb1ca57d944146b2b2f55a5f",
+          "url": "https://hackage-content.haskell.org/package/citeproc-0.14.3/revision/0.cabal"
         }
       ],
       "license": "BSD-2-Clause",
@@ -1186,15 +1114,15 @@
         {
           "byteCount": 1325,
           "name": "LICENSE",
-          "offset": 138435
+          "offset": 135271
         }
       ],
-      "sha256": "a21cf14d223f5db55f71546245f7b1bd59b9b37ed7fa634fd41947c0bee98c3a",
+      "sha256": "4002f5afe06901b7c6fd52c5d6779e12939aa94a3a9044ad6ac8139c42b72e9b",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/citeproc-0.14.2/citeproc-0.14.2.tar.gz",
-      "version": "0.14.2"
+      "url": "https://hackage-content.haskell.org/package/citeproc-0.14.3/citeproc-0.14.3.tar.gz",
+      "version": "0.14.3"
     },
     "colour@2.3.7": {
       "cabalRevisions": [
@@ -1210,7 +1138,7 @@
         {
           "byteCount": 1066,
           "name": "LICENSE",
-          "offset": 139786
+          "offset": 136622
         }
       ],
       "sha256": "1f3b1055675abe4e3362800cc9bf7ab9b92dfdf21a1f6c82b252611270be9680",
@@ -1220,12 +1148,12 @@
       "url": "https://hackage-content.haskell.org/package/colour-2.3.7/colour-2.3.7.tar.gz",
       "version": "2.3.7"
     },
-    "commonmark-extensions@0.2.8": {
+    "commonmark-extensions@0.3": {
       "cabalRevisions": [
         {
-          "date": "2026-11-11T04:11:20Z",
-          "sha256": "2b10710e3fd395bd7b57315814c8903883c624ba4958019072481430994e70e4",
-          "url": "https://hackage-content.haskell.org/package/commonmark-extensions-0.2.8/revision/0.cabal"
+          "date": "2026-12-14T19:17:11Z",
+          "sha256": "a7c3e748fb305548ff4e5d710164398a53e5aeed58ec9d7e8dae5a0061ac6f1c",
+          "url": "https://hackage-content.haskell.org/package/commonmark-extensions-0.3/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -1234,22 +1162,22 @@
         {
           "byteCount": 1529,
           "name": "LICENSE",
-          "offset": 140893
+          "offset": 137727
         }
       ],
-      "sha256": "df949d0942dbc133724c38e4035ef77e29a4db679313ce08773e46a534a7d940",
+      "sha256": "f6d39ff7fb22a1dad05c695be0e8316fe912c5939f24bb5146f635a0d4e20352",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/commonmark-extensions-0.2.8/commonmark-extensions-0.2.8.tar.gz",
-      "version": "0.2.8"
+      "url": "https://hackage-content.haskell.org/package/commonmark-extensions-0.3/commonmark-extensions-0.3.tar.gz",
+      "version": "0.3"
     },
-    "commonmark-pandoc@0.3.0.2": {
+    "commonmark-pandoc@0.3.1": {
       "cabalRevisions": [
         {
-          "date": "2026-09-28T14:53:57Z",
-          "sha256": "77abec0d00d7c8b8a44055628c0604401bca15bc95bdf5a2493e4c1747e2ca19",
-          "url": "https://hackage-content.haskell.org/package/commonmark-pandoc-0.3.0.2/revision/0.cabal"
+          "date": "2026-12-14T19:18:09Z",
+          "sha256": "16311135202101b76ef8d88c0bf75262ebb15f5ee54a031b3e0a71748453354b",
+          "url": "https://hackage-content.haskell.org/package/commonmark-pandoc-0.3.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -1258,22 +1186,22 @@
         {
           "byteCount": 1529,
           "name": "LICENSE",
-          "offset": 140893
+          "offset": 137727
         }
       ],
-      "sha256": "2e8af1fc299e08833c6db2d4daec013173946fcad8d32efd83acd6ae97bcbf2b",
+      "sha256": "e2b9386634215fbab22bb327bd08db38ca9dca1530074404d2c9e51549b6fbbb",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/commonmark-pandoc-0.3.0.2/commonmark-pandoc-0.3.0.2.tar.gz",
-      "version": "0.3.0.2"
+      "url": "https://hackage-content.haskell.org/package/commonmark-pandoc-0.3.1/commonmark-pandoc-0.3.1.tar.gz",
+      "version": "0.3.1"
     },
-    "commonmark@0.3.2": {
+    "commonmark@0.4": {
       "cabalRevisions": [
         {
-          "date": "2026-11-11T04:10:42Z",
-          "sha256": "db0984439f1da329fdc630400706a7b356a5be651a4fc13f47bfab3db3e8ab79",
-          "url": "https://hackage-content.haskell.org/package/commonmark-0.3.2/revision/0.cabal"
+          "date": "2026-12-14T19:16:47Z",
+          "sha256": "4394ee1937dafe864fb6469d3b17ab61310862c0956e3497c54587860bbc1048",
+          "url": "https://hackage-content.haskell.org/package/commonmark-0.4/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -1282,68 +1210,39 @@
         {
           "byteCount": 1529,
           "name": "LICENSE",
-          "offset": 140893
+          "offset": 137727
         }
       ],
-      "sha256": "ba4232bdbb529d6869d9eef3100ee8f2252254b79a983c560744c305c9d20e60",
+      "sha256": "2baf8668f2d76e8a2ab4484593a0f0246ccf718c50e447d2bae479c56457396f",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/commonmark-0.3.2/commonmark-0.3.2.tar.gz",
-      "version": "0.3.2"
+      "url": "https://hackage-content.haskell.org/package/commonmark-0.4/commonmark-0.4.tar.gz",
+      "version": "0.4"
     },
-    "conduit-extra@1.3.8": {
+    "comonad@5.0.10": {
       "cabalRevisions": [
         {
-          "date": "2025-06-26T05:55:19Z",
-          "sha256": "cea424df189ca4dd83ac29e6a3c91bdb97be387e80336d45020147cb9a477a06",
-          "url": "https://hackage-content.haskell.org/package/conduit-extra-1.3.8/revision/0.cabal"
-        },
-        {
-          "date": "2025-06-30T23:22:55Z",
-          "sha256": "e932b260dc50dd2a81c996f370798b19979acfd5cfa7bb6b685358e6846600bb",
-          "url": "https://hackage-content.haskell.org/package/conduit-extra-1.3.8/revision/1.cabal"
+          "date": "2026-01-10T19:53:23Z",
+          "sha256": "e8606e010e306f41019026e94b0676993c175260d1d8908e4518b2b06a40272b",
+          "url": "https://hackage-content.haskell.org/package/comonad-5.0.10/revision/0.cabal"
         }
       ],
-      "license": "MIT",
-      "name": "conduit-extra",
+      "license": "BSD3",
+      "name": "comonad",
       "notices": [
         {
-          "byteCount": 1085,
+          "byteCount": 1302,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 139284
         }
       ],
-      "sha256": "491f3e8e9408f5d10ff8d02bf4d0edb11821e2537e7c22edbd6d64bf91388222",
+      "sha256": "e9739df2bf5944958062a4ea73bde3bf35c0879cee0944edf7f05bebf993f9c1",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/conduit-extra-1.3.8/conduit-extra-1.3.8.tar.gz",
-      "version": "1.3.8"
-    },
-    "conduit@1.3.6.1": {
-      "cabalRevisions": [
-        {
-          "date": "2025-02-23T07:03:12Z",
-          "sha256": "4e5be34eeff16646eb7e13471c7ae7e8db59a3f7cc3125ecb1fc0ae3632baac9",
-          "url": "https://hackage-content.haskell.org/package/conduit-1.3.6.1/revision/0.cabal"
-        }
-      ],
-      "license": "MIT",
-      "name": "conduit",
-      "notices": [
-        {
-          "byteCount": 1085,
-          "name": "LICENSE",
-          "offset": 142455
-        }
-      ],
-      "sha256": "69902af03ea7e4cb982fa83da42afe36973b62d0a52ea140ae5362e52854ba3f",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/conduit-1.3.6.1/conduit-1.3.6.1.tar.gz",
-      "version": "1.3.6.1"
+      "url": "https://hackage-content.haskell.org/package/comonad-5.0.10/comonad-5.0.10.tar.gz",
+      "version": "5.0.10"
     },
     "constraints@0.14.4": {
       "cabalRevisions": [
@@ -1359,7 +1258,7 @@
         {
           "byteCount": 1268,
           "name": "LICENSE",
-          "offset": 143572
+          "offset": 140618
         }
       ],
       "sha256": "808021e217c39eb4aaa76cf85abf43f4e5bf4396143d86bb2275068dd8bb6d39",
@@ -1408,7 +1307,7 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 144866
+          "offset": 141912
         }
       ],
       "sha256": "1adde62726e3a3bbe147c02514fe0c4f5f2c5a2ff63842deac10c451a2a6f7a0",
@@ -1462,7 +1361,7 @@
         {
           "byteCount": 1558,
           "name": "LICENSE",
-          "offset": 145990
+          "offset": 143036
         }
       ],
       "sha256": "3b08db0ae39df2b44e83053ad30d7546a4c6200a852c22a240a7e03ae1080f05",
@@ -1472,12 +1371,12 @@
       "url": "https://hackage-content.haskell.org/package/cryptohash-md5-0.11.101.0/cryptohash-md5-0.11.101.0.tar.gz",
       "version": "0.11.101.0"
     },
-    "crypton-asn1-encoding@0.10.0": {
+    "crypton-asn1-encoding@0.11.0": {
       "cabalRevisions": [
         {
-          "date": "2025-08-01T23:07:06Z",
-          "sha256": "45494a1723a047a815d0d620481c1028dca28a4ea5cf2554868687da90753961",
-          "url": "https://hackage-content.haskell.org/package/crypton-asn1-encoding-0.10.0/revision/0.cabal"
+          "date": "2026-11-19T22:49:07Z",
+          "sha256": "2ab057aeb962706e4519c1d724b6ab940fa7518bc6f872d27e51a45d962e02fd",
+          "url": "https://hackage-content.haskell.org/package/crypton-asn1-encoding-0.11.0/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -1486,15 +1385,15 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
-      "sha256": "49813a0ee253f628cb8102dd6857905609b52e490c73c554d7cdf0cbce2926d2",
+      "sha256": "e44d8e0bdf7a0b925c006ad38a7f6d4a3f9439c7b31e425d4de46af04c400b76",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-asn1-encoding-0.10.0/crypton-asn1-encoding-0.10.0.tar.gz",
-      "version": "0.10.0"
+      "url": "https://hackage-content.haskell.org/package/crypton-asn1-encoding-0.11.0/crypton-asn1-encoding-0.11.0.tar.gz",
+      "version": "0.11.0"
     },
     "crypton-asn1-parse@0.10.0": {
       "cabalRevisions": [
@@ -1510,7 +1409,7 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
       "sha256": "35c0f278d8fcb720b4ad89c2a7f256f7fb098b9f71a0aeb493a4c3c0fe7728d9",
@@ -1534,7 +1433,7 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
       "sha256": "61efc63877a0d3ddb992a793839d9427c1597e095a6e1f63c04e05fd3e4e302d",
@@ -1565,6 +1464,16 @@
           "date": "2026-11-01T05:33:33Z",
           "sha256": "8a5fdc00a76d580a7aece9a9eed2b966d7eb8448003070ac2297e6e2205f6b86",
           "url": "https://hackage-content.haskell.org/package/crypton-connection-0.4.6/revision/3.cabal"
+        },
+        {
+          "date": "2026-11-20T05:53:14Z",
+          "sha256": "5e47c9ff31a365ca56e3c7eea23087ad4574b9b5e2fbfd6ba500ed72e5fa8341",
+          "url": "https://hackage-content.haskell.org/package/crypton-connection-0.4.6/revision/4.cabal"
+        },
+        {
+          "date": "2026-12-13T08:41:39Z",
+          "sha256": "5380aceb546c775f797b9e356d49b2f5f8885badca723f41557cf600595306fc",
+          "url": "https://hackage-content.haskell.org/package/crypton-connection-0.4.6/revision/5.cabal"
         }
       ],
       "license": "BSD3",
@@ -1573,7 +1482,7 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 149125
+          "offset": 146171
         }
       ],
       "sha256": "d686b7855817ea8c4bc8def79b78bc24aef725973e82a8afd109d528c9c54034",
@@ -1597,7 +1506,7 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 150653
+          "offset": 147699
         }
       ],
       "sha256": "1fadab8cba74c6acd74873f06415b4a2a7c84b16b43425217a7beb0ec5830540",
@@ -1621,7 +1530,7 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 152183
+          "offset": 149229
         }
       ],
       "sha256": "a836087e5c277413c79e6d94a7bf346bfb61eaffb2f55555875c76dfeca69f3b",
@@ -1631,12 +1540,17 @@
       "url": "https://hackage-content.haskell.org/package/crypton-socks-0.6.2/crypton-socks-0.6.2.tar.gz",
       "version": "0.6.2"
     },
-    "crypton-x509-store@1.10.0": {
+    "crypton-x509-store@1.10.2": {
       "cabalRevisions": [
         {
-          "date": "2026-10-08T04:55:44Z",
-          "sha256": "6131cbcadd5cfd46d3a6606d11fa17fd4c19979a06fe1f69b9151c5d1e21779a",
-          "url": "https://hackage-content.haskell.org/package/crypton-x509-store-1.10.0/revision/0.cabal"
+          "date": "2026-11-19T21:31:37Z",
+          "sha256": "c3463f79588e3ecc6c468bc841edb7fc5822ff43a341845bf361892d1d7a8426",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-store-1.10.2/revision/0.cabal"
+        },
+        {
+          "date": "2026-11-20T00:43:23Z",
+          "sha256": "1bc536e5f6b30aa37d56d69b0e8ba4d5ea6929179deea6cbad4ad3c870339f45",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-store-1.10.2/revision/1.cabal"
         }
       ],
       "license": "BSD3",
@@ -1645,22 +1559,22 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
-      "sha256": "a525a0db8900c24b9ae46dc21a73c82a483f06d5b87c2b542e8ae574513029c7",
+      "sha256": "7d1cb8faf003361cbf654fcba9921b5de493d0c3e113948486359964036db6c9",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-x509-store-1.10.0/crypton-x509-store-1.10.0.tar.gz",
-      "version": "1.10.0"
+      "url": "https://hackage-content.haskell.org/package/crypton-x509-store-1.10.2/crypton-x509-store-1.10.2.tar.gz",
+      "version": "1.10.2"
     },
-    "crypton-x509-system@1.10.0": {
+    "crypton-x509-system@1.10.2": {
       "cabalRevisions": [
         {
-          "date": "2026-10-08T04:56:09Z",
-          "sha256": "a5c8689c33634812ee4fe5b30ac08591667083a9b0ea25d3c8bc9c4decc7c64d",
-          "url": "https://hackage-content.haskell.org/package/crypton-x509-system-1.10.0/revision/0.cabal"
+          "date": "2026-11-19T21:31:39Z",
+          "sha256": "d35813a022b0b482b30b836ee71130897f90a3e780b7bf842116280397f9b05e",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-system-1.10.2/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -1669,22 +1583,27 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
-      "sha256": "21e8c8623879bc62417145d254b6ad18b8c7ad6e9b8af4c624e818d7f396cc6c",
+      "sha256": "88fd2240c4f07cbfd4bc64dbb475a43c17f4555114ac4007852b246b73b7149e",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-x509-system-1.10.0/crypton-x509-system-1.10.0.tar.gz",
-      "version": "1.10.0"
+      "url": "https://hackage-content.haskell.org/package/crypton-x509-system-1.10.2/crypton-x509-system-1.10.2.tar.gz",
+      "version": "1.10.2"
     },
-    "crypton-x509-validation@1.10.1": {
+    "crypton-x509-validation@1.11.0": {
       "cabalRevisions": [
         {
-          "date": "2026-10-27T10:50:58Z",
-          "sha256": "5cfd3971ea59d424fd64b979a2e323f1916cdb6a64a8a8a44c06164da174cff6",
-          "url": "https://hackage-content.haskell.org/package/crypton-x509-validation-1.10.1/revision/0.cabal"
+          "date": "2026-11-19T21:31:41Z",
+          "sha256": "f6902fcd9ba9e449883cf6563a4bf0a9eed17c0d2843febca1009caa43eb2586",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-validation-1.11.0/revision/0.cabal"
+        },
+        {
+          "date": "2026-11-20T00:43:24Z",
+          "sha256": "f669b8d476c3db857f5c72204d6b44e019c8939dc6da16781e4c221cb45983e9",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-validation-1.11.0/revision/1.cabal"
         }
       ],
       "license": "BSD3",
@@ -1693,22 +1612,22 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
-      "sha256": "76275adf5ba0d0cd092abba3a18d5911d9b62f4adc9de541499df42d33692de0",
+      "sha256": "9fa3ab0204c4743fc4c5a2a20d172783d9717451db5f1488b2d0aaa6f230e292",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-x509-validation-1.10.1/crypton-x509-validation-1.10.1.tar.gz",
-      "version": "1.10.1"
+      "url": "https://hackage-content.haskell.org/package/crypton-x509-validation-1.11.0/crypton-x509-validation-1.11.0.tar.gz",
+      "version": "1.11.0"
     },
-    "crypton-x509@1.10.1": {
+    "crypton-x509@1.11.1": {
       "cabalRevisions": [
         {
-          "date": "2026-10-27T10:50:34Z",
-          "sha256": "a3c51bb42aa3a34b275e39c1f6f799161f4ba8191de2f31eddbc75b078dd1a28",
-          "url": "https://hackage-content.haskell.org/package/crypton-x509-1.10.1/revision/0.cabal"
+          "date": "2026-12-05T00:08:05Z",
+          "sha256": "85436ef594d4433da5f83d00e76cab0b96127286829cfd56224dce0fef282ee7",
+          "url": "https://hackage-content.haskell.org/package/crypton-x509-1.11.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -1717,27 +1636,22 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 147590
+          "offset": 144636
         }
       ],
-      "sha256": "98aaa809e3ce3037d85d13b829181d09309e6746ea6bf034deb68b3b95ad8c2c",
+      "sha256": "e30654bf9858f2090269d87c0a18b76eadc781facaeb60912402d529fd468588",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-x509-1.10.1/crypton-x509-1.10.1.tar.gz",
-      "version": "1.10.1"
+      "url": "https://hackage-content.haskell.org/package/crypton-x509-1.11.1/crypton-x509-1.11.1.tar.gz",
+      "version": "1.11.1"
     },
-    "crypton@2.2.6": {
+    "crypton@2.3.4": {
       "cabalRevisions": [
         {
-          "date": "2026-11-03T00:17:14Z",
-          "sha256": "50cb658c2896cace37adaa3790c3ef991d85c30ff2286efe3eec8fdddc8cf663",
-          "url": "https://hackage-content.haskell.org/package/crypton-2.2.6/revision/0.cabal"
-        },
-        {
-          "date": "2026-11-07T05:31:15Z",
-          "sha256": "a9d4a1607c3f26565f9a483d8bcc5fca425c36b499ec5eba6ec4bb8d42e09761",
-          "url": "https://hackage-content.haskell.org/package/crypton-2.2.6/revision/1.cabal"
+          "date": "2026-12-14T11:23:56Z",
+          "sha256": "237013f4bf16a508aae33c4beeed3461dcc629216e7422d516ffed6ec9bfee1a",
+          "url": "https://hackage-content.haskell.org/package/crypton-2.3.4/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause AND MIT AND ISC",
@@ -1746,50 +1660,50 @@
         {
           "byteCount": 1551,
           "name": "LICENSE",
-          "offset": 153707
+          "offset": 150753
         },
         {
           "byteCount": 2073,
           "name": "cbits/LICENSE.go",
-          "offset": 155294
+          "offset": 152340
         },
         {
           "byteCount": 1425,
           "name": "cbits/aes/LICENSE.fusion",
-          "offset": 157411
+          "offset": 154457
         },
         {
           "byteCount": 1758,
           "name": "cbits/asm/LICENSE.cryptogams",
-          "offset": 158884
+          "offset": 155930
         },
         {
           "byteCount": 1080,
           "name": "cbits/bearssl/LICENSE",
-          "offset": 160683
+          "offset": 157729
         },
         {
           "byteCount": 16152,
           "name": "cbits/mldsa/LICENSE",
-          "offset": 161802
+          "offset": 158848
         },
         {
           "byteCount": 16119,
           "name": "cbits/mlkem/LICENSE",
-          "offset": 177993
+          "offset": 175039
         },
         {
           "byteCount": 12053,
           "name": "cbits/s2n/LICENSE",
-          "offset": 194149
+          "offset": 191195
         }
       ],
-      "sha256": "4ad40ea969f9a76ed89bc7b510e98cf212436d31522033b8d82e2801eac73ab6",
+      "sha256": "5d4c8eb3151dd6e7f62f7d7dcb7a00a9f4374c33b092112fc464713de0eec36c",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/crypton-2.2.6/crypton-2.2.6.tar.gz",
-      "version": "2.2.6"
+      "url": "https://hackage-content.haskell.org/package/crypton-2.3.4/crypton-2.3.4.tar.gz",
+      "version": "2.3.4"
     },
     "data-fix@0.3.4": {
       "cabalRevisions": [
@@ -1815,7 +1729,7 @@
         {
           "byteCount": 1523,
           "name": "LICENSE",
-          "offset": 206230
+          "offset": 203276
         }
       ],
       "sha256": "8df052d18c047ab9e9200536a8799b5af3997ebecbbb091a7384b6be8416ab37",
@@ -1850,7 +1764,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 207776
+          "offset": 204822
         }
       ],
       "sha256": "fb153694d1c7f8b271b20c4394b05f6d66d0211df78c3649dced878567b27f2d",
@@ -1909,7 +1823,7 @@
         {
           "byteCount": 1307,
           "name": "LICENSE",
-          "offset": 209326
+          "offset": 206372
         }
       ],
       "sha256": "cbf87b02e01f97dfe6d2d7f08065826cf552c8e8467ea990ed0d2f502e0a6498",
@@ -1938,34 +1852,35 @@
       ],
       "sha256": "80e74f1f9cd8f88f70e230b2b40e965057cca1b66fbe151011c442d0ba73e5f7",
       "tools": [
+        "pandoc",
         "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/directory-1.3.10.0/directory-1.3.10.0.tar.gz",
       "version": "1.3.10.0"
     },
-    "directory@1.3.11.0": {
+    "distributive@0.6.3": {
       "cabalRevisions": [
         {
-          "date": "2026-05-27T05:59:13Z",
-          "sha256": "2346c4f0af05c4ed55e77543e94b26f1b82523efd24da986bdd48a8f8a84c5a0",
-          "url": "https://hackage-content.haskell.org/package/directory-1.3.11.0/revision/0.cabal"
+          "date": "2026-01-10T16:18:39Z",
+          "sha256": "9dec7cd4dc49325f551b2f2bf2004cfe2454b211e5882265cc87880d4382b1f8",
+          "url": "https://hackage-content.haskell.org/package/distributive-0.6.3/revision/0.cabal"
         }
       ],
-      "license": "BSD-3-Clause",
-      "name": "directory",
+      "license": "BSD3",
+      "name": "distributive",
       "notices": [
         {
-          "byteCount": 2934,
+          "byteCount": 1268,
           "name": "LICENSE",
-          "offset": 19596
+          "offset": 207711
         }
       ],
-      "sha256": "182a93beb41b33d6da9313d9eefe5c28823e1879d68da5c54ad7ca6331d5a28c",
+      "sha256": "aeeb028a23db9f9b073e24a6bd766b79b9d58c2b407b06bf33296c27e9264baa",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/directory-1.3.11.0/directory-1.3.11.0.tar.gz",
-      "version": "1.3.11.0"
+      "url": "https://hackage-content.haskell.org/package/distributive-0.6.3/distributive-0.6.3.tar.gz",
+      "version": "0.6.3"
     },
     "djot@0.1.4.3": {
       "cabalRevisions": [
@@ -1981,7 +1896,7 @@
         {
           "byteCount": 1059,
           "name": "LICENSE",
-          "offset": 210659
+          "offset": 209005
         }
       ],
       "sha256": "4754c269d6b3c31b4dc3e88aa6d719d40876707681983825f952956a73e538d7",
@@ -2015,7 +1930,7 @@
         {
           "byteCount": 1547,
           "name": "license.md",
-          "offset": 211744
+          "offset": 210090
         }
       ],
       "sha256": "173d637328bb173fcc365f30d29ff4a94292a1e0e5558aeb3dfc11de81510115",
@@ -2026,12 +1941,12 @@
       "url": "https://hackage-content.haskell.org/package/dlist-1.0/dlist-1.0.tar.gz",
       "version": "1.0"
     },
-    "doclayout@0.6": {
+    "doclayout@0.6.1": {
       "cabalRevisions": [
         {
-          "date": "2026-09-22T04:43:55Z",
-          "sha256": "5f396328fb1948d826da18ab1841ff6604a7f668129e954ab834aba1df025af9",
-          "url": "https://hackage-content.haskell.org/package/doclayout-0.6/revision/0.cabal"
+          "date": "2026-12-14T18:35:14Z",
+          "sha256": "e01a903bdbddc9f9e7875f91762eee54a949ade10b6f06a5517c72d75853ba2d",
+          "url": "https://hackage-content.haskell.org/package/doclayout-0.6.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -2040,22 +1955,22 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 213318
+          "offset": 211666
         }
       ],
-      "sha256": "32b5385063385039eba138c79cabd88fed140fdbc1703a3380664fe96d006c33",
+      "sha256": "cd1dc16c8ebde9b7d98eb8e303391599d3e194aaf832c0f659443bbb38c4d1d9",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/doclayout-0.6/doclayout-0.6.tar.gz",
-      "version": "0.6"
+      "url": "https://hackage-content.haskell.org/package/doclayout-0.6.1/doclayout-0.6.1.tar.gz",
+      "version": "0.6.1"
     },
-    "doctemplates@0.11.1": {
+    "doctemplates@0.12": {
       "cabalRevisions": [
         {
-          "date": "2026-09-22T23:52:29Z",
-          "sha256": "7dcbc7225dc627d4132dde15d78b8479d250c66a0988bf4f9ece5ba06549f761",
-          "url": "https://hackage-content.haskell.org/package/doctemplates-0.11.1/revision/0.cabal"
+          "date": "2026-12-14T18:20:15Z",
+          "sha256": "ab4b4540bf4a93893b684ca29161a50d041856a57c2dc8caa44dc84b98959d03",
+          "url": "https://hackage-content.haskell.org/package/doctemplates-0.12/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -2064,15 +1979,15 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 214884
+          "offset": 213230
         }
       ],
-      "sha256": "b74faa9e2670c1518d4a23b5c3759992387371e82973f123f892fa6140a1cc70",
+      "sha256": "608f1187e670262481345159297b1a13447a5aaf9947e37ba3b52ba79e0c2a64",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/doctemplates-0.11.1/doctemplates-0.11.1.tar.gz",
-      "version": "0.11.1"
+      "url": "https://hackage-content.haskell.org/package/doctemplates-0.12/doctemplates-0.12.tar.gz",
+      "version": "0.12"
     },
     "ech-config@0.0.2": {
       "cabalRevisions": [
@@ -2088,7 +2003,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 216447
+          "offset": 214793
         }
       ],
       "sha256": "3bc6c3ff4a640fe9873d9776553d90dce5db4ee844c31133ecd8fbbb09d5567b",
@@ -2098,12 +2013,12 @@
       "url": "https://hackage-content.haskell.org/package/ech-config-0.0.2/ech-config-0.0.2.tar.gz",
       "version": "0.0.2"
     },
-    "emojis@0.1.6": {
+    "emojis@0.1.6.1": {
       "cabalRevisions": [
         {
-          "date": "2026-11-06T03:41:27Z",
-          "sha256": "1a03347553271e746e85ed56bdf805f2f385955bbf442d4dde0dab41ad123ce0",
-          "url": "https://hackage-content.haskell.org/package/emojis-0.1.6/revision/0.cabal"
+          "date": "2026-12-12T07:42:29Z",
+          "sha256": "a2544ab68bff3718c95f50338f8b1ecf8a12e648a8d83becf01362326868a65c",
+          "url": "https://hackage-content.haskell.org/package/emojis-0.1.6.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -2112,15 +2027,15 @@
         {
           "byteCount": 2728,
           "name": "LICENSE",
-          "offset": 217998
+          "offset": 216346
         }
       ],
-      "sha256": "8276ce47974cd0dcad1855a6e1e78350c6af00fd89136060762d61b68c0bf265",
+      "sha256": "1334e86528b7a28dd5b9bc6552dc3d7c2e35740b98d9463252c9b96997c5faeb",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/emojis-0.1.6/emojis-0.1.6.tar.gz",
-      "version": "0.1.6"
+      "url": "https://hackage-content.haskell.org/package/emojis-0.1.6.1/emojis-0.1.6.1.tar.gz",
+      "version": "0.1.6.1"
     },
     "exceptions@0.10.11": {
       "cabalRevisions": [
@@ -2147,6 +2062,30 @@
       "url": "https://hackage-content.haskell.org/package/exceptions-0.10.11/exceptions-0.10.11.tar.gz",
       "version": "0.10.11"
     },
+    "fast-xml@0.2.0.2": {
+      "cabalRevisions": [
+        {
+          "date": "2026-12-16T16:41:07Z",
+          "sha256": "4fc67ce3e9c235a0dd656c628d1fe7d3aeeefc0e0324a5bebf05f17f7f53cff9",
+          "url": "https://hackage-content.haskell.org/package/fast-xml-0.2.0.2/revision/0.cabal"
+        }
+      ],
+      "license": "BSD-3-Clause",
+      "name": "fast-xml",
+      "notices": [
+        {
+          "byteCount": 1494,
+          "name": "LICENSE",
+          "offset": 219104
+        }
+      ],
+      "sha256": "6b614955c72495c2f7457e8c542bfe856ccabcd5d3bec5c5c7909f86197a94c4",
+      "tools": [
+        "pandoc"
+      ],
+      "url": "https://hackage-content.haskell.org/package/fast-xml-0.2.0.2/fast-xml-0.2.0.2.tar.gz",
+      "version": "0.2.0.2"
+    },
     "fgl@5.8.3.1": {
       "cabalRevisions": [
         {
@@ -2161,7 +2100,7 @@
         {
           "byteCount": 1571,
           "name": "LICENSE",
-          "offset": 220751
+          "offset": 220623
         }
       ],
       "sha256": "02f71384d3f286f8473a58c55ed3ca040f4d142ca4badf5c024ab077bc40362f",
@@ -2190,34 +2129,11 @@
       ],
       "sha256": "310a19e4c792de4d30c912bc71ff3becb40818d7c796b9999bcd0979dab87d5b",
       "tools": [
+        "pandoc",
         "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/file-io-0.1.5/file-io-0.1.5.tar.gz",
       "version": "0.1.5"
-    },
-    "file-io@0.2.0": {
-      "cabalRevisions": [
-        {
-          "date": "2026-01-30T07:05:28Z",
-          "sha256": "e896ca0207a70f04a1d4357bb031a703f79317ff973efc62817fa237c2964e5c",
-          "url": "https://hackage-content.haskell.org/package/file-io-0.2.0/revision/0.cabal"
-        }
-      ],
-      "license": "BSD-3-Clause",
-      "name": "file-io",
-      "notices": [
-        {
-          "byteCount": 1519,
-          "name": "LICENSE",
-          "offset": 24116
-        }
-      ],
-      "sha256": "8e75f8905d7c9f114e6164779e7a19ff0e2968015ecf686934e38250575dabe7",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/file-io-0.2.0/file-io-0.2.0.tar.gz",
-      "version": "0.2.0"
     },
     "filepath@1.5.4.0": {
       "cabalRevisions": [
@@ -2249,6 +2165,30 @@
       "url": "https://hackage-content.haskell.org/package/filepath-1.5.4.0/filepath-1.5.4.0.tar.gz",
       "version": "1.5.4.0"
     },
+    "flatparse@0.5.6.1": {
+      "cabalRevisions": [
+        {
+          "date": "2026-09-23T14:01:36Z",
+          "sha256": "fe388e58855320108c9cee27b3fee3f4d34f7913f2ef1e0f40d39d26e4d283ce",
+          "url": "https://hackage-content.haskell.org/package/flatparse-0.5.6.1/revision/0.cabal"
+        }
+      ],
+      "license": "MIT",
+      "name": "flatparse",
+      "notices": [
+        {
+          "byteCount": 1054,
+          "name": "LICENSE",
+          "offset": 222225
+        }
+      ],
+      "sha256": "1ae22c98778e4d83f3fee68535d42f8ce06260102c6757c792890be234a8b7e8",
+      "tools": [
+        "pandoc"
+      ],
+      "url": "https://hackage-content.haskell.org/package/flatparse-0.5.6.1/flatparse-0.5.6.1.tar.gz",
+      "version": "0.5.6.1"
+    },
     "generics-sop@0.5.1.4": {
       "cabalRevisions": [
         {
@@ -2278,7 +2218,7 @@
         {
           "byteCount": 1534,
           "name": "LICENSE",
-          "offset": 222356
+          "offset": 223313
         }
       ],
       "sha256": "616a1c2176097469f9514e76d979fffdbc12d569f44fd01deb14377c7888797e",
@@ -2352,7 +2292,7 @@
         {
           "byteCount": 1080,
           "name": "LICENSE",
-          "offset": 223922
+          "offset": 224879
         }
       ],
       "sha256": "e93c9823e98b882dde82037e68029c519cd8efb4c604c53b3e1496777b2d5233",
@@ -2406,7 +2346,7 @@
         {
           "byteCount": 1307,
           "name": "LICENSE",
-          "offset": 225038
+          "offset": 225995
         }
       ],
       "sha256": "7c075ec9a378b0a2d9d605e72135201e6c7ff316564f2c974113582f43bea20a",
@@ -2430,7 +2370,7 @@
         {
           "byteCount": 1517,
           "name": "LICENSE",
-          "offset": 226375
+          "offset": 227332
         }
       ],
       "sha256": "ed0b7c10ce92c9ffe45420dadc38c6d39db486ff3633ff13567cc9f75f79b112",
@@ -2447,6 +2387,11 @@
           "date": "2026-10-27T08:04:58Z",
           "sha256": "8a48338c7ba01c1a6c9df695f5841efa80d60a452e63b86464f922f535252cbb",
           "url": "https://hackage-content.haskell.org/package/hpke-0.4.0/revision/0.cabal"
+        },
+        {
+          "date": "2026-11-21T01:37:24Z",
+          "sha256": "cb67e334dc43ac548a7a537e49bd13ed12cf4574dd05e8bc946365e37e5638e7",
+          "url": "https://hackage-content.haskell.org/package/hpke-0.4.0/revision/1.cabal"
         }
       ],
       "license": "BSD3",
@@ -2455,7 +2400,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 216447
+          "offset": 214793
         }
       ],
       "sha256": "b6368ec36e0923d53bd9b054df0ae15f0d5b9499e5c23eaa205f5cc0ae34f18f",
@@ -2479,7 +2424,7 @@
         {
           "byteCount": 1067,
           "name": "LICENSE",
-          "offset": 227925
+          "offset": 228882
         }
       ],
       "sha256": "3c2319353e0294a8a8879d55421b40013141a1a8e33c5920d8040d4102e5dc30",
@@ -2503,7 +2448,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "fbb0449a9fededd73e48c01088bd76e9cdebfe438511576c0e5cfc17ebd6867a",
@@ -2527,7 +2472,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "5f6c0afacf04d87ddb6c6c4abd29964549336a9a78a2bee09eeaf52d956a75c0",
@@ -2551,7 +2496,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "681672f798cd0211c901a038742cb300927b8631f1352c2d3d496c1ee9fd4eab",
@@ -2575,7 +2520,7 @@
         {
           "byteCount": 1064,
           "name": "LICENSE",
-          "offset": 230240
+          "offset": 231197
         }
       ],
       "sha256": "d3efd9d41d89f99c083d5276583c17002402e3a68b38e5fe88bc696b4b9ad953",
@@ -2599,7 +2544,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "1507f5514ac875235c2830796f8c9767d7b27e6e99bf54908a64a038140833ca",
@@ -2628,7 +2573,7 @@
         {
           "byteCount": 1078,
           "name": "LICENSE",
-          "offset": 231348
+          "offset": 232305
         }
       ],
       "sha256": "c32058e6fbecfb2e7a03d75dfdb0b3a861837122f15e958acb9d667d59bf6b19",
@@ -2652,7 +2597,7 @@
         {
           "byteCount": 1077,
           "name": "LICENSE",
-          "offset": 232463
+          "offset": 233420
         }
       ],
       "sha256": "f22418469cd89f5eb77e4940532aac36d4e6d4436c7d4f88619ba223c0dbb80f",
@@ -2676,7 +2621,7 @@
         {
           "byteCount": 1065,
           "name": "LICENSE",
-          "offset": 233579
+          "offset": 234536
         }
       ],
       "sha256": "ee96e5210c256e8e569b2efb1a2a12f802168ccb86a138cb08a6ac0ee9a48fbb",
@@ -2700,7 +2645,7 @@
         {
           "byteCount": 1065,
           "name": "LICENSE",
-          "offset": 234681
+          "offset": 235638
         }
       ],
       "sha256": "15ac6f05bca6ca0e4f984d19193ac9aa3a466012a48172733a5dd76242acd62e",
@@ -2724,7 +2669,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "8582c96591ac7cd991c7deaa6d4b83587b71b9dbcb22a518e87c6f1966fb53a9",
@@ -2753,7 +2698,7 @@
         {
           "byteCount": 1077,
           "name": "LICENSE",
-          "offset": 232463
+          "offset": 233420
         }
       ],
       "sha256": "d84a8e78a7a5ea8434a3b84dea14107e3f063c0affd1fd8ed8e8e9057531665b",
@@ -2777,7 +2722,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "032fa1fe2f48e33162f6fa436e7c2b1695919864a900b0a75d6589bb7d6442e6",
@@ -2801,7 +2746,7 @@
         {
           "byteCount": 1064,
           "name": "LICENSE",
-          "offset": 235781
+          "offset": 236738
         }
       ],
       "sha256": "94769f403866d6c5e062ea9b4b87f5d7612c63252d28b6d42704df0f8e75e6cd",
@@ -2817,6 +2762,11 @@
           "date": "2024-01-18T17:28:03Z",
           "sha256": "718781147963f02b4523e711f935fcae73895505d1b73e85ff17b5fb9cd3ad1a",
           "url": "https://hackage-content.haskell.org/package/hslua-repl-0.1.2/revision/0.cabal"
+        },
+        {
+          "date": "2026-11-13T05:34:53Z",
+          "sha256": "08285ac7a597e0d42ead6825b635c31003690f3ec8a503ca19ac8da5ead8f2a7",
+          "url": "https://hackage-content.haskell.org/package/hslua-repl-0.1.2/revision/1.cabal"
         }
       ],
       "license": "MIT",
@@ -2825,7 +2775,7 @@
         {
           "byteCount": 1064,
           "name": "LICENSE",
-          "offset": 236875
+          "offset": 237832
         }
       ],
       "sha256": "8244cd3ab875d922b59c77c5cf818997d3eaec492dda4a91d70914a03711c602",
@@ -2849,7 +2799,7 @@
         {
           "byteCount": 1065,
           "name": "LICENSE",
-          "offset": 237971
+          "offset": 238928
         }
       ],
       "sha256": "04cefaa91144e5d709b5647d728b125b52f1a8ff39aee44183cc28769bdb5b73",
@@ -2873,7 +2823,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 229025
+          "offset": 229982
         }
       ],
       "sha256": "9dab58aa948a6208a9ed2ca43c3e1381ef8c9f4bafb5e451b2f39b055b41928f",
@@ -2902,7 +2852,7 @@
         {
           "byteCount": 1369,
           "name": "LICENSE",
-          "offset": 239067
+          "offset": 240024
         }
       ],
       "sha256": "09460678340e65cc9fe27d3018395a0ee14c64ea65486322b8f5dd2d995b818e",
@@ -2926,7 +2876,7 @@
         {
           "byteCount": 1082,
           "name": "LICENSE",
-          "offset": 240471
+          "offset": 241428
         }
       ],
       "sha256": "611cf14cf046657bb1788a4dac09710b4b104c037d42b189148c02e6dd84ae3c",
@@ -2950,7 +2900,7 @@
         {
           "byteCount": 1082,
           "name": "LICENSE",
-          "offset": 240471
+          "offset": 241428
         }
       ],
       "sha256": "a02c1be082e8f48c959ac7150a48a405f8d4383e0942639481e84b220f29ad61",
@@ -2974,7 +2924,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 113035
+          "offset": 111509
         }
       ],
       "sha256": "b62a2725d811cc527f240df39d084d72eb26054d1f0aae8efd04aa1f73e023ee",
@@ -3013,7 +2963,7 @@
         {
           "byteCount": 1062,
           "name": "LICENSE",
-          "offset": 241585
+          "offset": 242542
         }
       ],
       "sha256": "1920adf31b15d167f60374fbfd0a53a1fbe7820fd7fd459beacf6eb00d03f183",
@@ -3037,7 +2987,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 242681
+          "offset": 243638
         }
       ],
       "sha256": "888b61d4ae9b6473446e4922d38c1c35be499cb9c2c06ade9c3ef6f758571b07",
@@ -3061,7 +3011,7 @@
         {
           "byteCount": 1570,
           "name": "LICENSE",
-          "offset": 244237
+          "offset": 245194
         }
       ],
       "sha256": "b688042acb4e53f1f5efed26056cf1fdc3ae5dc6b85cfbe321edffc3079c106c",
@@ -3071,17 +3021,12 @@
       "url": "https://hackage-content.haskell.org/package/http-types-0.12.6/http-types-0.12.6.tar.gz",
       "version": "0.12.6"
     },
-    "http2@5.4.13": {
+    "http2@5.4.14": {
       "cabalRevisions": [
         {
-          "date": "2026-11-06T04:55:57Z",
-          "sha256": "43f28de2fa253919379da2493978a50bda44ef5cfa9d85e11b94fa1885b35ec9",
-          "url": "https://hackage-content.haskell.org/package/http2-5.4.13/revision/0.cabal"
-        },
-        {
-          "date": "2026-11-10T05:35:57Z",
-          "sha256": "f82435d24dae7aa7537f4a03a9586353b748a2bd5dc1a5e95b4c196a42cc9196",
-          "url": "https://hackage-content.haskell.org/package/http2-5.4.13/revision/1.cabal"
+          "date": "2026-11-14T21:27:01Z",
+          "sha256": "383a440760817a8a1ed4c86047c07a734b4fbaab89cf45a54a85188071fb5cad",
+          "url": "https://hackage-content.haskell.org/package/http2-5.4.14/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -3090,15 +3035,15 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 245833
+          "offset": 246790
         }
       ],
-      "sha256": "5996e9c9fab97103685e20c7ebc881be12a6b87950343077084346ba9883e737",
+      "sha256": "3f5bfc4f15fa8ab9e9c586a6ecc0b8cdb0d827c978921bb46b22498295b8de5b",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/http2-5.4.13/http2-5.4.13.tar.gz",
-      "version": "5.4.13"
+      "url": "https://hackage-content.haskell.org/package/http2-5.4.14/http2-5.4.14.tar.gz",
+      "version": "5.4.14"
     },
     "indexed-traversable-instances@0.1.2.1": {
       "cabalRevisions": [
@@ -3114,7 +3059,7 @@
         {
           "byteCount": 1268,
           "name": "LICENSE",
-          "offset": 247409
+          "offset": 248366
         }
       ],
       "sha256": "e69d41f23a95463c2e03aee03374a4f489c72f7bf235be251499c4cca9411fec",
@@ -3139,7 +3084,7 @@
         {
           "byteCount": 1268,
           "name": "LICENSE",
-          "offset": 247409
+          "offset": 248366
         }
       ],
       "sha256": "6423597d3528ac66c54beaab9f5408429c0a29b8cb98c45a1645f255aef7fef0",
@@ -3149,6 +3094,30 @@
       ],
       "url": "https://hackage-content.haskell.org/package/indexed-traversable-0.1.5/indexed-traversable-0.1.5.tar.gz",
       "version": "0.1.5"
+    },
+    "insert-ordered-containers@0.4": {
+      "cabalRevisions": [
+        {
+          "date": "2026-12-01T00:30:03Z",
+          "sha256": "0c14163bb90789c64b05d67c56ada4a1ce63e1cf65c7d3b6d60e0c1082d10c83",
+          "url": "https://hackage-content.haskell.org/package/insert-ordered-containers-0.4/revision/0.cabal"
+        }
+      ],
+      "license": "BSD-3-Clause",
+      "name": "insert-ordered-containers",
+      "notices": [
+        {
+          "byteCount": 1522,
+          "name": "LICENSE",
+          "offset": 249677
+        }
+      ],
+      "sha256": "a7b31e6e827b9b9cd08528c4872aafddcfb0785ce716824e7f2fb5e9a0befdff",
+      "tools": [
+        "pandoc"
+      ],
+      "url": "https://hackage-content.haskell.org/package/insert-ordered-containers-0.4/insert-ordered-containers-0.4.tar.gz",
+      "version": "0.4"
     },
     "integer-conversion@0.1.1": {
       "cabalRevisions": [
@@ -3174,7 +3143,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 248715
+          "offset": 251237
         }
       ],
       "sha256": "c18164a048073310f6353ebc64c9037b52a4b8299963ce05e027bcf60e22155a",
@@ -3222,7 +3191,7 @@
         {
           "byteCount": 1084,
           "name": "LICENSE",
-          "offset": 250275
+          "offset": 252797
         }
       ],
       "sha256": "66dff6f1f778fe1ec689139fe125cd4e6a95643734c651c891eafa2c50669459",
@@ -3233,12 +3202,12 @@
       "url": "https://hackage-content.haskell.org/package/integer-logarithms-1.0.5/integer-logarithms-1.0.5.tar.gz",
       "version": "1.0.5"
     },
-    "iproute@1.8.0": {
+    "iproute@1.8.2": {
       "cabalRevisions": [
         {
-          "date": "2026-11-03T23:49:00Z",
-          "sha256": "66b4a53bcbd55b372fc0d487ccb808aece9772129ac04d524b64a3ab189948bc",
-          "url": "https://hackage-content.haskell.org/package/iproute-1.8.0/revision/0.cabal"
+          "date": "2026-12-10T06:02:44Z",
+          "sha256": "06608bc4fde75625c14c75ba794d0d4602467b35e64326be28f209733b0ce920",
+          "url": "https://hackage-content.haskell.org/package/iproute-1.8.2/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -3247,27 +3216,22 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 113035
+          "offset": 111509
         }
       ],
-      "sha256": "8e656a1bc45ec358f1e1eb2bfd5b5d177dc15a475c95fe861e4d3b5e81068355",
+      "sha256": "5a0a702557ff62ed08db4ec7f3a90d2948297e8897b9ddfa02f6f7567640143e",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/iproute-1.8.0/iproute-1.8.0.tar.gz",
-      "version": "1.8.0"
+      "url": "https://hackage-content.haskell.org/package/iproute-1.8.2/iproute-1.8.2.tar.gz",
+      "version": "1.8.2"
     },
-    "ipynb@0.2": {
+    "ipynb@0.3": {
       "cabalRevisions": [
         {
-          "date": "2022-01-12T08:08:27Z",
-          "sha256": "506363b4922a87bcd8a66b08d2fe0af6ecac156926bc2845131509aed1f9226b",
-          "url": "https://hackage-content.haskell.org/package/ipynb-0.2/revision/0.cabal"
-        },
-        {
-          "date": "2022-01-27T14:48:24Z",
-          "sha256": "d3ec93f44fac7ddeb06e5419d0577321831cc903ecb176ca6be5015c55e9893a",
-          "url": "https://hackage-content.haskell.org/package/ipynb-0.2/revision/1.cabal"
+          "date": "2026-11-14T18:06:11Z",
+          "sha256": "6e5925def86141032494aecc6c5d186431ce94d619b68c7fe8ed85ccbcedb42b",
+          "url": "https://hackage-content.haskell.org/package/ipynb-0.3/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -3276,22 +3240,22 @@
         {
           "byteCount": 3267,
           "name": "LICENSE",
-          "offset": 251382
+          "offset": 253904
         }
       ],
-      "sha256": "9a743d74e95ccccfadca4a734f44c7b3e2a5b838da3f9044231590d7355191c7",
+      "sha256": "c74a3bfd971be12384c44c2dad3f8d3d772cf133a3119a14c3412a22e86390ed",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/ipynb-0.2/ipynb-0.2.tar.gz",
-      "version": "0.2"
+      "url": "https://hackage-content.haskell.org/package/ipynb-0.3/ipynb-0.3.tar.gz",
+      "version": "0.3"
     },
-    "isocline@1.0.9": {
+    "isocline@1.1.0": {
       "cabalRevisions": [
         {
-          "date": "2022-01-16T01:39:27Z",
-          "sha256": "0127f3051694b0c55fad87debdfa590fe4184faebe1e0fe1e552c9bebfba2bc6",
-          "url": "https://hackage-content.haskell.org/package/isocline-1.0.9/revision/0.cabal"
+          "date": "2026-04-21T23:08:56Z",
+          "sha256": "fa2d29aa9736c498059c214930208d8762475de4b0d37611dd7ab8499fe8e985",
+          "url": "https://hackage-content.haskell.org/package/isocline-1.1.0/revision/0.cabal"
         }
       ],
       "license": "MIT",
@@ -3300,15 +3264,15 @@
         {
           "byteCount": 1068,
           "name": "LICENSE",
-          "offset": 254677
+          "offset": 257199
         }
       ],
-      "sha256": "9090c69e8082cda45214e41e8205bce671a6c04b78ac412b7bacffadafe75468",
+      "sha256": "7f63bfb6d0318ad0c8483113bc80c4b6e6ec47cf833cd3d5a806d7508dcea503",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/isocline-1.0.9/isocline-1.0.9.tar.gz",
-      "version": "1.0.9"
+      "url": "https://hackage-content.haskell.org/package/isocline-1.1.0/isocline-1.1.0.tar.gz",
+      "version": "1.1.0"
     },
     "jira-wiki-markup@1.5.1": {
       "cabalRevisions": [
@@ -3329,7 +3293,7 @@
         {
           "byteCount": 1079,
           "name": "LICENSE",
-          "offset": 255781
+          "offset": 258303
         }
       ],
       "sha256": "9ca23d369c3ccf1b3ffb209dda8e6288a5f5901fb8235113825fa48d3ae8e520",
@@ -3353,7 +3317,7 @@
         {
           "byteCount": 1105,
           "name": "LICENSE",
-          "offset": 256886
+          "offset": 259408
         }
       ],
       "sha256": "6afc52f04b1ae0a01dc597137b1f3061065f77b900332cb98bfba6c147c2f864",
@@ -3377,7 +3341,7 @@
         {
           "byteCount": 1185,
           "name": "LICENSE",
-          "offset": 258014
+          "offset": 260536
         }
       ],
       "sha256": "54ec77f216459e72e3e1160da3433fc8af5d9e66a94805642bd79d41edbc52fe",
@@ -3401,7 +3365,7 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 261753
         }
       ],
       "sha256": "e56e474778d72c387039d3514b52a9af3485f4abe31e62096f381485af494940",
@@ -3425,7 +3389,7 @@
         {
           "byteCount": 1508,
           "name": "LICENSE",
-          "offset": 259234
+          "offset": 262873
         }
       ],
       "sha256": "ae0baea04d99375ef788140367179994a7178d400a8ce0d9026846546772713c",
@@ -3434,30 +3398,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/monad-control-1.0.3.1/monad-control-1.0.3.1.tar.gz",
       "version": "1.0.3.1"
-    },
-    "mono-traversable@1.0.21.0": {
-      "cabalRevisions": [
-        {
-          "date": "2024-12-13T16:53:34Z",
-          "sha256": "7e6269eadfa45fe8433e01f6dace1397eb3ae423931071634be806eb2ed73b17",
-          "url": "https://hackage-content.haskell.org/package/mono-traversable-1.0.21.0/revision/0.cabal"
-        }
-      ],
-      "license": "MIT",
-      "name": "mono-traversable",
-      "notices": [
-        {
-          "byteCount": 1087,
-          "name": "LICENSE",
-          "offset": 260781
-        }
-      ],
-      "sha256": "4dd93ea334c0169500402f07aa39c98dbb7bffe55dc63fdf228da2cc22c7c5cd",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/mono-traversable-1.0.21.0/mono-traversable-1.0.21.0.tar.gz",
-      "version": "1.0.21.0"
     },
     "mtl@2.3.1": {
       "cabalRevisions": [
@@ -3489,12 +3429,12 @@
       "url": "https://hackage-content.haskell.org/package/mtl-2.3.1/mtl-2.3.1.tar.gz",
       "version": "2.3.1"
     },
-    "network-byte-order@0.1.9": {
+    "network-byte-order@0.1.10": {
       "cabalRevisions": [
         {
-          "date": "2026-10-27T10:55:31Z",
-          "sha256": "15fd5626075c2675ac355b2f8ddd993c72c519475db086aee352eeb3aefd6715",
-          "url": "https://hackage-content.haskell.org/package/network-byte-order-0.1.9/revision/0.cabal"
+          "date": "2026-11-26T05:54:13Z",
+          "sha256": "d3fad360ad85b0ed468e66f0c1c791bae525afccff008d1820bc619e343972e8",
+          "url": "https://hackage-content.haskell.org/package/network-byte-order-0.1.10/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -3503,15 +3443,15 @@
         {
           "byteCount": 1524,
           "name": "LICENSE",
-          "offset": 261906
+          "offset": 264420
         }
       ],
-      "sha256": "fd779b780f2957a483453e9a7727b5e43b9d5ad6ecbc5624f2b0d48d5fcf305c",
+      "sha256": "e0737a89bc6a121ed01b8450908ce97e8fe07f84b815859ee08eb67fe79fe578",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/network-byte-order-0.1.9/network-byte-order-0.1.9.tar.gz",
-      "version": "0.1.9"
+      "url": "https://hackage-content.haskell.org/package/network-byte-order-0.1.10/network-byte-order-0.1.10.tar.gz",
+      "version": "0.1.10"
     },
     "network-control@0.1.7": {
       "cabalRevisions": [
@@ -3527,7 +3467,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 263465
+          "offset": 265979
         }
       ],
       "sha256": "05d40d381e5c72beefb209b7e82877b457fbca2880e60ed849bad480b6795b10",
@@ -3556,7 +3496,7 @@
         {
           "byteCount": 1595,
           "name": "LICENSE",
-          "offset": 265023
+          "offset": 267537
         }
       ],
       "sha256": "9c188973126e893250b881f20e8811dca06c223c23402b06f7a1f2e995797228",
@@ -3567,12 +3507,12 @@
       "url": "https://hackage-content.haskell.org/package/network-uri-2.6.4.2/network-uri-2.6.4.2.tar.gz",
       "version": "2.6.4.2"
     },
-    "network@3.2.12.0": {
+    "network@3.2.17.0": {
       "cabalRevisions": [
         {
-          "date": "2026-11-05T05:55:59Z",
-          "sha256": "8049eced2bad4005640708aca28119fb5c4f90f2e2d00f0bdec1c1ba52107b3a",
-          "url": "https://hackage-content.haskell.org/package/network-3.2.12.0/revision/0.cabal"
+          "date": "2026-12-16T01:31:07Z",
+          "sha256": "4c80d4742e4072f62da76d24287f7bbf87b5736132cb68665ef2addb032f27ee",
+          "url": "https://hackage-content.haskell.org/package/network-3.2.17.0/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -3581,15 +3521,15 @@
         {
           "byteCount": 1595,
           "name": "LICENSE",
-          "offset": 265023
+          "offset": 267537
         }
       ],
-      "sha256": "c8f0128e57d41497ae9dc4e6416d45c684a7a8daaacc7ae9f54e04716386d919",
+      "sha256": "b2f5bdffe7ee75095077c463434affcc5f126a47efa2d79eeb537254a6cc0c07",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/network-3.2.12.0/network-3.2.12.0.tar.gz",
-      "version": "3.2.12.0"
+      "url": "https://hackage-content.haskell.org/package/network-3.2.17.0/network-3.2.17.0.tar.gz",
+      "version": "3.2.17.0"
     },
     "ordered-containers@0.2.5": {
       "cabalRevisions": [
@@ -3605,7 +3545,7 @@
         {
           "byteCount": 1524,
           "name": "LICENSE",
-          "offset": 266656
+          "offset": 269170
         }
       ],
       "sha256": "0cee183e7cb5b009318aeaef52ec9eeed46b95f25f44bd22650aa728b14059fe",
@@ -3640,12 +3580,12 @@
       "url": "https://hackage-content.haskell.org/package/os-string-2.0.8/os-string-2.0.8.tar.gz",
       "version": "2.0.8"
     },
-    "pandoc-cli@3.14": {
+    "pandoc-cli@3.15": {
       "cabalRevisions": [
         {
-          "date": "2026-11-12T04:11:43Z",
-          "sha256": "832fcd0e194b99145c358c4b4102986e64aa9035f16eb17ebc2074fec9b7670c",
-          "url": "https://hackage-content.haskell.org/package/pandoc-cli-3.14/revision/0.cabal"
+          "date": "2026-12-17T07:14:14Z",
+          "sha256": "b47cd8abd9974427049dd6a1464da77ef1c7e2bf0f9d07b3098edea9f81614e8",
+          "url": "https://hackage-content.haskell.org/package/pandoc-cli-3.15/revision/0.cabal"
         }
       ],
       "license": "GPL-2.0-or-later",
@@ -3654,22 +3594,22 @@
         {
           "byteCount": 17763,
           "name": "COPYING.md",
-          "offset": 268212
+          "offset": 270726
         }
       ],
-      "sha256": "2cfb349edcb37acc77818d252de5e591fd47c0cac3b4907ccdbcffbd99ed3108",
+      "sha256": "ba9de6dbed52550dd270471f924d9b99d68cdefa7b7b3b563a03d65357d98c15",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-cli-3.14/pandoc-cli-3.14.tar.gz",
-      "version": "3.14"
+      "url": "https://hackage-content.haskell.org/package/pandoc-cli-3.15/pandoc-cli-3.15.tar.gz",
+      "version": "3.15"
     },
-    "pandoc-lua-engine@0.5.4.3": {
+    "pandoc-lua-engine@0.5.5": {
       "cabalRevisions": [
         {
-          "date": "2026-11-12T04:10:49Z",
-          "sha256": "7204a380b7dbba5d804a38e0258258fc905ccfd946e4012ef687fecd18361e4a",
-          "url": "https://hackage-content.haskell.org/package/pandoc-lua-engine-0.5.4.3/revision/0.cabal"
+          "date": "2026-12-17T07:13:16Z",
+          "sha256": "9a1bf4088573dbfa4a4f29baeed8f5a846f09b13f6244fa68b337b79cf4603d5",
+          "url": "https://hackage-content.haskell.org/package/pandoc-lua-engine-0.5.5/revision/0.cabal"
         }
       ],
       "license": "GPL-2.0-or-later",
@@ -3678,22 +3618,22 @@
         {
           "byteCount": 17763,
           "name": "COPYING.md",
-          "offset": 268212
+          "offset": 270726
         }
       ],
-      "sha256": "15dd43e1e3fda94a4cdd54cd8b09b7bb3c4398fe2d273f21733b95cdbf996d09",
+      "sha256": "752f8a8d124d010716540fa36adf7d7769dbe7d50e111bc82c5e1dd9829d1b00",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-lua-engine-0.5.4.3/pandoc-lua-engine-0.5.4.3.tar.gz",
-      "version": "0.5.4.3"
+      "url": "https://hackage-content.haskell.org/package/pandoc-lua-engine-0.5.5/pandoc-lua-engine-0.5.5.tar.gz",
+      "version": "0.5.5"
     },
-    "pandoc-lua-marshal@0.3.3": {
+    "pandoc-lua-marshal@0.4": {
       "cabalRevisions": [
         {
-          "date": "2026-11-11T19:49:21Z",
-          "sha256": "6fd91360ebf40725fe6a829cf23fe70327cbae2fff8520c7fe24c9f25f8d870e",
-          "url": "https://hackage-content.haskell.org/package/pandoc-lua-marshal-0.3.3/revision/0.cabal"
+          "date": "2026-12-14T20:20:26Z",
+          "sha256": "aa207fe66e7aef4a015b75d82225dbddfd231d8c53c1c70a735c722559e19393",
+          "url": "https://hackage-content.haskell.org/package/pandoc-lua-marshal-0.4/revision/0.cabal"
         }
       ],
       "license": "MIT",
@@ -3702,22 +3642,22 @@
         {
           "byteCount": 1078,
           "name": "LICENSE",
-          "offset": 286013
+          "offset": 288525
         }
       ],
-      "sha256": "9b152de39a4f014196fc287fe6fe2970da442cde9a6ee0f0bdf985914e29256c",
+      "sha256": "396f4dbac9789f40d860259ba8026e0f85c2b68ace8c9eb0a4a8648a7199c7f3",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-lua-marshal-0.3.3/pandoc-lua-marshal-0.3.3.tar.gz",
-      "version": "0.3.3"
+      "url": "https://hackage-content.haskell.org/package/pandoc-lua-marshal-0.4/pandoc-lua-marshal-0.4.tar.gz",
+      "version": "0.4"
     },
-    "pandoc-server@0.1.4.3": {
+    "pandoc-server@0.1.5": {
       "cabalRevisions": [
         {
-          "date": "2026-11-12T04:11:14Z",
-          "sha256": "bcea1756093915b386e7b856c4c557cae703801dba4ed06798fdc03787177863",
-          "url": "https://hackage-content.haskell.org/package/pandoc-server-0.1.4.3/revision/0.cabal"
+          "date": "2026-12-17T07:13:47Z",
+          "sha256": "066b8798839931d826e8049c797b11f3bcc4bd9c1ffa45e3b5d73588a8991a8b",
+          "url": "https://hackage-content.haskell.org/package/pandoc-server-0.1.5/revision/0.cabal"
         }
       ],
       "license": "GPL-2.0-or-later",
@@ -3726,22 +3666,22 @@
         {
           "byteCount": 17763,
           "name": "COPYING.md",
-          "offset": 268212
+          "offset": 270726
         }
       ],
-      "sha256": "ce38c7f23d483853121a26c4572a9c112a33584a733282c78af7387c236e24a1",
+      "sha256": "2eec01e055ca3b36bc0452ffed15f3e00e3c4712795560966ff09347d5b399c3",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-server-0.1.4.3/pandoc-server-0.1.4.3.tar.gz",
-      "version": "0.1.4.3"
+      "url": "https://hackage-content.haskell.org/package/pandoc-server-0.1.5/pandoc-server-0.1.5.tar.gz",
+      "version": "0.1.5"
     },
-    "pandoc-types@1.23.1.2": {
+    "pandoc-types@1.24": {
       "cabalRevisions": [
         {
-          "date": "2026-06-01T10:44:07Z",
-          "sha256": "c24c01af6d8b785d1cf711f22ad89a710a7d1b9ee458fdd911a1bdc0d857e361",
-          "url": "https://hackage-content.haskell.org/package/pandoc-types-1.23.1.2/revision/0.cabal"
+          "date": "2026-12-14T19:45:25Z",
+          "sha256": "f23813a0fafdb9c8bde75b0c234a8a0f6409a8dfe38eb605df388f5dc7ef94de",
+          "url": "https://hackage-content.haskell.org/package/pandoc-types-1.24/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -3750,22 +3690,22 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 287126
+          "offset": 289634
         }
       ],
-      "sha256": "81ddadbca8c524dce6cc5d94422598e2ccd72e12a67d8bf242fdcc4ab901519b",
+      "sha256": "45732ea80d0f51c28ff293d07b152bf6a577ab67c295f84b696dae62a34e9b70",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-types-1.23.1.2/pandoc-types-1.23.1.2.tar.gz",
-      "version": "1.23.1.2"
+      "url": "https://hackage-content.haskell.org/package/pandoc-types-1.24/pandoc-types-1.24.tar.gz",
+      "version": "1.24"
     },
-    "pandoc@3.14": {
+    "pandoc@3.15": {
       "cabalRevisions": [
         {
-          "date": "2026-11-12T04:10:25Z",
-          "sha256": "13367c679410f5e38f99c4ab2cef51f2ccdd039c74e07813e0f93f03f52a766b",
-          "url": "https://hackage-content.haskell.org/package/pandoc-3.14/revision/0.cabal"
+          "date": "2026-12-17T07:12:42Z",
+          "sha256": "fb1087195d88e6882b6d77f257af694571c0ea9ce309698566689a40188e0c0f",
+          "url": "https://hackage-content.haskell.org/package/pandoc-3.15/revision/0.cabal"
         }
       ],
       "license": "GPL-2.0-or-later",
@@ -3774,20 +3714,20 @@
         {
           "byteCount": 17763,
           "name": "COPYING.md",
-          "offset": 268212
+          "offset": 270726
         },
         {
           "byteCount": 9598,
           "name": "COPYRIGHT",
-          "offset": 288686
+          "offset": 291194
         }
       ],
-      "sha256": "94804ddd05c67e9ad91740e7c010ba4ed4da96fada0f0b66d668e90cdd8aea38",
+      "sha256": "9709d3fc08d927eabbd158c605490f74bf803fab83287b8e269051c46d9a53b4",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/pandoc-3.14/pandoc-3.14.tar.gz",
-      "version": "3.14"
+      "url": "https://hackage-content.haskell.org/package/pandoc-3.15/pandoc-3.15.tar.gz",
+      "version": "3.15"
     },
     "parsec@3.1.18.0": {
       "cabalRevisions": [
@@ -3858,7 +3798,7 @@
         {
           "byteCount": 1315,
           "name": "LICENSE.md",
-          "offset": 298320
+          "offset": 300828
         }
       ],
       "sha256": "f04eb6fd865512ad8672da1e8bfcea1c384509fc2f662c41b7ac39d7898706ee",
@@ -3887,7 +3827,7 @@
         {
           "byteCount": 1550,
           "name": "LICENSE",
-          "offset": 299666
+          "offset": 302174
         }
       ],
       "sha256": "44b4de41813c7bc5db8a57f87c3612a069b65086946268ba165097252ebd3d76",
@@ -3898,12 +3838,17 @@
       "url": "https://hackage-content.haskell.org/package/primitive-0.9.1.0/primitive-0.9.1.0.tar.gz",
       "version": "0.9.1.0"
     },
-    "process@1.6.30.0": {
+    "process@1.6.26.1": {
       "cabalRevisions": [
         {
-          "date": "2026-06-11T10:14:20Z",
-          "sha256": "b74eed77eb3237c4ab6a39f08bcce4712b4486b091712ee20e92c8864f1e80a0",
-          "url": "https://hackage-content.haskell.org/package/process-1.6.30.0/revision/0.cabal"
+          "date": "2025-05-13T13:00:47Z",
+          "sha256": "6def2e07c317f52f4d30c43e92f97b7bc5f7c27cb1270d386b15dce429e1180f",
+          "url": "https://hackage-content.haskell.org/package/process-1.6.26.1/revision/0.cabal"
+        },
+        {
+          "date": "2026-01-09T10:05:55Z",
+          "sha256": "9571f573339d6189ebd4f492e692f604aa19fe03d7c0992b8aa071e873e23a95",
+          "url": "https://hackage-content.haskell.org/package/process-1.6.26.1/revision/1.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -3915,12 +3860,12 @@
           "offset": 49958
         }
       ],
-      "sha256": "accf821b45b016c284ee2634ef8243ce4c6a6db1a8610092af32d1b4e71b0be2",
+      "sha256": "b431d2ba77607986fa84b42ff3021505b8637b8d638ff664be3292dd44aba8f0",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/process-1.6.30.0/process-1.6.30.0.tar.gz",
-      "version": "1.6.30.0"
+      "url": "https://hackage-content.haskell.org/package/process-1.6.26.1/process-1.6.26.1.tar.gz",
+      "version": "1.6.26.1"
     },
     "psqueues@0.2.8.3": {
       "cabalRevisions": [
@@ -3970,7 +3915,7 @@
         {
           "byteCount": 1563,
           "name": "LICENSE",
-          "offset": 301240
+          "offset": 303748
         }
       ],
       "sha256": "72474962349dd101b970cc46bcc06c799f7311d228e7b59f1a44f81427159f70",
@@ -3986,6 +3931,11 @@
           "date": "2025-04-04T14:25:46Z",
           "sha256": "0b4f649c3e78713b2ccad1535251ee34b148237fb2229d7058c2b1d9ccc324b8",
           "url": "https://hackage-content.haskell.org/package/random-1.3.1/revision/0.cabal"
+        },
+        {
+          "date": "2026-11-29T16:13:05Z",
+          "sha256": "f64d1dbe08731d1b34fa604d6581f82d3b950b96be407b94fb542b166200ab28",
+          "url": "https://hackage-content.haskell.org/package/random-1.3.1/revision/1.cabal"
         }
       ],
       "license": "BSD3",
@@ -4019,7 +3969,7 @@
         {
           "byteCount": 1526,
           "name": "LICENSE",
-          "offset": 302827
+          "offset": 305335
         }
       ],
       "sha256": "635fa5c6fc362e35121c4d335d5a4a94bbf8cda9ea3f77dd9984f7ae7c6478c5",
@@ -4043,7 +3993,7 @@
         {
           "byteCount": 1458,
           "name": "LICENSE",
-          "offset": 304386
+          "offset": 306894
         }
       ],
       "sha256": "e8ca2dee598c790dd1c1c4359bdd1e495d9b881f5aa1f539c22f0dd5563747bf",
@@ -4053,30 +4003,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/regex-base-0.94.0.3/regex-base-0.94.0.3.tar.gz",
       "version": "0.94.0.3"
-    },
-    "regex-tdfa@1.3.2.5": {
-      "cabalRevisions": [
-        {
-          "date": "2025-09-29T20:12:38Z",
-          "sha256": "b2724328a8b02d6520186aa24d6a0bc926e86206361a76535b22d31ef84b3451",
-          "url": "https://hackage-content.haskell.org/package/regex-tdfa-1.3.2.5/revision/0.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "regex-tdfa",
-      "notices": [
-        {
-          "byteCount": 1513,
-          "name": "LICENSE",
-          "offset": 305876
-        }
-      ],
-      "sha256": "2e3dfb449a548484f7d3b4e2a1b1040b39be26c4f3182a47004dc5eddf028a78",
-      "tools": [
-        "shellcheck"
-      ],
-      "url": "https://hackage-content.haskell.org/package/regex-tdfa-1.3.2.5/regex-tdfa-1.3.2.5.tar.gz",
-      "version": "1.3.2.5"
     },
     "regex-tdfa@1.3.2.7": {
       "cabalRevisions": [
@@ -4092,12 +4018,13 @@
         {
           "byteCount": 1513,
           "name": "LICENSE",
-          "offset": 305876
+          "offset": 308384
         }
       ],
       "sha256": "909b50d0cb703bbd8f0e627eda5d7101bcfc7c373205b2e1a2187e9accf9a862",
       "tools": [
-        "pandoc"
+        "pandoc",
+        "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/regex-tdfa-1.3.2.7/regex-tdfa-1.3.2.7.tar.gz",
       "version": "1.3.2.7"
@@ -4116,7 +4043,7 @@
         {
           "byteCount": 1527,
           "name": "LICENSE",
-          "offset": 307418
+          "offset": 309926
         }
       ],
       "sha256": "ec601785ee42a201f32adb205b8685c983f18757b1bd33d2e806d571e0f9996b",
@@ -4145,7 +4072,7 @@
         {
           "byteCount": 1524,
           "name": "LICENSE",
-          "offset": 308970
+          "offset": 311478
         }
       ],
       "sha256": "2c81fea42bbe79ec488774043c1ec54f30efba059df9a4f3681ce83d85007f01",
@@ -4169,39 +4096,16 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 310527
+          "offset": 313035
         }
       ],
       "sha256": "1d096837ba690ca3712f243472bc9fbb17574f8f29f4caf391a83739401c9016",
       "tools": [
-        "pandoc"
+        "pandoc",
+        "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/scientific-0.3.10.0/scientific-0.3.10.0.tar.gz",
       "version": "0.3.10.0"
-    },
-    "scientific@0.3.8.1": {
-      "cabalRevisions": [
-        {
-          "date": "2026-01-05T13:02:29Z",
-          "sha256": "11b0c3bcc572f08ddcb13bfad94df85e0323f39915e74cae2d7a205c631b4d30",
-          "url": "https://hackage-content.haskell.org/package/scientific-0.3.8.1/revision/0.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "scientific",
-      "notices": [
-        {
-          "byteCount": 1522,
-          "name": "LICENSE",
-          "offset": 310527
-        }
-      ],
-      "sha256": "ad3781be149dfc7936e62eb9c3ad78ded0e9985b4dae16d2f62d9ba957ccdcfe",
-      "tools": [
-        "shellcheck"
-      ],
-      "url": "https://hackage-content.haskell.org/package/scientific-0.3.8.1/scientific-0.3.8.1.tar.gz",
-      "version": "0.3.8.1"
     },
     "semialign@1.4": {
       "cabalRevisions": [
@@ -4217,7 +4121,7 @@
         {
           "byteCount": 1540,
           "name": "LICENSE",
-          "offset": 312076
+          "offset": 314584
         }
       ],
       "sha256": "0f51389e57af646042dcec2511960617bee2857231ac291228cf4ef6621a9464",
@@ -4228,54 +4132,34 @@
       "url": "https://hackage-content.haskell.org/package/semialign-1.4/semialign-1.4.tar.gz",
       "version": "1.4"
     },
-    "serialise@0.2.6.1": {
+    "semigroupoids@6.0.2": {
       "cabalRevisions": [
         {
-          "date": "2023-11-14T00:50:05Z",
-          "sha256": "4af0e41a838f008c48585e73b146ba0e32779e1e9e3195bf443f6fdf1b383345",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/0.cabal"
+          "date": "2026-01-10T20:49:26Z",
+          "sha256": "8b29d79c2a02657b1144401da32c14719af23874c932cb05ad50ee99442d58c6",
+          "url": "https://hackage-content.haskell.org/package/semigroupoids-6.0.2/revision/0.cabal"
         },
         {
-          "date": "2023-12-28T19:16:17Z",
-          "sha256": "48e55f150c7e3bac9003adeb49fcd4573814780c374c494a46ffccc2b2043df8",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/1.cabal"
-        },
-        {
-          "date": "2024-04-10T11:46:57Z",
-          "sha256": "6ea76668f8908fe5f321d3c1f0a13887c25ae84584941a412f6792be41a841f8",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/2.cabal"
-        },
-        {
-          "date": "2024-06-10T20:39:23Z",
-          "sha256": "e3ff5009a1d855cd1ad160bbfce47601a234e426bc1af237a2ee760cb5d95557",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/3.cabal"
-        },
-        {
-          "date": "2025-03-01T00:27:33Z",
-          "sha256": "70495f88c1633bd432847b1d767e9e6832779f85b9d012b01a0a14f2cacbecc6",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/4.cabal"
-        },
-        {
-          "date": "2025-06-17T18:48:04Z",
-          "sha256": "a67f89b5533b1148ad465dc7f24baeed2e2e9e7d81d2a147fc7fa8ff1089ca4d",
-          "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/revision/5.cabal"
+          "date": "2026-01-11T02:52:06Z",
+          "sha256": "52c5a346fdf74380618f67ff784989ef9078498dbbdff09e4d8e2fed20202e2c",
+          "url": "https://hackage-content.haskell.org/package/semigroupoids-6.0.2/revision/1.cabal"
         }
       ],
-      "license": "BSD3",
-      "name": "serialise",
+      "license": "BSD2",
+      "name": "semigroupoids",
       "notices": [
         {
-          "byteCount": 1524,
-          "name": "LICENSE.txt",
-          "offset": 313651
+          "byteCount": 1268,
+          "name": "LICENSE",
+          "offset": 140618
         }
       ],
-      "sha256": "63949799ffd10675ef70ea701c1eb63e618629b3b2f7b25f07c5a966e24e77f4",
+      "sha256": "e48258e49542245ef6c58d7f419a83d1d1ab91b013d92c3b5c8c7c048daaa12e",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/serialise-0.2.6.1/serialise-0.2.6.1.tar.gz",
-      "version": "0.2.6.1"
+      "url": "https://hackage-content.haskell.org/package/semigroupoids-6.0.2/semigroupoids-6.0.2.tar.gz",
+      "version": "6.0.2"
     },
     "servant-server@0.20.3.0": {
       "cabalRevisions": [
@@ -4316,7 +4200,7 @@
         {
           "byteCount": 1595,
           "name": "LICENSE",
-          "offset": 315212
+          "offset": 316161
         }
       ],
       "sha256": "30560af5d2597ae361711de8302617de3bfb3e01f10180ff48a331bbe8e49915",
@@ -4375,7 +4259,7 @@
         {
           "byteCount": 1595,
           "name": "LICENSE",
-          "offset": 315212
+          "offset": 316161
         }
       ],
       "sha256": "f273e65c8f6cc6ddfa204c8d1d0bc5b7e258cec288ca5b2a2e57fadb31bf6602",
@@ -4385,12 +4269,12 @@
       "url": "https://hackage-content.haskell.org/package/servant-0.20.3.0/servant-0.20.3.0.tar.gz",
       "version": "0.20.3.0"
     },
-    "simple-sendfile@0.2.33": {
+    "simple-sendfile@0.2.34": {
       "cabalRevisions": [
         {
-          "date": "2026-11-04T22:38:59Z",
-          "sha256": "7630386f4bdaac27f20dc0a143798ffa0a5927e05ee5449abdd2b813a4ada515",
-          "url": "https://hackage-content.haskell.org/package/simple-sendfile-0.2.33/revision/0.cabal"
+          "date": "2026-11-30T06:01:44Z",
+          "sha256": "8dc2e61bca02ab1522ee1bb4c482b587c5308ec6dcb9ba30f37c098d8726b2aa",
+          "url": "https://hackage-content.haskell.org/package/simple-sendfile-0.2.34/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -4399,15 +4283,15 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 113035
+          "offset": 111509
         }
       ],
-      "sha256": "a7db4ffcfcb86ae7ed46f5c97303bd6a4b488bc172ac9488380adf61278e489c",
+      "sha256": "d7ffb894a23a6382806850fc370cd837a224c6c2455638d42e50e72ce018c9b3",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/simple-sendfile-0.2.33/simple-sendfile-0.2.33.tar.gz",
-      "version": "0.2.33"
+      "url": "https://hackage-content.haskell.org/package/simple-sendfile-0.2.34/simple-sendfile-0.2.34.tar.gz",
+      "version": "0.2.34"
     },
     "singleton-bool@0.1.8": {
       "cabalRevisions": [
@@ -4433,7 +4317,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 316841
+          "offset": 317790
         }
       ],
       "sha256": "261bf3d2b93b519a7901266af43d7d454b65aac4ac8fb4e113c68de4db131473",
@@ -4443,12 +4327,12 @@
       "url": "https://hackage-content.haskell.org/package/singleton-bool-0.1.8/singleton-bool-0.1.8.tar.gz",
       "version": "0.1.8"
     },
-    "skylighting-core@0.15.0.1": {
+    "skylighting-core@0.16.1.1": {
       "cabalRevisions": [
         {
-          "date": "2026-11-10T04:08:03Z",
-          "sha256": "f50e92ffd6dc99e8305d86ccccf9a816f0a9f13992c684acc15f458d76efde68",
-          "url": "https://hackage-content.haskell.org/package/skylighting-core-0.15.0.1/revision/0.cabal"
+          "date": "2026-12-16T23:29:11Z",
+          "sha256": "d5707574f8ccadb7154e29cbda02578cde39fe761a05924ab2d0135258bbe1e9",
+          "url": "https://hackage-content.haskell.org/package/skylighting-core-0.16.1.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -4457,15 +4341,15 @@
         {
           "byteCount": 1496,
           "name": "LICENSE",
-          "offset": 318402
+          "offset": 319351
         }
       ],
-      "sha256": "498d56e66175f1a58e5724a5f9ac4fc7c894252ce3886f9fc20e5dfb18c3f6b3",
+      "sha256": "6f98be9b518b7f0446fe70e6e5c13472971fee39a574db59abf2ce3a3a78d242",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/skylighting-core-0.15.0.1/skylighting-core-0.15.0.1.tar.gz",
-      "version": "0.15.0.1"
+      "url": "https://hackage-content.haskell.org/package/skylighting-core-0.16.1.1/skylighting-core-0.16.1.1.tar.gz",
+      "version": "0.16.1.1"
     },
     "skylighting-format-ansi@0.1": {
       "cabalRevisions": [
@@ -4481,7 +4365,7 @@
         {
           "byteCount": 1496,
           "name": "LICENSE",
-          "offset": 318402
+          "offset": 319351
         }
       ],
       "sha256": "23dfa86c2ecd2601a2efed4967eb2ec0505a52c14776054ce4d89707c2de0a9b",
@@ -4491,12 +4375,12 @@
       "url": "https://hackage-content.haskell.org/package/skylighting-format-ansi-0.1/skylighting-format-ansi-0.1.tar.gz",
       "version": "0.1"
     },
-    "skylighting-format-blaze-html@0.1.2.2": {
+    "skylighting-format-blaze-html@0.1.3": {
       "cabalRevisions": [
         {
-          "date": "2026-09-13T19:02:52Z",
-          "sha256": "e9f32554e0d76863066908e00a46c4e24fc17c4ce2a230c08fdb9ea22831e27d",
-          "url": "https://hackage-content.haskell.org/package/skylighting-format-blaze-html-0.1.2.2/revision/0.cabal"
+          "date": "2026-12-14T02:29:18Z",
+          "sha256": "5ec99edd248eaf93eb05ce9e23ea0cbed315328fabbe2c5c0f1cf449755da3dd",
+          "url": "https://hackage-content.haskell.org/package/skylighting-format-blaze-html-0.1.3/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -4505,15 +4389,15 @@
         {
           "byteCount": 1496,
           "name": "LICENSE",
-          "offset": 318402
+          "offset": 319351
         }
       ],
-      "sha256": "c5ac4f5c83fc400a2ac9b7d3b2140c16de5329bb5136bba90e6f07eaa77070a8",
+      "sha256": "47c69d6899fc9d4a529caf840023f282d221fbc0ec001406fc71c134fccfc3bd",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/skylighting-format-blaze-html-0.1.2.2/skylighting-format-blaze-html-0.1.2.2.tar.gz",
-      "version": "0.1.2.2"
+      "url": "https://hackage-content.haskell.org/package/skylighting-format-blaze-html-0.1.3/skylighting-format-blaze-html-0.1.3.tar.gz",
+      "version": "0.1.3"
     },
     "skylighting-format-context@0.1.0.2": {
       "cabalRevisions": [
@@ -4529,7 +4413,7 @@
         {
           "byteCount": 1508,
           "name": "LICENSE",
-          "offset": 319946
+          "offset": 320895
         }
       ],
       "sha256": "004213e13d89b692ea0912d7ffa6ee98c93146d1a7962a849ad7860697bc88bd",
@@ -4553,7 +4437,7 @@
         {
           "byteCount": 1496,
           "name": "LICENSE",
-          "offset": 318402
+          "offset": 319351
         }
       ],
       "sha256": "97b66c9ab60451e41a94aa80a684e792fbe69816835f735224222beea22afb78",
@@ -4577,7 +4461,7 @@
         {
           "byteCount": 1496,
           "name": "LICENSE",
-          "offset": 318402
+          "offset": 319351
         }
       ],
       "sha256": "994cd2db976f6818bfb7644674c5f7c5830e9c5a339243541ac24611ff672ce4",
@@ -4587,12 +4471,12 @@
       "url": "https://hackage-content.haskell.org/package/skylighting-format-typst-0.1/skylighting-format-typst-0.1.tar.gz",
       "version": "0.1"
     },
-    "skylighting@0.15.0.1": {
+    "skylighting@0.16.1.1": {
       "cabalRevisions": [
         {
-          "date": "2026-11-10T04:10:28Z",
-          "sha256": "bbb4c3d6cb5a3c488f3220bcbf14e8ddd1b18b8dc1a9ce85a13a2c0f2cc9f9b0",
-          "url": "https://hackage-content.haskell.org/package/skylighting-0.15.0.1/revision/0.cabal"
+          "date": "2026-12-16T23:29:40Z",
+          "sha256": "2090c822ef1f013fe51b9fd1a5ddbca4e87ebc8696403df0b90e98fa6590f405",
+          "url": "https://hackage-content.haskell.org/package/skylighting-0.16.1.1/revision/0.cabal"
         }
       ],
       "license": "GPL-2",
@@ -4601,15 +4485,15 @@
         {
           "byteCount": 18043,
           "name": "LICENSE",
-          "offset": 321488
+          "offset": 322437
         }
       ],
-      "sha256": "b84691c7e2e619e0f98e28a3f468bb7a57c68293efe9d6c66174f4123b8d570e",
+      "sha256": "1c9eef4fccc9323665daf42d088d55af7f87b8fe9252757b9fd553595764659c",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/skylighting-0.15.0.1/skylighting-0.15.0.1.tar.gz",
-      "version": "0.15.0.1"
+      "url": "https://hackage-content.haskell.org/package/skylighting-0.16.1.1/skylighting-0.16.1.1.tar.gz",
+      "version": "0.16.1.1"
     },
     "some@1.1": {
       "cabalRevisions": [
@@ -4625,7 +4509,7 @@
         {
           "byteCount": 1533,
           "name": "LICENSE",
-          "offset": 339553
+          "offset": 340502
         }
       ],
       "sha256": "2304aa059ba4b6f3fd074a4bb69fd35af142df902ad4aa05f79e34bbd8a951bb",
@@ -4679,7 +4563,7 @@
         {
           "byteCount": 1534,
           "name": "LICENSE",
-          "offset": 222356
+          "offset": 223313
         }
       ],
       "sha256": "87bffd2254b98ded822d449fcd1c33dbd74d2ce96bf35e7a6714abc5a2297265",
@@ -4703,7 +4587,7 @@
         {
           "byteCount": 1471,
           "name": "LICENSE",
-          "offset": 341113
+          "offset": 342062
         }
       ],
       "sha256": "18adb60f7f12d08601c382d47c2bacbbd4de4b9233f09683889d15b64b6420d6",
@@ -4727,7 +4611,7 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 117413
+          "offset": 115887
         }
       ],
       "sha256": "a61d4e8b30f5a16526d7d31171b674ae7924d2207f378060d13363bd8794de8c",
@@ -4781,7 +4665,7 @@
         {
           "byteCount": 1077,
           "name": "LICENSE",
-          "offset": 342623
+          "offset": 343572
         }
       ],
       "sha256": "33d16c0c6080795800d9f0e490203ea3e50bd5034e5d077a0ddc04d33ea4dc6e",
@@ -4810,7 +4694,7 @@
         {
           "byteCount": 1447,
           "name": "LICENSE",
-          "offset": 343726
+          "offset": 344675
         }
       ],
       "sha256": "77719280c2a86312e748227bfa732eeaae0e7df48d57acc3c2e5b7b07afe2f8b",
@@ -4835,7 +4719,7 @@
         {
           "byteCount": 3880,
           "name": "LICENSE",
-          "offset": 345196
+          "offset": 346145
         }
       ],
       "sha256": "ddcaca983f67a170c0cfdbd037a268779880e2f9b57f93135eaccb6ae4c5da3f",
@@ -4844,35 +4728,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/syb-0.7.4/syb-0.7.4.tar.gz",
       "version": "0.7.4"
-    },
-    "tagged@0.8.10": {
-      "cabalRevisions": [
-        {
-          "date": "2025-12-08T00:55:42Z",
-          "sha256": "0251466151ebe69196a2f6c54561cc91ed9155c636e058199d6af4d0ab6ba019",
-          "url": "https://hackage-content.haskell.org/package/tagged-0.8.10/revision/0.cabal"
-        },
-        {
-          "date": "2026-01-03T14:41:03Z",
-          "sha256": "e9b97c98e9827981d62f37c5febf9e6bbb67acec92b8bd41fd9f7ace5eb31d32",
-          "url": "https://hackage-content.haskell.org/package/tagged-0.8.10/revision/1.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "tagged",
-      "notices": [
-        {
-          "byteCount": 1525,
-          "name": "LICENSE",
-          "offset": 349103
-        }
-      ],
-      "sha256": "17ef791eb4caf314a3b4b158827a0f1f4b695c2a24af0875f09e3d8c10f56c5d",
-      "tools": [
-        "shellcheck"
-      ],
-      "url": "https://hackage-content.haskell.org/package/tagged-0.8.10/tagged-0.8.10.tar.gz",
-      "version": "0.8.10"
     },
     "tagged@0.8.11": {
       "cabalRevisions": [
@@ -4888,12 +4743,13 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 349103
+          "offset": 350052
         }
       ],
       "sha256": "b288cf67bce7df2b21717fc254c05dea8eb814fec41059d263ba5d822cd8c75e",
       "tools": [
-        "pandoc"
+        "pandoc",
+        "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/tagged-0.8.11/tagged-0.8.11.tar.gz",
       "version": "0.8.11"
@@ -4912,7 +4768,7 @@
         {
           "byteCount": 1524,
           "name": "LICENSE",
-          "offset": 350656
+          "offset": 351605
         }
       ],
       "sha256": "ba7e5500d853d29f0675b90655b7fdd032a4a7eee82a56e7ee3ef9949fe93ad5",
@@ -4961,7 +4817,7 @@
         {
           "byteCount": 1619,
           "name": "LICENSE",
-          "offset": 352207
+          "offset": 353156
         }
       ],
       "sha256": "8c442993694b5ffca823ce864af95bd2841fb5264ee511c61cf48cc71d879890",
@@ -4971,12 +4827,12 @@
       "url": "https://hackage-content.haskell.org/package/temporary-1.3/temporary-1.3.tar.gz",
       "version": "1.3"
     },
-    "texmath@0.13.3.5": {
+    "texmath@0.13.5": {
       "cabalRevisions": [
         {
-          "date": "2026-11-11T04:11:48Z",
-          "sha256": "7b5ecf2612eab066fb4829b6c0d551a01a2e4571bd392f4186e141bd8d605635",
-          "url": "https://hackage-content.haskell.org/package/texmath-0.13.3.5/revision/0.cabal"
+          "date": "2026-12-16T17:34:35Z",
+          "sha256": "cde0fcdae3272eaafe37db838d8035186fb4db9bd30c3420f8687999e15141b1",
+          "url": "https://hackage-content.haskell.org/package/texmath-0.13.5/revision/0.cabal"
         }
       ],
       "license": "GPL-2",
@@ -4985,15 +4841,15 @@
         {
           "byteCount": 18032,
           "name": "LICENSE",
-          "offset": 353856
+          "offset": 354803
         }
       ],
-      "sha256": "6858245031f5d0247beff4020a71d24f5c732cc1be3062db00e8b185f677a212",
+      "sha256": "dfd379674a5debc29c42d64fa70696beb421ccc4778e12e192db318b0ff0a4fe",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/texmath-0.13.3.5/texmath-0.13.3.5.tar.gz",
-      "version": "0.13.3.5"
+      "url": "https://hackage-content.haskell.org/package/texmath-0.13.5/texmath-0.13.5.tar.gz",
+      "version": "0.13.5"
     },
     "text-builder-core@0.1.1.3": {
       "cabalRevisions": [
@@ -5009,7 +4865,7 @@
         {
           "byteCount": 1058,
           "name": "LICENSE",
-          "offset": 371927
+          "offset": 372874
         }
       ],
       "sha256": "ea95fc3db5c6306a3b8e995d1d5438404a19cac029591d20332d65fabe65d5fa",
@@ -5033,7 +4889,7 @@
         {
           "byteCount": 1531,
           "name": "LICENSE",
-          "offset": 373024
+          "offset": 373971
         }
       ],
       "sha256": "3175e9418a7dc51a4c12311ba0cb323dab644bd45baa47fc10afe2c6c694e6b4",
@@ -5057,7 +4913,7 @@
         {
           "byteCount": 1460,
           "name": "LICENSE",
-          "offset": 374589
+          "offset": 375536
         }
       ],
       "sha256": "ddbb13aec70a2fd54c7a25bf85e38a467d0d5599980d21f4925b3c706f8f7398",
@@ -5081,7 +4937,7 @@
         {
           "byteCount": 1542,
           "name": "LICENSE",
-          "offset": 376081
+          "offset": 377028
         }
       ],
       "sha256": "83669f402354274fbcdc75126443af733267b955e451f72c0c6d86ae8da87416",
@@ -5136,7 +4992,7 @@
         {
           "byteCount": 735,
           "name": "LICENSE",
-          "offset": 377659
+          "offset": 378606
         }
       ],
       "sha256": "946654bcd8ea2dff7d0058061861a8c898be9addf20c92d3cfa53b679e737622",
@@ -5175,7 +5031,7 @@
         {
           "byteCount": 1540,
           "name": "LICENSE",
-          "offset": 312076
+          "offset": 314584
         }
       ],
       "sha256": "17d6d933365edabf801a16842c1403bdd37cc5300faa2fcca980decdab22e4de",
@@ -5205,7 +5061,7 @@
         {
           "byteCount": 1539,
           "name": "LICENSE",
-          "offset": 378425
+          "offset": 379372
         }
       ],
       "sha256": "90fadded53cf9c15855eebf809e9536af8f85d00e32b82f7c8b506d2fadf7c25",
@@ -5230,7 +5086,7 @@
         {
           "byteCount": 1490,
           "name": "LICENSE",
-          "offset": 379998
+          "offset": 380945
         }
       ],
       "sha256": "9c7c7c74dda5033160328606cb3e8724201abadf9a140271c73c89a2612b9d22",
@@ -5240,12 +5096,12 @@
       "url": "https://hackage-content.haskell.org/package/time-hourglass-0.3.0/time-hourglass-0.3.0.tar.gz",
       "version": "0.3.0"
     },
-    "time-manager@0.5.2": {
+    "time-manager@0.5.3": {
       "cabalRevisions": [
         {
-          "date": "2026-10-27T07:16:51Z",
-          "sha256": "06acb3c3f50d3078f1c5dda9af09a42d0bfdbcd5d8dcd520d45544028c08e02d",
-          "url": "https://hackage-content.haskell.org/package/time-manager-0.5.2/revision/0.cabal"
+          "date": "2026-12-12T23:23:31Z",
+          "sha256": "25e5001d5978e5b95402a4ed2f85d6c9896eab5a84824eefae3cc87a746244de",
+          "url": "https://hackage-content.haskell.org/package/time-manager-0.5.3/revision/0.cabal"
         }
       ],
       "license": "MIT",
@@ -5254,44 +5110,15 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 261753
         }
       ],
-      "sha256": "49f8a076ff6f179581a050d59fe7b3fa5a4ad4d7332d74a38c171a3b94f46687",
+      "sha256": "ac4a5c984ac63c6da81e0b44fc1df8a72fcd22a08fb3a49c2f20976b7d539ca3",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/time-manager-0.5.2/time-manager-0.5.2.tar.gz",
-      "version": "0.5.2"
-    },
-    "time@1.14": {
-      "cabalRevisions": [
-        {
-          "date": "2024-03-10T22:18:10Z",
-          "sha256": "0779aaf8ee51c47307bd27b0473ecc5b395b24f00f5bfe31b2dca3bcb5822a1d",
-          "url": "https://hackage-content.haskell.org/package/time-1.14/revision/0.cabal"
-        },
-        {
-          "date": "2024-04-19T23:13:02Z",
-          "sha256": "918455e07f347049c2169a43169aca77de7a2c97e33aca0b476aabcd8a79798d",
-          "url": "https://hackage-content.haskell.org/package/time-1.14/revision/1.cabal"
-        }
-      ],
-      "license": "BSD-2-Clause",
-      "name": "time",
-      "notices": [
-        {
-          "byteCount": 1415,
-          "name": "LICENSE",
-          "offset": 63705
-        }
-      ],
-      "sha256": "dfa0fe7cc9728e20d123a067161fa23ee27a5b180d58fa09d7738cb8ad737f3e",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/time-1.14/time-1.14.tar.gz",
-      "version": "1.14"
+      "url": "https://hackage-content.haskell.org/package/time-manager-0.5.3/time-manager-0.5.3.tar.gz",
+      "version": "0.5.3"
     },
     "time@1.15": {
       "cabalRevisions": [
@@ -5312,17 +5139,18 @@
       ],
       "sha256": "4fa2138f5c9af96528bedb0e5ba659fe6a0f30331a3a53ce224f5f62c9736218",
       "tools": [
+        "pandoc",
         "shellcheck"
       ],
       "url": "https://hackage-content.haskell.org/package/time-1.15/time-1.15.tar.gz",
       "version": "1.15"
     },
-    "tls@2.5.1": {
+    "tls@2.7.1": {
       "cabalRevisions": [
         {
-          "date": "2026-11-06T04:59:15Z",
-          "sha256": "37335960e3c8549e12c2446f6e44576a62d67d77d4e617fd8d8ee20e4fe323ca",
-          "url": "https://hackage-content.haskell.org/package/tls-2.5.1/revision/0.cabal"
+          "date": "2026-12-17T04:06:40Z",
+          "sha256": "b09619fb83f95577292d35e7f13e7cd572d991c62c5a8621b9c3cbb4fe3014c6",
+          "url": "https://hackage-content.haskell.org/package/tls-2.7.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -5331,15 +5159,15 @@
         {
           "byteCount": 1497,
           "name": "LICENSE",
-          "offset": 381511
+          "offset": 382458
         }
       ],
-      "sha256": "eae902bc05d7aada32b073547747c127e57cfe54f4aebadaceffef4720b206eb",
+      "sha256": "4f171b2154d1eb4459ac9c579e49f0d4d3db46175161f4744a990097cbaf5e1a",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/tls-2.5.1/tls-2.5.1.tar.gz",
-      "version": "2.5.1"
+      "url": "https://hackage-content.haskell.org/package/tls-2.7.1/tls-2.7.1.tar.gz",
+      "version": "2.7.1"
     },
     "toml-parser@2.0.2.0": {
       "cabalRevisions": [
@@ -5370,7 +5198,7 @@
         {
           "byteCount": 730,
           "name": "LICENSE",
-          "offset": 383041
+          "offset": 383988
         }
       ],
       "sha256": "9e8b5ee5eea9bea2441732347839a8e32e98789055a621f55a72c2df7a8de1a8",
@@ -5394,7 +5222,7 @@
         {
           "byteCount": 1515,
           "name": "LICENSE",
-          "offset": 383810
+          "offset": 384757
         }
       ],
       "sha256": "b43de3b3b9d658d504e8a0309356602ddc53c8dad3fdbbc3359abcb5439b41d8",
@@ -5443,7 +5271,7 @@
         {
           "byteCount": 1059,
           "name": "LICENSE",
-          "offset": 210659
+          "offset": 209005
         }
       ],
       "sha256": "04285a56b7f5d038d085d8a05e26d2654fb94e347e2d6a21f63bf2458ea83627",
@@ -5453,12 +5281,12 @@
       "url": "https://hackage-content.haskell.org/package/typst-symbols-0.3/typst-symbols-0.3.tar.gz",
       "version": "0.3"
     },
-    "typst@0.12.1": {
+    "typst@0.12.3": {
       "cabalRevisions": [
         {
-          "date": "2026-11-10T17:51:40Z",
-          "sha256": "6ad7675268ec5fcb95ac60fb4eb872078c96bcbe9379328cf25da156ad92f90c",
-          "url": "https://hackage-content.haskell.org/package/typst-0.12.1/revision/0.cabal"
+          "date": "2026-12-16T17:33:09Z",
+          "sha256": "caf66bc2bac6cab2fc02542223d710464f5b910093f0a2b29ce4b91adcfa189b",
+          "url": "https://hackage-content.haskell.org/package/typst-0.12.3/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -5467,15 +5295,15 @@
         {
           "byteCount": 1528,
           "name": "LICENSE",
-          "offset": 385351
+          "offset": 386298
         }
       ],
-      "sha256": "e98dd18c408cdf0dc18127c1137f8586d4fd35d326f6c0978d9c124bdab80634",
+      "sha256": "93c090bd318974a6ee17e524fd4ea86c2f85c9b6a72e28bed9deb3ca321f5c2b",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/typst-0.12.1/typst-0.12.1.tar.gz",
-      "version": "0.12.1"
+      "url": "https://hackage-content.haskell.org/package/typst-0.12.3/typst-0.12.3.tar.gz",
+      "version": "0.12.3"
     },
     "unicode-collation@0.1.3.7": {
       "cabalRevisions": [
@@ -5491,7 +5319,7 @@
         {
           "byteCount": 2076,
           "name": "LICENSE",
-          "offset": 386918
+          "offset": 387865
         }
       ],
       "sha256": "ec7f75d635486d760bf45d2093ff380b1dad4146ceee39107d66cd00af713c57",
@@ -5515,12 +5343,12 @@
         {
           "byteCount": 13952,
           "name": "LICENSE",
-          "offset": 389026
+          "offset": 389973
         },
         {
           "byteCount": 346,
           "name": "NOTICE",
-          "offset": 403009
+          "offset": 403956
         }
       ],
       "sha256": "8c2d6d91d90d3a428e592f996296606957a86805407ef34e1ca92361f42045e0",
@@ -5594,7 +5422,7 @@
         {
           "byteCount": 1485,
           "name": "LICENSE",
-          "offset": 403395
+          "offset": 404342
         }
       ],
       "sha256": "3278e1e1d648da4bcd7368658ae091a89080e88a2f44db9df5136711e99649fc",
@@ -5623,7 +5451,7 @@
         {
           "byteCount": 1524,
           "name": "LICENSE",
-          "offset": 404909
+          "offset": 405856
         }
       ],
       "sha256": "e777c94628445556a71f135a42cf72d2cfbaccba5849cc42fbfec8b2182e3ad2",
@@ -5647,7 +5475,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 113035
+          "offset": 111509
         }
       ],
       "sha256": "ac5018fafe765f6e2d3a49bb46db27a8e4cda9922e1bddc3261703a175cd555f",
@@ -5721,7 +5549,7 @@
         {
           "byteCount": 1055,
           "name": "LICENSE",
-          "offset": 406468
+          "offset": 407415
         }
       ],
       "sha256": "99384cba8d56d9d61b85e38a313a93ebcdb78be6566367f0930ef580597fe3e3",
@@ -5731,22 +5559,12 @@
       "url": "https://hackage-content.haskell.org/package/unliftio-core-0.2.1.0/unliftio-core-0.2.1.0.tar.gz",
       "version": "0.2.1.0"
     },
-    "unordered-containers@0.2.21": {
+    "unordered-containers@0.2.21.1": {
       "cabalRevisions": [
         {
-          "date": "2025-12-13T23:09:12Z",
-          "sha256": "2d87998ea5057c68512ef4e1d45446b034e54f623478d6432c005ffc078a9756",
-          "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21/revision/0.cabal"
-        },
-        {
-          "date": "2025-12-14T14:44:19Z",
-          "sha256": "bcff64f48fba1e25bf9b5346d1c3545402cd2f1293b411435e7850ccb62884e5",
-          "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21/revision/1.cabal"
-        },
-        {
-          "date": "2025-12-28T19:02:34Z",
-          "sha256": "c5de1fb3377ed3c5f4cd851a771d1acc5c37d2f6bef0a499295c0e8857da5605",
-          "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21/revision/2.cabal"
+          "date": "2026-11-30T10:13:29Z",
+          "sha256": "56ff0565dfa28c7ea51db427d1aa5bf7d171f5a596ae8d357b93891a9b1cdc0c",
+          "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21.1/revision/0.cabal"
         }
       ],
       "license": "BSD3",
@@ -5755,16 +5573,16 @@
         {
           "byteCount": 1522,
           "name": "LICENSE",
-          "offset": 407564
+          "offset": 408513
         }
       ],
-      "sha256": "3b2ad1522b546e61960153257d1e5d239eeec5e83da847d5cb4d896a5bb7f9c0",
+      "sha256": "e8ac23020ac14c7f87e8f6f104fe3969c22d4c18e41f5f6270c850b9c03a279a",
       "tools": [
         "pandoc",
         "shellcheck"
       ],
-      "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21/unordered-containers-0.2.21.tar.gz",
-      "version": "0.2.21"
+      "url": "https://hackage-content.haskell.org/package/unordered-containers-0.2.21.1/unordered-containers-0.2.21.1.tar.gz",
+      "version": "0.2.21.1"
     },
     "utf8-string@1.0.2": {
       "cabalRevisions": [
@@ -5780,7 +5598,7 @@
         {
           "byteCount": 1505,
           "name": "LICENSE",
-          "offset": 409117
+          "offset": 410066
         }
       ],
       "sha256": "ee48deada7600370728c4156cb002441de770d0121ae33a68139a9ed9c19b09a",
@@ -5804,7 +5622,7 @@
         {
           "byteCount": 1456,
           "name": "LICENSE",
-          "offset": 410654
+          "offset": 411603
         }
       ],
       "sha256": "9f00f278b9711104b6acc1404d9f0d45c1183b4987cf9c07403bebc05c0c3024",
@@ -5829,7 +5647,7 @@
         {
           "byteCount": 1531,
           "name": "LICENSE",
-          "offset": 412137
+          "offset": 413086
         }
       ],
       "sha256": "8ee4c8e71feb26841e667ee23e41d7a380f64c14703da93b3a4ea9164da79023",
@@ -5838,35 +5656,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/vault-0.3.2.0/vault-0.3.2.0.tar.gz",
       "version": "0.3.2.0"
-    },
-    "vector-algorithms@0.9.1.0": {
-      "cabalRevisions": [
-        {
-          "date": "2025-02-05T02:55:54Z",
-          "sha256": "ccb940a004509aa908a16fa6b9b9f4e409e8a660fb5dd4c88274c8df16b1ffbf",
-          "url": "https://hackage-content.haskell.org/package/vector-algorithms-0.9.1.0/revision/0.cabal"
-        },
-        {
-          "date": "2026-03-01T23:06:24Z",
-          "sha256": "b3ecfefe983aeca206a4556e73d829cbe6c6c7661d671a47a8e5294c0add532d",
-          "url": "https://hackage-content.haskell.org/package/vector-algorithms-0.9.1.0/revision/1.cabal"
-        }
-      ],
-      "license": "BSD3",
-      "name": "vector-algorithms",
-      "notices": [
-        {
-          "byteCount": 3218,
-          "name": "LICENSE",
-          "offset": 413707
-        }
-      ],
-      "sha256": "d2b674676802670d8a682b357da6b6b5741b4a33b191f0ffe5f2b2bc40558eb2",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/vector-algorithms-0.9.1.0/vector-algorithms-0.9.1.0.tar.gz",
-      "version": "0.9.1.0"
     },
     "vector-stream@0.1.0.1": {
       "cabalRevisions": [
@@ -5902,7 +5691,7 @@
         {
           "byteCount": 1676,
           "name": "LICENSE",
-          "offset": 416960
+          "offset": 414652
         }
       ],
       "sha256": "d0f507334bdea5431a2f07f525a97f29e76522c32210f5de6d5a2b4f1d42bf7c",
@@ -5952,7 +5741,7 @@
         {
           "byteCount": 1676,
           "name": "LICENSE",
-          "offset": 416960
+          "offset": 414652
         }
       ],
       "sha256": "28f203c786cbf8ac6dc3fea3378ec36f34173d505fb4a1dd60fc8418ad91c423",
@@ -5977,7 +5766,7 @@
         {
           "byteCount": 1123,
           "name": "LICENSE",
-          "offset": 418664
+          "offset": 416356
         }
       ],
       "sha256": "2597beb56ebd7148f9755ae2661c065a6c532e0a286717061861b149a51cfb81",
@@ -6001,7 +5790,7 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 261753
         }
       ],
       "sha256": "ee63740b8dd478b01196f8968603b1bc0ee00aa5502d17edae579abfd0f150f7",
@@ -6025,7 +5814,7 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 261753
         }
       ],
       "sha256": "7add19f5371a1850f8d785db2401edb144dfb2755a7b1ac4d2337ebc771ed46a",
@@ -6035,12 +5824,12 @@
       "url": "https://hackage-content.haskell.org/package/wai-3.2.5/wai-3.2.5.tar.gz",
       "version": "3.2.5"
     },
-    "warp@3.4.21": {
+    "warp@3.4.22": {
       "cabalRevisions": [
         {
-          "date": "2026-11-06T06:59:56Z",
-          "sha256": "4c46838a51b2cf5c75a9262b26aaf51da72b11451ca42e1bdfbaf11f8c959117",
-          "url": "https://hackage-content.haskell.org/package/warp-3.4.21/revision/0.cabal"
+          "date": "2026-11-23T02:36:56Z",
+          "sha256": "eecd9207d779ad9a0b6805f5c3115adcdddb0fe00e17be4d1bcd0f34783a594b",
+          "url": "https://hackage-content.haskell.org/package/warp-3.4.22/revision/0.cabal"
         }
       ],
       "license": "MIT",
@@ -6049,15 +5838,15 @@
         {
           "byteCount": 1085,
           "name": "LICENSE",
-          "offset": 142455
+          "offset": 261753
         }
       ],
-      "sha256": "fe5180d86d3c16bc611c9535395ca7189d5e23a8651d43e2f3c4dd24f3af6263",
+      "sha256": "3a30156f579fa84cea72c278f9bb35701c48541523d9d3e089cb8e5b9bfd62be",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/warp-3.4.21/warp-3.4.21.tar.gz",
-      "version": "3.4.21"
+      "url": "https://hackage-content.haskell.org/package/warp-3.4.22/warp-3.4.22.tar.gz",
+      "version": "3.4.22"
     },
     "witherable@0.5": {
       "cabalRevisions": [
@@ -6083,7 +5872,7 @@
         {
           "byteCount": 1532,
           "name": "LICENSE",
-          "offset": 419815
+          "offset": 417507
         }
       ],
       "sha256": "48434cc1e465b13cbc0133a90c3ec0d827c93b77ce95807fe0a38b65f4918cd1",
@@ -6108,7 +5897,7 @@
         {
           "byteCount": 1525,
           "name": "LICENSE",
-          "offset": 421372
+          "offset": 419064
         }
       ],
       "sha256": "88d58024b15d3bb6dcc9d5a8185a0e420ce1b64a173f1d55527990dccd64d8d4",
@@ -6117,54 +5906,6 @@
       ],
       "url": "https://hackage-content.haskell.org/package/word8-0.1.4/word8-0.1.4.tar.gz",
       "version": "0.1.4"
-    },
-    "xml-conduit@1.10.1.0": {
-      "cabalRevisions": [
-        {
-          "date": "2025-11-25T20:24:41Z",
-          "sha256": "0e2416a214a326298df596f255c16acd6da69a9b14d5726c2b8fb7b8156765fe",
-          "url": "https://hackage-content.haskell.org/package/xml-conduit-1.10.1.0/revision/0.cabal"
-        }
-      ],
-      "license": "MIT",
-      "name": "xml-conduit",
-      "notices": [
-        {
-          "byteCount": 1078,
-          "name": "LICENSE",
-          "offset": 422931
-        }
-      ],
-      "sha256": "118ada3837b80c6327b11449bdab50d620043731be2b2494eadcd8e854bff83f",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/xml-conduit-1.10.1.0/xml-conduit-1.10.1.0.tar.gz",
-      "version": "1.10.1.0"
-    },
-    "xml-types@0.3.8": {
-      "cabalRevisions": [
-        {
-          "date": "2020-07-13T01:40:30Z",
-          "sha256": "0d1420f967a5f6439dc03f554b4d77cf15f9ff0aa58fa408efc52ca16459119b",
-          "url": "https://hackage-content.haskell.org/package/xml-types-0.3.8/revision/0.cabal"
-        }
-      ],
-      "license": "MIT",
-      "name": "xml-types",
-      "notices": [
-        {
-          "byteCount": 1057,
-          "name": "COPYING",
-          "offset": 424038
-        }
-      ],
-      "sha256": "dad5e4ce602b7d1f4be37c0cfd99a261a4573746bfd80d917dc955b72da84c80",
-      "tools": [
-        "pandoc"
-      ],
-      "url": "https://hackage-content.haskell.org/package/xml-types-0.3.8/xml-types-0.3.8.tar.gz",
-      "version": "0.3.8"
     },
     "xml@1.3.14": {
       "cabalRevisions": [
@@ -6190,7 +5931,7 @@
         {
           "byteCount": 1462,
           "name": "LICENSE",
-          "offset": 425119
+          "offset": 420613
         }
       ],
       "sha256": "32d1a1a9f21a59176d84697f96ae3a13a0198420e3e4f1c48abbab7d2425013d",
@@ -6214,7 +5955,7 @@
         {
           "byteCount": 1528,
           "name": "LICENSE",
-          "offset": 426615
+          "offset": 422109
         }
       ],
       "sha256": "586d713836ab1932228aea09dad2239348d4598cbdfdf371db4d91526cc03cd8",
@@ -6224,12 +5965,12 @@
       "url": "https://hackage-content.haskell.org/package/yamlet-aeson-1.0.0.1/yamlet-aeson-1.0.0.1.tar.gz",
       "version": "1.0.0.1"
     },
-    "yamlet@1.0.0.1": {
+    "yamlet@1.0.0.2": {
       "cabalRevisions": [
         {
-          "date": "2026-10-12T05:37:22Z",
-          "sha256": "50ac83a8abca42c3f0970e3e261c9db5ef16306e9ba5e3b21927f56752e0d35e",
-          "url": "https://hackage-content.haskell.org/package/yamlet-1.0.0.1/revision/0.cabal"
+          "date": "2026-11-17T10:46:32Z",
+          "sha256": "fc9654d427a0f21efaaf54a4b41618202d6699f33aec1518f1fd6a5d7acdd188",
+          "url": "https://hackage-content.haskell.org/package/yamlet-1.0.0.2/revision/0.cabal"
         }
       ],
       "license": "BSD-3-Clause",
@@ -6238,15 +5979,15 @@
         {
           "byteCount": 1528,
           "name": "LICENSE",
-          "offset": 426615
+          "offset": 422109
         }
       ],
-      "sha256": "615cd15d49adc828d5a509c007a8cf91e9f0b4695e1a2eab7059b1913e29eeea",
+      "sha256": "ac8a0840b3f8b940c2d40dbee13d5c39881c899b8254f1162dbc87787cadf7cf",
       "tools": [
         "pandoc"
       ],
-      "url": "https://hackage-content.haskell.org/package/yamlet-1.0.0.1/yamlet-1.0.0.1.tar.gz",
-      "version": "1.0.0.1"
+      "url": "https://hackage-content.haskell.org/package/yamlet-1.0.0.2/yamlet-1.0.0.2.tar.gz",
+      "version": "1.0.0.2"
     },
     "zip-archive@0.5": {
       "cabalRevisions": [
@@ -6262,7 +6003,7 @@
         {
           "byteCount": 1506,
           "name": "LICENSE",
-          "offset": 428172
+          "offset": 423666
         }
       ],
       "sha256": "928260b9db16e216d38793aba776743399ba977308dd88877a3fdf834ea3bd30",
@@ -6291,7 +6032,7 @@
         {
           "byteCount": 1348,
           "name": "LICENSE",
-          "offset": 429704
+          "offset": 425198
         }
       ],
       "sha256": "bf95ab01ed924be800addea195fba5ca97ec69f378368f6ff466bdc29666c1c1",
@@ -6304,270 +6045,268 @@
   },
   "units": {
     "pandoc": [
-      "Glb-0.10.2-978ff752",
-      "JcyPxls-3.3.9-4d361057",
-      "QckChck-2.18.0.0-dad16b60",
-      "array-0.5.8.0-e8e7",
-      "base-4.22.0.0-5102",
-      "bfnctrs-5.6.3-2c0fafe5",
-      "binary-0.8.9.3-05ed",
-      "blz-bldr-0.4.4.1-7e8a8b47",
-      "blz-html-0.9.2.0-382bd45d",
-      "blz-mrkp-0.8.3.0-97617939",
-      "bs16-2.0-bead41dc",
-      "bs16-bytstrng-1.0.2.0-eda58b46",
-      "bs64-2.1-20355935",
-      "bs64-bytstrng-1.2.1.0-f90ad295",
-      "bsb-http-chnkd-0.0.0.4-850fd56c",
-      "bytestring-0.12.2.0-3b7c",
-      "cbrg-0.2.10.0-00c0fcfb",
-      "ch-cnfg-0.0.2-896ca118",
-      "ck-0.5.1-a1b55dad",
-      "clr-2.3.7-d9a5e13d",
-      "cmmnmrk-0.3.2-ecbfd9df",
-      "cmmnmrk-pndc-0.3.0.2-4da5e709",
-      "cmmnmrk-xtnsns-0.2.8-9a3642d4",
-      "cndt-1.3.6.1-1708e2d1",
-      "cndt-xtr-1.3.8-a5255088",
-      "cnstrnts-0.14.4-dc7faf8c",
-      "containers-0.8-dc01",
-      "crl-0.5.8.3-4be94ae3",
-      "crypthsh-md5-0.11.101.0-37d89162",
-      "cryptn-2.2.6-c40f3f27",
-      "cryptn-cnnctn-0.4.6-8fa47139",
-      "cryptn-pm-0.3.0-737d3b3c",
-      "cryptn-scks-0.6.2-72607a69",
-      "cryptn-sn1-ncdng-0.10.0-2434eff0",
-      "cryptn-sn1-prs-0.10.0-0b5d04fa",
-      "cryptn-sn1-typs-0.4.1-9c2e807d",
-      "cryptn-x509-1.10.1-9f318253",
-      "cryptn-x509-str-1.10.0-b60288c7",
-      "cryptn-x509-systm-1.10.0-fa2a09cb",
-      "cryptn-x509-vldtn-1.10.1-e397e315",
-      "cs-nsnstv-1.2.2.0-918d7144",
-      "cssv-0.5.4.1-ce7fb93a",
-      "ctprc-0.14.2-53539b82",
-      "d-typs-1.0.6.1-6db4f09b",
-      "dc-0.0.6-40cbe592",
-      "dclyt-0.6-0386cb86",
-      "dctmplts-0.11.1-6951e274",
-      "deepseq-1.5.1.0-a57d",
-      "dgst-0.0.2.1-249014b4",
-      "djt-0.1.4.3-8a8f47a2",
-      "dlst-1.0-41dfffbf",
-      "drctry-1.3.11.0-6d91caa6",
-      "dt-fx-0.3.4-b6f37454",
-      "exceptions-0.10.11-02ed",
-      "filepath-1.5.4.0-3147",
-      "fl--0.2.0-6702559c",
-      "ghc-9.14.1-ea4f",
-      "ghc-boot-th-9.14.1-ef3c",
-      "gnrcs-sp-0.5.1.4-d803ab30",
-      "grdtbls-0.1.1.1-ac0982d9",
-      "haddock-library-1.11.0-4d42",
-      "hpk-0.4.0-06b42e48",
-      "hshbl-1.5.1.0-e5cb4bfc",
-      "hsl-2.5.0-2163995f",
-      "hsl-bjctrnttn-2.5.0-12e8e5ae",
-      "hsl-cl-1.4.4-4d7e8eea",
-      "hsl-clsss-2.3.2-27fc3fce",
-      "hsl-cr-2.3.2.1-fd371d07",
-      "hsl-lst-1.1.4-88c4c168",
-      "hsl-mdl-dclyt-1.2.1.1-7d006389",
-      "hsl-mdl-pth-1.2.0-2e7ddc5a",
-      "hsl-mdl-systm-1.3.0-b7aa48f6",
-      "hsl-mdl-txt-1.2.0-3789a13e",
-      "hsl-mdl-vrsn-1.2.0.1-053341c5",
-      "hsl-mdl-zp-1.2.1-8177e62e",
-      "hsl-mrshllng-2.3.2-f70d81dc",
-      "hsl-pckgng-2.4.1-dd09fce9",
-      "hsl-rpl-0.1.2-5765ab91",
-      "hsl-sn-2.3.2.1-27c631bd",
-      "hsl-typng-0.2.0-9b5ef3c3",
-      "http-clnt-0.7.19-ee09655d",
-      "http-clnt-tls-0.4.0-3f0e3900",
-      "http-dt-0.0.13-98abbb88",
-      "http-md-0.8.1.1-8b8b8d1c",
-      "http-p-dt-0.7-63829f25",
-      "http-smntcs-0.4.2-61c61192",
-      "http-typs-0.12.6-79af194c",
-      "http2-5.4.13-4ee345cb",
-      "integer-gmp-1.1-1bd7",
-      "jr-wk-mrkp-1.5.1-aa2fb8ae",
-      "l-2.3.4-01eb6f05",
-      "lpg-1.1.0.1-b022e0cb",
-      "mjs-0.1.6-926a1f3f",
-      "mm-typs-0.1.2.2-c46b269c",
-      "mn-trvrsbl-1.0.21.0-9dc35b7c",
-      "mnd-cntrl-1.0.3.1-588f35f2",
-      "mtl-2.3.1-0c58",
-      "ncd-clltn-0.1.3.7-1f6d2985",
-      "ncd-dt-0.9.0-eee5a9a5",
-      "ncd-trnsfrms-0.4.0.1-83b88448",
-      "ndxd-trvrsbl-0.1.5-ca025ae0",
-      "ndxd-trvrsbl-nstncs-0.1.2.1-36a62877",
-      "nlft-cr-0.2.1.0-593409cc",
-      "nplt-1.6.13-17554f44",
-      "nrdrd-cntnrs-0.2.21-0ac54db3",
-      "ns-trmnl-typs-1.1.3-4900a97e",
-      "ntgr-cnvrsn-0.1.1-6702d205",
-      "ntgr-lgrthms-1.0.5-88c87ab5",
-      "ntwrk-3.2.12.0-476051a5",
-      "ntwrk-byt-rdr-0.1.9-e78b2870",
-      "ntwrk-cntrl-0.1.7-1d45944d",
-      "ntwrk-r-2.6.4.2-c525bbcc",
-      "nx-2.8.8.0-aa7d290b",
-      "nx-tm-0.6.0-1e6ab900",
-      "os-string-2.0.8-0f34",
-      "parsec-3.1.18.0-ab61",
-      "pndc-3.14-a01372a2",
-      "pndc-3.14-af892f6c",
-      "pndc-cl-3.14-f411b0bc",
-      "pndc-l-mrshl-0.3.3-a2b4e3a0",
-      "pndc-l-ngn-0.5.4.3-ad0c774f",
-      "pndc-srvr-0.1.4.3-aa530f8e",
-      "pndc-typs-1.23.1.2-a6f24c7a",
-      "ppr-0.1.8-c299f89a",
-      "prcss-1.6.30.0-a6b6eb77",
-      "pretty-1.1.3.6-2c28",
-      "prmtv-0.9.1.0-92b37a43",
-      "prt-1.8.0-a9a85b2c",
-      "prttyprntr-1.7.2-a740b65d",
-      "psqs-0.2.8.3-b5b499a9",
-      "pynb-0.2-8da39b87",
-      "rcv-0.1.3-4d4233d2",
-      "rdrd-cntnrs-0.2.5-87597920",
-      "rgx-bs-0.94.0.3-8db2c276",
-      "rgx-tdf-1.3.2.7-6f0166a7",
-      "rm-0.22.1-ee48a712",
-      "rndm-1.3.1-7f607c1e",
-      "rsrct-1.3.0-52569de8",
-      "scdc-0.1.1.1-a9fcf713",
-      "scln-1.0.9-920a279e",
-      "scntfc-0.3.10.0-60109b0c",
-      "sf-0.3.21-2bf5327d",
-      "skylghtng-0.15.0.1-cc686cca",
-      "skylghtng-cr-0.15.0.1-6fbd9641",
-      "skylghtng-frmt-blz-html-0.1.2.2-7b0b645b",
-      "skylghtng-frmt-cntxt-0.1.0.2-21748326",
-      "skylghtng-frmt-ltx-0.1-782b4a4f",
-      "skylghtng-frmt-ns-0.1-75efa8bf",
-      "skylghtng-frmt-typst-0.1-4ff2bb86",
-      "sm-1.1-707fd05b",
-      "smlgn-1.4-0def1eb5",
-      "smpl-sndfl-0.2.33-c93c11f6",
-      "sn-2.3.2.0-65138e76",
-      "sn-prtty-0.8.11-a96567b0",
-      "sngltn-bl-0.1.8-913f62ea",
-      "sp-cr-0.5.0.2-1b9930c7",
-      "splt-0.2.5.1-58e2c459",
-      "spltmx-0.1.3.2-a29946af",
-      "srls-0.2.6.1-7f392762",
-      "srvnt-0.20.3.0-737cbb4c",
-      "srvnt-srvr-0.20.3.0-b84a382f",
-      "ssc-1.1.1-2199733d",
-      "stm-2.5.3.1-3bd8",
-      "strct-0.5.1-19a37bc4",
-      "strmng-cmmns-0.2.3.1-b2f74cf9",
-      "syb-0.7.4-744161db",
-      "sync-2.2.6-987e178c",
-      "t-pdt-0.2.8-1c700fd8",
-      "template-haskell-2.24.0.0-95a3",
-      "text-2.1.3-0e7c",
-      "tf8-strng-1.0.2-5d6358ab",
-      "tggd-0.8.11-5ea13ac3",
-      "tgsp-0.14.8-26fe4bde",
-      "th-bstrctn-0.7.2.0-17055f1a",
-      "ths-1.2.1-bb57bec6",
-      "tls-2.5.1-4514e110",
-      "tm-1.14-5384d7b7",
-      "tm-cmpt-1.9.9-1454908f",
-      "tm-hrglss-0.3.0-af50e3a8",
-      "tm-mngr-0.5.2-ff3b4f73",
-      "tml-prsr-2.0.2.0-b22ff351",
-      "tmprry-1.3-f4206c4d",
-      "transformers-0.6.1.2-7f94",
-      "trnsfrmrs-bs-0.4.6.1-94e04f8a",
-      "ttprsc-0.14.4-0d45f8c5",
-      "ttprsc-0.14.4-c5c89882",
-      "txmth-0.13.3.5-a4909360",
-      "txt-bldr-cr-0.1.1.3-b4857f4f",
-      "txt-bldr-lnr-0.1.4-09bbe329",
-      "txt-s8601-0.1.1.2-c3542ca6",
-      "txt-shrt-0.1.6.1-e12e86dc",
-      "typst-0.12.1-939c5570",
-      "typst-symbls-0.3-248343b1",
-      "vctr-0.13.2.0-af603e58",
-      "vctr-lgrthms-0.9.1.0-42134ac1",
-      "vctr-strm-0.1.0.1-a699dc5d",
-      "vlt-0.3.2.0-533151be",
-      "w-3.2.5-39b680f5",
-      "w-crs-0.2.7-bc84ec94",
-      "w-xtr-3.1.18-697d02c7",
-      "wrd8-0.1.4-44d28286",
-      "wrp-3.4.21-91da9354",
-      "wthrbl-0.5-b525588c",
-      "xml-1.3.14-8003401b",
-      "xml-cndt-1.10.1.0-47d92305",
-      "xml-typs-0.3.8-e932d2a5",
-      "ymlt-1.0.0.1-faac3286",
-      "ymlt-sn-1.0.0.1-0cb7a7ab",
-      "zlb-0.7.1.1-36c60489",
-      "zp-rchv-0.5-c45f75d0"
+      "Glb-0.10.2-bff3bf39",
+      "JcyPxls-3.3.10-9628f869",
+      "QckChck-2.18.0.0-89567b8f",
+      "array-0.5.8.0-ad84",
+      "base-4.22.0.0-6b34",
+      "bfnctrs-5.6.3-c4258cd5",
+      "binary-0.8.9.3-c581",
+      "blz-bldr-0.4.4.1-71bbfe10",
+      "blz-html-0.9.2.0-e9314b8c",
+      "blz-mrkp-0.8.3.0-b8c93558",
+      "bs16-2.0-c6dee547",
+      "bs16-bytstrng-1.0.2.0-b58899a7",
+      "bs64-2.1-60683c67",
+      "bs64-bytstrng-1.2.1.0-335e9096",
+      "bsb-http-chnkd-0.0.0.4-1bf3f688",
+      "bytestring-0.12.2.0-75b8",
+      "ch-cnfg-0.0.2-2760b269",
+      "ck-0.5.1-cce48a0c",
+      "clr-2.3.7-b318b200",
+      "cmmnmrk-0.4-87d49b44",
+      "cmmnmrk-pndc-0.3.1-957c0cd2",
+      "cmmnmrk-xtnsns-0.3-cd766df0",
+      "cmnd-5.0.10-513b2348",
+      "cnstrnts-0.14.4-3345e7f2",
+      "containers-0.8-5649",
+      "crl-0.5.8.3-e87d8585",
+      "crypthsh-md5-0.11.101.0-303bf429",
+      "cryptn-2.3.4-80445fdd",
+      "cryptn-cnnctn-0.4.6-a1759b29",
+      "cryptn-pm-0.3.0-fdb76042",
+      "cryptn-scks-0.6.2-1aa7ee9e",
+      "cryptn-sn1-ncdng-0.11.0-476febe3",
+      "cryptn-sn1-prs-0.10.0-e145eeee",
+      "cryptn-sn1-typs-0.4.1-7fc44f70",
+      "cryptn-x509-1.11.1-78c2d827",
+      "cryptn-x509-str-1.10.2-339422b7",
+      "cryptn-x509-systm-1.10.2-3998f9c6",
+      "cryptn-x509-vldtn-1.11.0-93cbd1c4",
+      "cs-nsnstv-1.2.2.0-4c6c7f9e",
+      "cssv-0.5.4.1-be871984",
+      "ctprc-0.14.3-e84e0751",
+      "d-typs-1.0.6.1-3b7ff00b",
+      "dc-0.0.6-cae1be44",
+      "dclyt-0.6.1-38a80cfa",
+      "dctmplts-0.12-eefbaa7b",
+      "deepseq-1.5.1.0-7ec6",
+      "dgst-0.0.2.1-60f3b136",
+      "directory-1.3.10.0-de38",
+      "djt-0.1.4.3-da8c2e81",
+      "dlst-1.0-acca53c3",
+      "dstrbtv-0.6.3-9cc6cd08",
+      "dt-fx-0.3.4-8dee8450",
+      "exceptions-0.10.11-782a",
+      "file-io-0.1.5-7e05",
+      "filepath-1.5.4.0-2e8a",
+      "fltprs-0.5.6.1-a643bd7c",
+      "fst-xml-0.2.0.2-707fa49f",
+      "ghc-9.14.1-7cc9",
+      "ghc-boot-th-9.14.1-15ea",
+      "gnrcs-sp-0.5.1.4-a4bd2bd4",
+      "grdtbls-0.1.1.1-54fcf57b",
+      "haddock-library-1.11.0-c5f5",
+      "hpk-0.4.0-16b1455e",
+      "hshbl-1.5.1.0-227cca76",
+      "hsl-2.5.0-ba99707e",
+      "hsl-bjctrnttn-2.5.0-574455f0",
+      "hsl-cl-1.4.4-e283624d",
+      "hsl-clsss-2.3.2-66658b4b",
+      "hsl-cr-2.3.2.1-897eeb69",
+      "hsl-lst-1.1.4-f76d7a21",
+      "hsl-mdl-dclyt-1.2.1.1-c88657f0",
+      "hsl-mdl-pth-1.2.0-4b02f8f5",
+      "hsl-mdl-systm-1.3.0-11c4dcb7",
+      "hsl-mdl-txt-1.2.0-f6c14855",
+      "hsl-mdl-vrsn-1.2.0.1-bb63b535",
+      "hsl-mdl-zp-1.2.1-48497d99",
+      "hsl-mrshllng-2.3.2-7b66ce3a",
+      "hsl-pckgng-2.4.1-af2703bc",
+      "hsl-rpl-0.1.2-e80de4f1",
+      "hsl-sn-2.3.2.1-e425e858",
+      "hsl-typng-0.2.0-1d3ec834",
+      "http-clnt-0.7.19-91c1b8f3",
+      "http-clnt-tls-0.4.0-954a4428",
+      "http-dt-0.0.13-d01fdac0",
+      "http-md-0.8.1.1-9d354cc5",
+      "http-p-dt-0.7-1cbb1ce8",
+      "http-smntcs-0.4.2-a12a6c23",
+      "http-typs-0.12.6-7e49ac4a",
+      "http2-5.4.14-edf760b5",
+      "integer-gmp-1.1-702b",
+      "jr-wk-mrkp-1.5.1-93ca6aad",
+      "l-2.3.4-0d69aaad",
+      "lpg-1.1.0.1-286c6995",
+      "mjs-0.1.6.1-0c17f278",
+      "mm-typs-0.1.2.2-37d3dd44",
+      "mnd-cntrl-1.0.3.1-b12ea632",
+      "mtl-2.3.1-fbb6",
+      "ncd-clltn-0.1.3.7-78dd0f86",
+      "ncd-dt-0.9.0-a81944de",
+      "ncd-trnsfrms-0.4.0.1-f0844788",
+      "ndxd-trvrsbl-0.1.5-b9a15a2a",
+      "ndxd-trvrsbl-nstncs-0.1.2.1-470cb1d0",
+      "nlft-cr-0.2.1.0-22059fee",
+      "nplt-1.6.13-664f013f",
+      "nrdrd-cntnrs-0.2.21.1-754cfb58",
+      "ns-trmnl-typs-1.1.3-a78df5c0",
+      "nsrt-rdrd-cntnrs-0.4-2da70401",
+      "ntgr-cnvrsn-0.1.1-10f4e820",
+      "ntgr-lgrthms-1.0.5-bfcf2b41",
+      "ntwrk-3.2.17.0-046d12fb",
+      "ntwrk-byt-rdr-0.1.10-8f61078e",
+      "ntwrk-cntrl-0.1.7-cbf8e96c",
+      "ntwrk-r-2.6.4.2-5be3cf56",
+      "nx-tm-0.6.0-a1422711",
+      "os-string-2.0.8-b36a",
+      "parsec-3.1.18.0-ad2a",
+      "pndc-3.15-8426586f",
+      "pndc-3.15-9170563a",
+      "pndc-cl-3.15-72503246",
+      "pndc-l-mrshl-0.4-2b570d89",
+      "pndc-l-ngn-0.5.5-452e4f95",
+      "pndc-srvr-0.1.5-a4719300",
+      "pndc-typs-1.24-d0175e50",
+      "ppr-0.1.8-07a99429",
+      "pretty-1.1.3.6-c250",
+      "prmtv-0.9.1.0-f186c898",
+      "process-1.6.26.1-3b1c",
+      "prt-1.8.2-1ac25f02",
+      "prttyprntr-1.7.2-2b5fb110",
+      "psqs-0.2.8.3-4f9bfa67",
+      "pynb-0.3-a9df3d6d",
+      "rcv-0.1.3-7b1486a5",
+      "rdrd-cntnrs-0.2.5-cc2974e7",
+      "rgx-bs-0.94.0.3-57ab3389",
+      "rgx-tdf-1.3.2.7-c80e2fc8",
+      "rm-0.22.1-b7ffbc3e",
+      "rndm-1.3.1-d31d4ef3",
+      "rsrct-1.3.0-9bc8ea6f",
+      "scdc-0.1.1.1-c67cde16",
+      "scln-1.1.0-061f17eb",
+      "scntfc-0.3.10.0-b00f3052",
+      "sf-0.3.21-25dae5bb",
+      "skylghtng-0.16.1.1-d28285ee",
+      "skylghtng-cr-0.16.1.1-56841d87",
+      "skylghtng-frmt-blz-html-0.1.3-379e5233",
+      "skylghtng-frmt-cntxt-0.1.0.2-4ce42bf1",
+      "skylghtng-frmt-ltx-0.1-ca6e74b9",
+      "skylghtng-frmt-ns-0.1-71b96c46",
+      "skylghtng-frmt-typst-0.1-1a068bbd",
+      "sm-1.1-7aa7af9c",
+      "smgrpds-6.0.2-597a0906",
+      "smlgn-1.4-9b8ad5c6",
+      "smpl-sndfl-0.2.34-8e567ccf",
+      "sn-2.3.3.0-481d8743",
+      "sn-prtty-0.8.11-80e86b1a",
+      "sngltn-bl-0.1.8-88d6eb18",
+      "sp-cr-0.5.0.2-3a6cf891",
+      "splt-0.2.5.1-e243efed",
+      "spltmx-0.1.3.2-7598efe5",
+      "srvnt-0.20.3.0-e77116e3",
+      "srvnt-srvr-0.20.3.0-f9f1fbeb",
+      "ssc-1.1.1-77435d33",
+      "stm-2.5.3.1-e245",
+      "strct-0.5.1-762dc282",
+      "strmng-cmmns-0.2.3.1-74038450",
+      "syb-0.7.4-f2fc62f7",
+      "sync-2.2.6-8257782e",
+      "t-pdt-0.2.8-a7048ff2",
+      "template-haskell-2.24.0.0-ae80",
+      "text-2.1.3-46a0",
+      "tf8-strng-1.0.2-0927a5ce",
+      "tggd-0.8.11-d71801d4",
+      "tgsp-0.14.8-4d6c4f5d",
+      "th-bstrctn-0.7.2.0-5bad3c46",
+      "ths-1.2.1-12d842dc",
+      "time-1.15-425c",
+      "tls-2.7.1-f90ee117",
+      "tm-cmpt-1.9.9-767e7e93",
+      "tm-hrglss-0.3.0-5aca3de7",
+      "tm-mngr-0.5.3-d4ec644c",
+      "tml-prsr-2.0.2.0-fe33d954",
+      "tmprry-1.3-adeb15a0",
+      "transformers-0.6.1.2-960f",
+      "trnsfrmrs-bs-0.4.6.1-9d0cefe0",
+      "ttprsc-0.14.4-3ba596c4",
+      "ttprsc-0.14.4-b68a588f",
+      "txmth-0.13.5-26603633",
+      "txt-bldr-cr-0.1.1.3-9e90c241",
+      "txt-bldr-lnr-0.1.4-184349a0",
+      "txt-s8601-0.1.1.2-beceb858",
+      "txt-shrt-0.1.6.1-da985f06",
+      "typst-0.12.3-a9a66721",
+      "typst-symbls-0.3-23c83399",
+      "unix-2.8.8.0-bd5b",
+      "vctr-0.13.2.0-a435625c",
+      "vctr-strm-0.1.0.1-8f186632",
+      "vlt-0.3.2.0-e44a5949",
+      "w-3.2.5-1b4ee7d1",
+      "w-crs-0.2.7-4a9bd54d",
+      "w-xtr-3.1.18-05f31dd7",
+      "wrd8-0.1.4-fce3922b",
+      "wrp-3.4.22-560bb585",
+      "wthrbl-0.5-2e59bf46",
+      "xml-1.3.14-6feb8767",
+      "ymlt-1.0.0.2-237acc60",
+      "ymlt-sn-1.0.0.1-ea7522c1",
+      "zlb-0.7.1.1-5f1a502b",
+      "zp-rchv-0.5-93fe9129"
     ],
     "shellcheck": [
-      "Dff-1.0.2-af479261",
-      "QckChck-2.16.0.0-d1fcc61a",
-      "ShllChck-0.11.0-2461b709",
-      "ShllChck-0.11.0-5ba95f8c",
+      "Dff-2.0.1-a7572a3c",
+      "QckChck-2.19.0.0-9376ada3",
+      "ShllChck-0.12.0-28f0ce19",
+      "ShllChck-0.12.0-bd16506e",
       "array-0.5.8.0-e8e7",
       "base-4.22.0.0-5102",
       "binary-0.8.9.3-05ed",
       "bytestring-0.12.2.0-3b7c",
       "containers-0.8-dc01",
-      "d-typs-1.0.6.1-5174d82b",
+      "d-typs-1.0.6.1-6db4f09b",
       "deepseq-1.5.1.0-a57d",
       "directory-1.3.10.0-2bea",
-      "dlst-1.0-26aa9696",
-      "dt-fx-0.3.4-d8706dda",
+      "dlst-1.0-41dfffbf",
+      "dt-fx-0.3.4-b6f37454",
       "exceptions-0.10.11-02ed",
-      "fgl-5.8.3.1-5f8c65f1",
+      "fgl-5.8.3.1-8250eb0d",
       "file-io-0.1.5-b838",
       "filepath-1.5.4.0-3147",
       "ghc-9.14.1-ea4f",
       "ghc-boot-th-9.14.1-ef3c",
-      "hshbl-1.5.1.0-2847523c",
+      "hshbl-1.5.1.0-e5cb4bfc",
       "mtl-2.3.1-0c58",
-      "ndxd-trvrsbl-0.1.5-cec5cfcd",
-      "ndxd-trvrsbl-nstncs-0.1.2.1-4f5571b9",
-      "nrdrd-cntnrs-0.2.21-808537e9",
-      "ntgr-lgrthms-1.0.5-e17f4a9f",
-      "ntwrk-r-2.6.4.2-0f452c39",
+      "ndxd-trvrsbl-0.1.5-ca025ae0",
+      "ndxd-trvrsbl-nstncs-0.1.2.1-b6834ace",
+      "nrdrd-cntnrs-0.2.21.1-064153ee",
+      "ntgr-lgrthms-1.0.5-88c87ab5",
+      "ntwrk-r-2.6.4.2-c525bbcc",
       "os-string-2.0.8-0f34",
       "parsec-3.1.18.0-ab61",
       "pretty-1.1.3.6-2c28",
-      "prmtv-0.9.1.0-720ffdff",
-      "rgx-bs-0.94.0.3-49be993d",
-      "rgx-tdf-1.3.2.5-6ff87c6c",
-      "rndm-1.3.1-5174e349",
-      "scntfc-0.3.8.1-17bae1cd",
-      "smlgn-1.4-22b95752",
-      "sn-2.2.5.0-f22a97fb",
-      "spltmx-0.1.3.2-154a03d2",
-      "ssc-1.1.1-9584b7cc",
-      "strct-0.5.1-f5b587ae",
+      "prmtv-0.9.1.0-92b37a43",
+      "rgx-bs-0.94.0.3-8db2c276",
+      "rgx-tdf-1.3.2.7-6f0166a7",
+      "rndm-1.3.1-7f607c1e",
+      "scntfc-0.3.10.0-60109b0c",
+      "smlgn-1.4-9c4eb3b4",
+      "sn-2.3.3.0-f62e8988",
+      "spltmx-0.1.3.2-a29946af",
+      "ssc-1.1.1-2199733d",
+      "strct-0.5.1-19a37bc4",
       "template-haskell-2.24.0.0-95a3",
       "text-2.1.3-0e7c",
-      "tggd-0.8.10-15dac36a",
-      "ths-1.2.1-bb0ecfbc",
+      "tggd-0.8.11-5ea13ac3",
+      "ths-1.2.1-bb57bec6",
       "time-1.15-a915",
-      "tm-cmpt-1.9.9-c61dc3bf",
+      "tm-cmpt-1.9.9-f6bc813a",
       "transformers-0.6.1.2-7f94",
-      "txt-shrt-0.1.6.1-2b78d385",
+      "txt-shrt-0.1.6.1-e12e86dc",
       "unix-2.8.8.0-7c29",
-      "vctr-0.13.2.0-55883292",
-      "vctr-strm-0.1.0.1-f34d58b9",
-      "wthrbl-0.5-98d60008"
+      "vctr-0.13.2.0-af603e58",
+      "vctr-strm-0.1.0.1-a699dc5d",
+      "wthrbl-0.5-c97f617f"
     ]
   }
 }
