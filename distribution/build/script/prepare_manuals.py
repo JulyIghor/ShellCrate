@@ -203,7 +203,7 @@ def prepare_manual(entry, index, verified_bottles=None):
             sources.append(dict(path=str(page.relative_to(directory)), sha256=hashlib.sha256(page.read_bytes()).hexdigest()))
     # Keep the original documentation intact and flag differences before
     # upstream examples that ask for unsupported encryption.
-    if entry['id'] in ('7zz', 'bsdtar', 'bsdcpio', 'bsdunzip'):
+    if entry['id'] in ('7zz', 'bsdtar', 'bsdcpio', 'bsdunzip', 'axel', 'yq'):
         sections.insert(0, dict(title='ShellCrate compatibility', body=entry['restrictions']))
     sections = [section for section in sections if section['body'].strip()]
     if not sections:

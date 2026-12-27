@@ -115,7 +115,7 @@ def license_expression(value):
 
 
 LIBARCHIVE_COMMANDS = ('bsdtar', 'bsdcpio', 'bsdunzip', 'bsdcat')
-ARCHIVE_RECIPES = {'7zz': '7zz', **dict.fromkeys(LIBARCHIVE_COMMANDS, 'libarchive')}
+PATCHED_RECIPES = {'7zz': '7zz', 'axel': 'axel', **dict.fromkeys(LIBARCHIVE_COMMANDS, 'libarchive')}
 
 
 def catalog_record(entry, formula, previous=None):

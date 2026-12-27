@@ -23,6 +23,8 @@ def component_locks(index, tool):
     if source:
         for name in tool['sourceBuild'].get('staticBottles', []):
             locks['brew:' + name] = index['homebrewBottles'][name]
+        if tool['sourceBuild'].get('recipe') == 'axel':
+            locks['brew:ca-certificates'] = index['homebrewBottles']['ca-certificates']
         records = {d['id']: d for d in index.get('buildDependencies', [])}
         pending = list(tool['sourceBuild'].get('dependencies', []))
         locks['source:' + tool['id']] = {k: tool.get(k) for k in ('version', 'url', 'sha256', 'sourceBuild', 'upstreamPatches')}

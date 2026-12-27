@@ -1,0 +1,93 @@
+ShellCrate modification to Axel 2.17.14
+2026-12-27, Ihor July. Require a single local filename for automatic
+downloads, allow explicit output files and refuse final symlinks for
+output and resume state. The upstream OpenSSL exception is retained.
+
+--- a/src/axel.c
++++ b/src/axel.c
+@@ -111,11 +111,22 @@
+ stfile_open(const char *bname, int flags, mode_t mode)
+ {
+ 	char *stname = stfile_makename(bname);
+-	int fd = open(stname, flags, mode);
++	int fd = open(stname, flags | O_NOFOLLOW, mode);
+ 	free(stname);
+ 	return fd;
+ }
+ 
++
++/* Only user-specified output paths may choose a directory. */
++static int local_download_name(const char *name)
++{
++	if (!*name || !strcmp(name, ".") || !strcmp(name, ".."))
++		return 0;
++	for (const unsigned char *p = (const unsigned char *)name; *p; ++p)
++		if (*p == '/' || *p == '\\' || *p < 32 || *p == 127)
++			return 0;
++	return 1;
++}
+ 
+ /* Create a new axel_t structure */
+ axel_t *
+@@ -195,7 +206,8 @@
+ 		strlcpy(axel->filename, axel->conf->default_filename,
+ 			sizeof(axel->filename));
+ 
+-	if (axel->conf->no_clobber && access(axel->filename, F_OK) == 0) {
++	if (axel->conf->no_clobber && local_download_name(axel->filename) &&
++	    access(axel->filename, F_OK) == 0) {
+ 		int ret = stfile_access(axel->filename, F_OK);
+ 		if (ret) {
+ 			printf(_("File '%s' already there; not retrieving.\n"),
+@@ -251,6 +263,11 @@
+ 			sizeof(axel->filename));
+ 	}
+ 
++	/* Validate after decoding, redirects and server-supplied names.
++	 * A blank name tells the UI that an explicit output file is required. */
++	if (!local_download_name(axel->filename))
++		axel->filename[0] = '\0';
++
+ 	return axel;
+  nomem:
+ 	axel_close(axel);
+@@ -348,7 +365,7 @@
+ 
+ 		close(fd);
+ 
+-		if ((axel->outfd = open(axel->filename, O_WRONLY, 0666)) == -1) {
++		if ((axel->outfd = open(axel->filename, O_WRONLY | O_NOFOLLOW, 0666)) == -1) {
+ 			axel_message(axel, _("Error opening local file"));
+ 			return 0;
+ 		}
+@@ -359,7 +376,7 @@
+ 		axel_divide(axel);
+ 
+ 		if ((axel->outfd =
+-		     open(axel->filename, O_CREAT | O_WRONLY, 0666)) == -1) {
++		     open(axel->filename, O_CREAT | O_WRONLY | O_NOFOLLOW, 0666)) == -1) {
+ 			axel_message(axel, _("Error opening local file"));
+ 			return 0;
+ 		}
+--- a/src/text.c
++++ b/src/text.c
+@@ -343,11 +343,15 @@
+ 		free(s);
+ 	}
+ 
+-	/* Check if a file name has been specified */
++	/* A directory output still needs a valid remote basename. */
++	struct stat buf;
++	int exists = *fn && stat(fn, &buf) == 0;
++	if (!*axel->filename && (!*fn || (exists && S_ISDIR(buf.st_mode)))) {
++		fprintf(stderr, _("Unsafe download filename. Specify a local file with -o.\n"));
++		goto close_axel;
++	}
+ 	if (*fn) {
+-		struct stat buf;
+-
+-		if (stat(fn, &buf) == 0) {
++		if (exists) {
+ 			if (S_ISDIR(buf.st_mode)) {
+ 				size_t fnlen = strlen(fn);
+ 				size_t axelfnlen = strlen(axel->filename);

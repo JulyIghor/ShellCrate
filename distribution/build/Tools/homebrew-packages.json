@@ -2881,7 +2881,7 @@
       "name": "yq",
       "category": "Data & Formats",
       "summary": "Process YAML, JSON, XML, CSV and properties documents from the CLI",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+      "restrictions": "Offline only. Files require folder access. ShellCrate blocks Lua output in managed yq commands. Use -o=yaml or -o=json to choose an output format."
     },
     {
       "id": "zstd",
@@ -3005,7 +3005,15 @@
       "category": "Downloads",
       "symbol": "arrow.down.circle",
       "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
-      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download."
+      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Use -o with a local filename if the remote name is unsafe. Keep the partial file and its state file together to resume.",
+      "sourceBuild": true,
+      "reason": "Require a safe automatic filename for downloads pending the upstream fix for CVE-2026-118485.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "doc/axel.1"
+        ]
+      }
     }
   ]
 }

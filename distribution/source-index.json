@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "edition": "sources-b6511dab040367c207f9",
+  "edition": "sources-fe9c75997719518231dc",
   "archives": [
     {
       "name": "go-modules-01.tar",
@@ -14,8 +14,8 @@
     },
     {
       "name": "link-inputs-01.tar",
-      "bytes": 13312000,
-      "sha256": "4a6c5977f3cd0de84016fc7db76a7395b8f805ea50b0ff4f3b0e24d4995ab337"
+      "bytes": 14991360,
+      "sha256": "df80247c381fdbece2e03caf23eb289bae083b2fe0b58717695132eb5b34ae50"
     },
     {
       "name": "patches-01.tar",
@@ -54,38 +54,38 @@
     }
   ],
   "files": {
-    "CATALOG.md": "ef35c0bd38ca5b5c0249a2c64367a8ee721a8bf21090767b2566df8b7aa9bb56",
-    "SHA256SUMS": "ebad1e0bb64f8a968f4cf0bd38cb003569dc69154df6e5da6cd181a55dc6edea",
+    "CATALOG.md": "4e4fb208b1cd068c0a26a4b7fa99ac447bd31696a875056250cdaad03bd26b24",
+    "SHA256SUMS": "f94ceecda9bb3c5c7474f91d824df73dccf227d3f69e3968b20e1727509e948c",
     "build/Config/Base.xcconfig": "2fed07d27c5851bd874892086fbb78ea0260be6ac60ad27582bc25f10e966a99",
     "build/Tools/archive/patches/7zz-remove-legacy-zip-and-rar2.patch": "9b7a2e66412ddd209a2e8c224519b5de782a3213ccc0852430f363c12424a6a2",
     "build/Tools/archive/patches/libarchive-remove-legacy-zip.patch": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42",
+    "build/Tools/axel/patches/0001-local-download-name.patch": "5ca4b3eb426931121939bdf01b288c313d13acfc7f817f7acdbf0fe97a0be754",
     "build/Tools/go-notices.json": "2cb082ff64b070e5c592a7ec13c1db7dd1b11bf522e44625aef385c5c3bd2141",
     "build/Tools/haskell-sources.json": "7c5cd634a710dcb93cb66e0000b52e329b907aef9123dd8179e44e7831d90a3d",
-    "build/Tools/homebrew-packages.json": "463f8c07e2bf618e5e048b52442c55b22e8c9e28c4f6fc74d1b6453c5858a7bd",
-    "build/Tools/index.json": "c4fa3289f0fbb5170e41e94a622dac923bf17620fcdb02212316bd3fab8182b2",
+    "build/Tools/homebrew-packages.json": "8d8760fb8b9e142c0e162aba73d485770ad6ae73f7c7a30e510507088cbaaf44",
+    "build/Tools/index.json": "a0ebf28bff0e9fd5052f901cb3278d586707b48d2ac81c0ba6d68ca3d3f27ba2",
     "build/Tools/mc/patches/0001-relocatable-data.patch": "9eeaa6d6fa0d6839d369313f132ecc6a980ceafca7e725f0d17b2df920f70dbf",
     "build/Tools/mc/patches/0002-sftp-configured-home.patch": "79b470c8abbcd5d3256537ee6cfa5b9b150d7832c4626980cd4cb01af13542b2",
     "build/Tools/rust-notices.json": "79e2168c121bc196179811f76ff073cd1500777b5a8022ebc5002aa6838e15a3",
     "build/Tools/source-runtime-inputs.json": "dd43a3759c4ab746de6d28ff7299b77f485a512a62664156764764d10f407ae5",
     "build/script/archive_paths.py": "3253d892881e50b65d3e3069b27daf503609744493b71e1bd7c45d59ea0edfbb",
-    "build/script/homebrew_tools.py": "eec5a54880f17577e0d9b2c2816a7b94c1579c6a89fa360f2c935533a52f3956",
-    "build/script/package_inventory.py": "6665d2803a6954dc8541003f9fffa3e6e2988ef980ff7e902fb9d83e2ab0602c",
-    "build/script/package_metadata.py": "d5eb4bd14501be110d3471470cae1b551d570bbf347666bf7fcb61bd6dd782cf",
+    "build/script/homebrew_tools.py": "fb78f4b47249ee188e6b4b7274a5d6c8edd2484d48a9ccbcd10eafc2477e6c8c",
+    "build/script/package_inventory.py": "c53a49142d40150427e8d727e95508b699faec8a010a73eb068e51b77d794ff0",
+    "build/script/package_metadata.py": "2e284e9635253b4316e2205dc45316b27093c0d55b4c13b8d74041afcd2182ca",
     "build/script/pinned_downloads.py": "3d5703264fa8660059f0e5b65e7b785827ca6e56241a926dedb17e1081dac087",
     "build/script/precompiled_tools.py": "35c477880e6e2bec2c92983811271829bfe5884e55eebc59fd854a95e45fa698",
-    "build/script/prepare_manuals.py": "108c7d14480e52fba23c60f337c57ea175d7bd7d90ea96fce0fd18940366fd18",
+    "build/script/prepare_manuals.py": "48fb033840d914993b6571c2809339f6b1d71654d00daf6110b50318290a416d",
     "build/script/public_api.py": "0fd985771d5d6a083f46129132ef307cdc579e54541604e106af3d3da86892cc",
     "build/script/shell_tool_sources.py": "382dfefe4655536f3876e0f597541c20487ee5490f697e0ad5e49a76fb564e9b",
-    "build/script/source_tools.py": "965d2b10792f21b7726cc2edad1d37eede4e916b31d3617bc0aa035981c4dd2a",
+    "build/script/source_tools.py": "75f91898b5fe07ad55cb0466844888e5dc19ba226daa824918182b8eb0502ba6",
     "build/script/terminal_tool_sources.py": "be85ba72bc16cca407ce39a2bac331151193d178996a4d5c276905d07bddbca8",
-    "build/script/tool_packages.py": "042764fb68c611709587582a856e37e2dc5ab3c1ab3caa3057a3ca784a6fb073",
+    "build/script/tool_packages.py": "c93f527563eb83dbf372e43b353accff121dc479dc5d46e2d795277168788619",
     "data/cacert.pem": "6a0af4e5c9aeccc396500856e5cd1dcfa23f098c6cf8c76985b9d61ece61c337",
     "homebrew/Formula/a/actionlint.rb": "f5aa2616e953e360521e192e113840012be7bbe4799c4b0901177e622ee72864",
     "homebrew/Formula/a/age.rb": "c5994864ae7881cf50661e34c346c9298f864f525ecd7f93a56bcabd5b7af2b9",
     "homebrew/Formula/a/aria2.rb": "e56d9531a03980d69b7c0da8aa356b1c0f176f991e3f36bdebbe706b1b7ed7d6",
     "homebrew/Formula/a/ast-grep.rb": "ae2cf0e7f1ab757a83533334981d8072096e2564092c2ede4872cb23d5d380f7",
     "homebrew/Formula/a/astyle.rb": "03da3d07bd30698fcb71c66c2c54fd539783fd33fe51260badf2f95cdd8ebf03",
-    "homebrew/Formula/a/axel.rb": "505dec413de8a103833ddb6d506ef1cc99bb0c35a76561a938e0101a32791410",
     "homebrew/Formula/b/b3sum.rb": "ff66dfa0350f527817e22806f3f1cbd3c3532d58b115a5987528d90c9f5f8ded",
     "homebrew/Formula/b/bash.rb": "ee3734da1fb02d9f9a8902b3c43126165ca575994d78f54be4e68cefce4a2323",
     "homebrew/Formula/b/bat.rb": "f44aca51ce9e253b5d9467242ec64e52354dd7ea404cd9f00d2f59aa45f0868a",
@@ -278,8 +278,8 @@
     "homebrew/patches-by-formula/readline/06.patch": "4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4",
     "homebrew/patches-by-formula/the_silver_searcher/01.patch": "86b4758595d96e6d049dca70b160ae4f60ea1198daa713a058628a749ab1be75",
     "homebrew/patches-by-formula/wget/01.patch": "96aa2923ce9a12dbc2c82969705da4f72792816b087dbee19c04cd2cb2769ea8",
-    "licenses/ThirdPartyNotices.txt": "71f0a10f17ef5eb02d9a4cc292067c5202824f69c1bf4cc8a42debbc3c41e1a4",
-    "licenses/ToolLicenses.json": "11d4c4bdd4708ab464ce37dd1d003115b2f2099e520f8227b5d098ace0829778",
+    "licenses/ThirdPartyNotices.txt": "3adb3b91bbeb524c2a166bf7124a453bf12b780d39905f924531ae59564199ab",
+    "licenses/ToolLicenses.json": "61ccb83176991088f353c319b3fb568b62134b47dae7d9085c5fe3587319fcdc",
     "licenses/libvterm.txt": "66c627cf44f0c59daf81ba442e62e9b3d3cd1091a41e116de5ea9058a57bbba7",
     "manuals/7zz/License.txt": "1790374e5352329cedb46ee3808930a88e9ca2f08b82b10fcf5cf605d2c301b1",
     "manuals/7zz/MANUAL/cmdline/commands/add.htm": "c83a8d52c57ee98c16772625bbf19a5ec6ee914bd3ed090331d50ae21e4dca29",
@@ -349,7 +349,7 @@
     "manuals/7zz/MANUAL/start.htm": "abe88a152062f790b697c603357dcab47ed1e5d070e8ba459a6771d0d100a08f",
     "manuals/7zz/MANUAL/style.css": "db7d1a7a73dee21f9b3be75e67d9beb2303d8dcfc7f60a74e2453a28fd6ced58",
     "manuals/7zz/readme.txt": "79aa0fedbfb43f32d60858c8f13f42afc025adf19bf3e7ed66a7c55f451eae45",
-    "packages.json": "73af60f4be4b9a9c6d3e5ced2d7a61316d4ac4a62e15bd845066abf445d756a5"
+    "packages.json": "9af4c2efe3f52e99b061e64434a2a2ead12cd276eb4ce627cbdcb70aec71f0d9"
   },
   "formulae": {
     "actionlint": {
@@ -412,17 +412,6 @@
       "patches": [],
       "resources": {},
       "recipe": "homebrew/Formula/a/astyle.rb"
-    },
-    "axel": {
-      "version": "2.17.14",
-      "bottleRevision": 1,
-      "bottleSHA256": "95c51635ca58e485bd24471f4586bb1588a83abeefd50061bfb24494086696d7",
-      "source": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
-      "sourceRevision": null,
-      "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
-      "patches": [],
-      "resources": {},
-      "recipe": "homebrew/Formula/a/axel.rb"
     },
     "b3sum": {
       "version": "1.8.9",
@@ -2266,6 +2255,7 @@
     },
     "openssl@4": {
       "lib/libcrypto.a": "10531bfe69dbcabfc8403c6213ae1492640fc05415e49e5704fe86da8522a0e5",
+      "lib/libssl.a": "bdd3b9914966d52b8c1e3bb22f1d8ef2a7f5ac87b349ed6be22a3fa3162abce1",
       "include/openssl/aes.h": "b4e8309034ffbcb66b026c8f96589b56840aa06a2abc2affc91799f5d4de1fd2",
       "include/openssl/asn1.h": "ff3a045a830e753579c01d944ce0eff97100368aab9005eadccd5d140fb9833a",
       "include/openssl/asn1err.h": "3a3b45d06b63affbea1a6f9794f67b343b823179bbdcb84483083607f2daaca1",
@@ -11440,6 +11430,17 @@
       ],
       "bottleMember": "include/openssl/conf.h",
       "bytes": 11755,
+      "archive": "link-inputs-01.tar"
+    },
+    {
+      "path": "link-inputs/bdd3b9914966d52b/libssl.a",
+      "url": "https://ghcr.io/v2/homebrew/core/openssl/4/blobs/sha256:5113ce59c9aa7434c1bc3fd30e0c6d8d37454e345d1dba5fbe2d0492a88fc8b9",
+      "sha256": "bdd3b9914966d52b8c1e3bb22f1d8ef2a7f5ac87b349ed6be22a3fa3162abce1",
+      "owners": [
+        "openssl@4"
+      ],
+      "bottleMember": "lib/libssl.a",
+      "bytes": 1681520,
       "archive": "link-inputs-01.tar"
     },
     {

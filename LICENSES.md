@@ -8,6 +8,8 @@ Each source archive contains its upstream licensing terms. The accompanying noti
 
 The source editions retain the original documentation sources. The 7-Zip manual comes from the matching macOS release and is included as editable HTML with its upstream license. [7-Zip manual sources](distribution/manuals/7zz)
 
+Axel uses the GNU GPL version 2 or later. The [Axel patch](distribution/build/Tools/axel/patches/0001-local-download-name.patch) retains the OpenSSL linking exception stated in the headers of `src/axel.c` and `src/text.c` in the included upstream source archive. The OpenSSL library has its own [Apache 2.0 license](distribution/licenses/ThirdPartyNotices.txt).
+
 Midnight Commander is distributed under the GNU GPL. The [Midnight Commander patches](distribution/build/Tools/mc/patches) and [archive patches](distribution/build/Tools/archive/patches) include the dates and descriptions of ShellCrate's changes. The source edition includes the library sources, recipes and link inputs used to [rebuild the programs with modified libraries](BUILDING.md).
 
 7-Zip is primarily licensed under the GNU LGPL, with BSD licenses and the unRAR restriction applying to parts of the code. The [7-Zip distribution terms](distribution/manuals/7zz/License.txt) and the source license texts are included in this edition. The libarchive commands carry the BSD 2-Clause license and additional notices for their bundled libraries. The [FFmpeg recipe](distribution/homebrew/Formula/f/ffmpeg.rb) enables GPL and version 3 features. [FFmpeg licensing](https://ffmpeg.org/legal.html)

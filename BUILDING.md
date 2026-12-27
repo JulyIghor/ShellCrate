@@ -33,6 +33,14 @@ python3 rebuild.py bsdunzip --sources ./materials --work ./work/libarchive
 
 The libarchive commands use the included LZ4, XZ and Zstandard headers and static libraries. To substitute your own builds, pass `--lz4-prefix`, `--xz-prefix` or `--zstd-prefix`. Each prefix must contain the corresponding headers in `include` and the archive in `lib`.
 
+### Axel
+
+The builder applies the [Axel patch](distribution/build/Tools/axel/patches/0001-local-download-name.patch) and links the supplied OpenSSL static libraries. It uses the [same CA certificates as the app](distribution/data/cacert.pem). To relink with a modified OpenSSL build, pass `--crypto-prefix` followed by a directory containing `include/openssl`, `lib/libssl.a` and `lib/libcrypto.a`.
+
+```sh
+python3 rebuild.py axel --sources ./materials --work ./work/axel
+```
+
 ### Midnight Commander, zsh and OpenSSH
 
 Midnight Commander also needs CMake, Ninja, pkg-config and gettext's build tools on PATH. The builder applies the [two Midnight Commander patches](distribution/build/Tools/mc/patches) in the order recorded in the lock. It builds zsh from its upstream source.

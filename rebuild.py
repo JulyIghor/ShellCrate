@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Rebuild a ShellCrate source recipe from a verified source edition on macOS."""
 import argparse
-import hashlib
 import fcntl
+import hashlib
 import json
 from pathlib import Path
 import shutil
 import sys
 
-from verify_sources import BUILD_COMMANDS, ROOT, dependencies, hash_file, safe_path
+from verify_sources import BUILD_COMMANDS, ROOT, dependencies, hash_file, link_files, safe_path
 
 PREFIXES = {'libssh2': 'ssh', 'openssl@4': 'crypto', 'lz4': 'lz4', 'xz': 'xz', 'zstd': 'zstd'}
 
@@ -49,7 +49,7 @@ def link_inputs(tool, manifest, args, work, input_file):
         if root.exists():
             source_tools.remove_generated_directory(root)
         hashes = {}
-        for name, sha in manifest['linkInputs'][formula].items():
+        for name, sha in link_files(manifest, formula, tool['id']).items():
             relative = safe_path(name)
             src = custom / relative if custom else input_file(sha)
             dest = root / relative
@@ -61,6 +61,20 @@ def link_inputs(tool, manifest, args, work, input_file):
         # Fingerprint the actual inputs, including any replacement libraries.
         digest = hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
         bottles[formula] = {'root': root, 'sha256': digest}
+    if tool['id'] == 'axel':
+        # Recreate the layout of the certificate bottle using the exact PEM
+        # also shipped in the distribution. No external download is needed.
+        pem = 'data/cacert.pem'
+        ca_root = work / '.build/relink/ca-certificates'
+        if ca_root.exists():
+            source_tools.remove_generated_directory(ca_root)
+        path = ca_root / 'share/ca-certificates/cacert.pem'
+        path.parent.mkdir(parents=True)
+        shutil.copyfile(ROOT / 'distribution' / pem, path)
+        sha = hash_file(path)
+        if sha != manifest['files'][pem]:
+            raise ValueError('Certificate bundle differs from the source index')
+        bottles['ca-certificates'] = {'root': ca_root, 'sha256': sha}
     return bottles
 
 

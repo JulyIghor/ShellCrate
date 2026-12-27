@@ -7833,13 +7833,13 @@
         "name": "yq",
         "category": "Data & Formats",
         "summary": "Process YAML, JSON, XML, CSV and properties documents from the CLI",
-        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
+        "restrictions": "Offline only. Files require folder access. ShellCrate blocks Lua output in managed yq commands. Use -o=yaml or -o=json to choose an output format."
       },
       "name": "yq",
       "summary": "Process YAML, JSON, XML, CSV and properties documents from the CLI",
       "upstream": "https://github.com/mikefarah/yq",
       "license": "MIT",
-      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
+      "restrictions": "Offline only. Files require folder access. ShellCrate blocks Lua output in managed yq commands. Use -o=yaml or -o=json to choose an output format.",
       "category": "Data & Formats",
       "networkCapabilities": []
     },
@@ -8132,14 +8132,9 @@
       ]
     },
     {
-      "homebrew": {
-        "formula": "axel",
-        "binary": "bin/axel"
-      },
       "url": "https://github.com/axel-download-accelerator/axel/releases/download/v2.17.14/axel-2.17.14.tar.xz",
       "sha256": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
-      "sourceDirectory": "package-axel-938ee7c8c478bf6f",
-      "sourceLayout": "auto",
+      "sourceDirectory": "axel-2.17.14",
       "id": "axel",
       "version": "2.17.14",
       "command": "axel",
@@ -8156,18 +8151,49 @@
         "category": "Downloads",
         "symbol": "arrow.down.circle",
         "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
-        "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download."
+        "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Use -o with a local filename if the remote name is unsafe. Keep the partial file and its state file together to resume.",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "doc/axel.1"
+          ]
+        }
       },
       "name": "Axel",
       "summary": "Download one file over parallel HTTP, HTTPS, or FTP connections.",
       "upstream": "https://github.com/axel-download-accelerator/axel",
       "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
-      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Keep the partial file and its state file together to resume an interrupted download.",
+      "restrictions": "Choose Outgoing Only and grant read/write access to the destination folder. Use -o with a local filename if the remote name is unsafe. Keep the partial file and its state file together to resume.",
       "category": "Downloads",
       "symbol": "arrow.down.circle",
       "networkCapabilities": [
         "outgoing"
-      ]
+      ],
+      "sourceBuild": {
+        "recipe": "axel",
+        "dependencies": [],
+        "staticBottles": [
+          "openssl@4"
+        ],
+        "patches": [
+          {
+            "path": "Tools/axel/patches/0001-local-download-name.patch",
+            "sha256": "5ca4b3eb426931121939bdf01b288c313d13acfc7f817f7acdbf0fe97a0be754"
+          }
+        ]
+      },
+      "homebrewRelease": {
+        "version": "2.17.14",
+        "sourceSHA256": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
+        "formulaRevision": "c322588b9877bf73f22946cfaff4e9fc502395ca"
+      },
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "doc/axel.1"
+        ]
+      }
     }
   ],
   "buildDependencies": [
@@ -8354,30 +8380,6 @@
       "formulaSHA256": "754e86df0ae59133b9dc4aeacb25f1c8cccf6d3d8bb3a4de5904287a452d35cd",
       "builtAt": "2026-12-15T23:55:27Z",
       "buildDateManifest": "https://ghcr.io/v2/homebrew/core/astyle/manifests/sha256:c45693130a07e7907f6758b2b74e0a4a58141143f4e15877e16b4a34b5babfa2"
-    },
-    "axel": {
-      "name": "axel",
-      "version": "2.17.14",
-      "revision": 1,
-      "tag": "arm64_sequoia",
-      "cellar": ":any",
-      "url": "https://ghcr.io/v2/homebrew/core/axel/blobs/sha256:95c51635ca58e485bd24471f4586bb1588a83abeefd50061bfb24494086696d7",
-      "sha256": "95c51635ca58e485bd24471f4586bb1588a83abeefd50061bfb24494086696d7",
-      "dependencies": [
-        "openssl@4",
-        "gettext"
-      ],
-      "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
-      "source": {
-        "url": "https://github.com/axel-download-accelerator/axel/releases/download/v2.17.14/axel-2.17.14.tar.xz",
-        "tag": null,
-        "revision": null,
-        "using": null,
-        "checksum": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693"
-      },
-      "formulaRevision": "4a496b09b3becad811bb5ce29fbb4411bf693066",
-      "formulaPath": "Formula/a/axel.rb",
-      "formulaSHA256": "935defba78334420e710c57e792ad1967aa399d3a13b59cc622bf03b3ebcc944"
     },
     "b3sum": {
       "name": "b3sum",

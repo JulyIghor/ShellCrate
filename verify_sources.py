@@ -9,7 +9,7 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-BUILD_COMMANDS = ('mc', 'zsh', 'rsync-ssh', '7zz', 'bsdtar', 'bsdcpio', 'bsdcat', 'bsdunzip')
+BUILD_COMMANDS = ('axel', 'mc', 'zsh', 'rsync-ssh', '7zz', 'bsdtar', 'bsdcpio', 'bsdcat', 'bsdunzip')
 
 
 def safe_path(name):
@@ -44,13 +44,22 @@ def dependencies(lock, entry):
     return selected
 
 
+def link_files(index, formula, command):
+    files = index['linkInputs'][formula]
+    if formula == 'openssl@4' and command != 'axel':
+        # MC and OpenSSH use only libcrypto. Do not require a matching
+        # libssl archive when their users substitute their own OpenSSL.
+        return {name: sha for name, sha in files.items() if name != 'lib/libssl.a'}
+    return files
+
+
 def build_hashes(dist, index, command):
     lock = json.loads((dist / 'build/Tools/index.json').read_text())
     entry = next(t for t in lock['tools'] if t['id'] == command and t.get('sourceBuild'))
     hashes = {entry['sha256']}
     hashes.update(t['sha256'] for t in dependencies(lock, entry))
     for formula in entry['sourceBuild'].get('staticBottles', []):
-        hashes.update(index['linkInputs'][formula].values())
+        hashes.update(link_files(index, formula, command).values())
     return hashes
 
 
@@ -93,6 +102,10 @@ def verify_references(dist, index, digests):
                 if actual != patch['sha256']:
                     raise ValueError('Patch differs from its source archive')
                 needed.add(actual)
+    if not {'lib/libssl.a', 'lib/libcrypto.a'} <= index['linkInputs']['openssl@4'].keys():
+        raise ValueError('Missing static OpenSSL libraries for Axel')
+    if 'data/cacert.pem' not in index['files'] or 'ca-certificates' not in formulae:
+        raise ValueError('Missing CA bundle or source recipe for Axel')
     for files in index['linkInputs'].values():
         if not any(name.startswith('lib/') and name.endswith('.a') for name in files):
             raise ValueError('Static link kit is missing a library')

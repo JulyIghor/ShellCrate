@@ -140,12 +140,19 @@
     "version": "2.17.14",
     "license": "GPL-2.0-or-later WITH cryptsetup-OpenSSL-exception",
     "source": "938ee7c8c478bf6fcc82359bbf9576f298033e8b13908e53e3ea9c45c1443693",
-    "formula": "axel",
-    "components": [
-      "axel",
-      "ca-certificates",
-      "openssl@4"
-    ]
+    "build": {
+      "recipe": "axel",
+      "dependencies": [],
+      "staticBottles": [
+        "openssl@4"
+      ],
+      "patches": [
+        {
+          "path": "Tools/axel/patches/0001-local-download-name.patch",
+          "sha256": "5ca4b3eb426931121939bdf01b288c313d13acfc7f817f7acdbf0fe97a0be754"
+        }
+      ]
+    }
   },
   {
     "id": "b3sum",

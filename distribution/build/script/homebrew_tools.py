@@ -23,7 +23,7 @@ import urllib.parse
 
 from precompiled_tools import program_digest, section_hashes
 from pinned_downloads import digest, download as download_pinned, request
-from package_metadata import ARCHIVE_RECIPES, bottle_executable, validate_package, catalog_record
+from package_metadata import PATCHED_RECIPES, bottle_executable, validate_package, catalog_record
 from archive_paths import resolve_member
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,9 +58,9 @@ def load_config(path=CONFIG):
         expected = {name for name, directions in PROFILES.items() if set(directions) <= capabilities}
         if not entry.get('transportFor') and set(services) != expected:
             raise ValueError('XPC services must include every narrower network profile for ' + entry['id'])
-        if entry['id'] in ARCHIVE_RECIPES and not entry.get('sourceBuild'):
-            raise ValueError('Archive commands require the reviewed source build')
-        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh', 'rsync-ssh', *ARCHIVE_RECIPES):
+        if entry['id'] in PATCHED_RECIPES and not entry.get('sourceBuild'):
+            raise ValueError(entry['id'] + ' requires the reviewed source build')
+        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh', 'rsync-ssh', *PATCHED_RECIPES):
             raise ValueError('Unreviewed source build for ' + entry['id'])
     return config
 

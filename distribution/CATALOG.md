@@ -14,7 +14,7 @@ Each row identifies a packaged executable. The component index includes private 
 | ast-grep | ast-grep | 0.51.4 | [Recipe](homebrew/Formula/a/ast-grep.rb) |
 | astyle | astyle | 3.6.30 | [Recipe](homebrew/Formula/a/astyle.rb) |
 | awk | awk | 5.4.2 | [Recipe](homebrew/Formula/g/gawk.rb) |
-| axel | axel | 2.17.14 | [Recipe](homebrew/Formula/a/axel.rb) |
+| axel | axel | 2.17.14 | [Recipe](../BUILDING.md) |
 | b3sum | b3sum | 1.8.9 | [Recipe](homebrew/Formula/b/b3sum.rb) |
 | base64 | base64 | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
 | basename | basename | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |

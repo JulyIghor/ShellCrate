@@ -9,7 +9,7 @@ import shutil
 import stat
 import subprocess
 import hashlib
-from package_metadata import ARCHIVE_RECIPES, POLICIES, bottle_executable, locked_configuration, validate_argument_prefix
+from package_metadata import PATCHED_RECIPES, POLICIES, bottle_executable, locked_configuration, validate_argument_prefix
 from precompiled_tools import embedded_signing_identifier, valid_signing_identifier
 from public_api import check_imports, public_system_library
 
@@ -80,12 +80,12 @@ def load_index(path=INDEX):
         else:
             from source_tools import RECIPES, source_patches, upstream_patches
             recipe = tool['sourceBuild']
-            expected_recipe = ARCHIVE_RECIPES.get(name, 'rsync-ssh' if name == 'rsync-ssh' else policy)
+            expected_recipe = PATCHED_RECIPES.get(name, 'rsync-ssh' if name == 'rsync-ssh' else policy)
             if recipe.get('recipe') != expected_recipe or expected_recipe not in RECIPES or paths:
                 raise ValueError('Unsupported source build recipe')
             static_bottles = recipe.get('staticBottles', [])
             expected_bottles = {'mc': ['libssh2', 'openssl@4'], 'rsync-ssh': ['openssl@4'],
-                                'libarchive': ['lz4', 'xz', 'zstd']}.get(expected_recipe, [])
+                                'axel': ['openssl@4'], 'libarchive': ['lz4', 'xz', 'zstd']}.get(expected_recipe, [])
             if static_bottles != expected_bottles or not set(static_bottles) <= bottles.keys():
                 raise ValueError('Unsupported static bottle inputs')
             dependencies = {entry['id'] for entry in index.get('buildDependencies', [])}

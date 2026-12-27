@@ -17,7 +17,7 @@ from package_metadata import LIBARCHIVE_COMMANDS
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / '.build'
-RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh', '7zz', 'libarchive'}
+RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh', '7zz', 'libarchive', 'axel'}
 DEPENDENCY_RECIPES = {'openssl', 'pcre2', 'meson', 'glib', 'gvdb', 'proxy-libintl', 'slang'}
 
 
@@ -37,6 +37,7 @@ def source_patches(entry):
         'mc': {'Tools/mc/patches/0001-relocatable-data.patch', 'Tools/mc/patches/0002-sftp-configured-home.patch'},
         '7zz': {'Tools/archive/patches/7zz-remove-legacy-zip-and-rar2.patch'},
         'libarchive': {'Tools/archive/patches/libarchive-remove-legacy-zip.patch'},
+        'axel': {'Tools/axel/patches/0001-local-download-name.patch'},
     }.get(recipe, set())
     if not isinstance(patches, list) or len(patches) > len(approved):
         raise ValueError('Invalid source patch inventory')
@@ -51,6 +52,8 @@ def source_patches(entry):
         result.append(path)
     if recipe in {'7zz', 'libarchive'} and approved:
         raise ValueError('Missing required archive patch')
+    if recipe == 'axel' and approved:
+        raise ValueError('Missing required Axel filename patch')
     return result
 
 
@@ -199,6 +202,8 @@ def build(entry, dependencies=(), bottles=None):
         recipe_files.append(digest(Path(__file__).with_name('shell_tool_sources.py')))
     static_bottles = entry.get('sourceBuild', {}).get('staticBottles', [])
     pins = [(name, bottles[name]['sha256']) for name in static_bottles]
+    if recipe == 'axel':
+        pins.append(('ca-certificates', bottles['ca-certificates']['sha256']))
     fingerprint = hashlib.sha256(json.dumps([compilation_input(entry), dependencies, pins, source_digest(entry), recipe_files,
                                             compiler, env['SDKROOT'], env['MACOSX_DEPLOYMENT_TARGET']], sort_keys=True).encode()).hexdigest()
     directory = BUILD / 'source-build' / name
@@ -232,6 +237,23 @@ def build(entry, dependencies=(), bottles=None):
             outputs = ['source/' + bundle + '/b/m_arm64/7zz']
         elif recipe == 'libarchive':
             outputs = build_libarchive(directory, source, bottles, env, jobs, log)
+        elif recipe == 'axel':
+            from homebrew_tools import unpack
+            crypto = unpack(bottles['openssl@4'])
+            # Pin both static inputs and avoid pkg-config resolving host libraries.
+            env.update(SSL_CFLAGS='-I' + str(crypto / 'include'),
+                       SSL_LIBS=f'{crypto}/lib/libssl.a {crypto}/lib/libcrypto.a -framework Security -framework CoreFoundation')
+            run(['./configure', '--prefix=/usr', '--sysconfdir=/etc', '--disable-nls', '--with-ssl=openssl'],
+                source, env, log)
+            run(['/usr/bin/make', '-j' + jobs], source, env, log)
+            binary = prefix / 'bin/axel'
+            binary.parent.mkdir(parents=True)
+            shutil.copy2(source / 'axel', binary)
+            # Use the worker's sealed CA bundle just as for bottle-built tools.
+            certificates = prefix / 'share/certificates/cacert.pem'
+            certificates.parent.mkdir(parents=True)
+            shutil.copyfile(unpack(bottles['ca-certificates']) / 'share/ca-certificates/cacert.pem', certificates)
+            outputs = ['prefix/bin/axel', 'prefix/share/certificates/cacert.pem']
         elif recipe == 'openssl':
             run(['./Configure', 'darwin64-arm64-cc', 'no-shared', 'no-module', 'no-engine', 'no-tests',
                  '--prefix=' + str(prefix), '--openssldir=/etc/ssl', '-mmacosx-version-min=14.0'], source, env, log)
@@ -314,6 +336,8 @@ def build(entry, dependencies=(), bottles=None):
         binary = directory / outputs[0]
         receipt['artifact'] = {'executableSHA256': digest(binary), 'programSHA256': program_digest(binary),
                                'builtAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+        if recipe == 'axel':
+            receipt['artifact']['resourceSHA256'] = {'share/certificates/cacert.pem': digest(certificates)}
         if recipe in {'mc', 'zsh'}:
             receipt['artifact']['resourceSHA256'] = {
                 str(path.relative_to(prefix)): digest(path)
