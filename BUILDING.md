@@ -33,6 +33,20 @@ python3 rebuild.py bsdunzip --sources ./materials --work ./work/libarchive
 
 The libarchive commands use the included LZ4, XZ and Zstandard headers and static libraries. To substitute your own builds, pass `--lz4-prefix`, `--xz-prefix` or `--zstd-prefix`. Each prefix must contain the corresponding headers in `include` and the archive in `lib`.
 
+### Local models
+
+Install CMake alongside the Xcode command-line tools. Use the extracted inputs from this edition. Each project builds its related commands together. You can reuse its work directory to print the path to another command.
+
+```sh
+python3 rebuild.py llama-simple --sources ./materials --work ./work/llama
+python3 rebuild.py llama-simple-chat --sources ./materials --work ./work/llama
+python3 rebuild.py llama-gguf-hash --sources ./materials --work ./work/llama
+python3 rebuild.py whisper-cli --sources ./materials --work ./work/whisper
+python3 rebuild.py whisper-bench --sources ./materials --work ./work/whisper
+```
+
+The [build recipe](distribution/build/script/local_ai_sources.py) configures CPU and Metal support and generates the headers used at compile time. It leaves out the network servers and dynamic backend loader. Model weights are separate and are unnecessary for a rebuild.
+
 ### Axel
 
 The builder applies the [Axel patch](distribution/build/Tools/axel/patches/0001-local-download-name.patch) and links the supplied OpenSSL static libraries. It uses the [same CA certificates as the app](distribution/data/cacert.pem). To relink with a modified OpenSSL build, pass `--crypto-prefix` followed by a directory containing `include/openssl`, `lib/libssl.a` and `lib/libcrypto.a`.

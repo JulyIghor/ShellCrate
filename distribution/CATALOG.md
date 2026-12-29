@@ -102,6 +102,9 @@ Each row identifies a packaged executable. The component index includes private 
 | jsonnetfmt | jsonnetfmt | 0.22.0 | [Recipe](homebrew/Formula/j/jsonnet.rb) |
 | jwt | jwt | 6.2.0 | [Recipe](homebrew/Formula/j/jwt-cli.rb) |
 | kustomize | kustomize | 5.8.3 | [Recipe](homebrew/Formula/k/kustomize.rb) |
+| llama-gguf-hash | llama-gguf-hash | 1.2.0 | [Recipe](../BUILDING.md) |
+| llama-simple | llama-simple | 1.2.0 | [Recipe](../BUILDING.md) |
+| llama-simple-chat | llama-simple-chat | 1.2.0 | [Recipe](../BUILDING.md) |
 | ln | ln | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
 | lowdown | lowdown | 3.2.1 | [Recipe](homebrew/Formula/l/lowdown.rb) |
 | lowdown-diff | lowdown-diff | 3.2.1 | [Recipe](homebrew/Formula/l/lowdown.rb) |
@@ -164,6 +167,7 @@ Each row identifies a packaged executable. The component index includes private 
 | split | split | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
 | sqlite3 | sqlite3 | 3.55.0 | [Recipe](homebrew/Formula/s/sqlite.rb) |
 | stat | stat | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
+| swiftformat | swiftformat | 0.64.8 | [Recipe](homebrew/Formula/s/swiftformat.rb) |
 | tail | tail | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
 | tar | tar | 1.35 | [Recipe](homebrew/Formula/g/gnu-tar.rb) |
 | tcping | tcping | 2.1.0 | [Recipe](homebrew/Formula/t/tcping.rb) |
@@ -201,9 +205,13 @@ Each row identifies a packaged executable. The component index includes private 
 | wget | wget | 1.25.0 | [Recipe](homebrew/Formula/w/wget.rb) |
 | which | which | 2.26 | [Recipe](homebrew/Formula/g/gnu-which.rb) |
 | whirlpool-hash | whirlpool-hash | 1.4.7 | [Recipe](homebrew/Formula/r/rhash.rb) |
+| whisper-bench | whisper-bench | 1.9.6 | [Recipe](../BUILDING.md) |
+| whisper-cli | whisper-cli | 1.9.6 | [Recipe](../BUILDING.md) |
 | whoami | whoami | 9.13 | [Recipe](homebrew/Formula/c/coreutils.rb) |
 | whois | whois | 5.6.6 | [Recipe](homebrew/Formula/w/whois.rb) |
 | xargs | xargs | 4.11.0 | [Recipe](homebrew/Formula/f/findutils.rb) |
+| xcbeautify | xcbeautify | 3.2.1 | [Recipe](homebrew/Formula/x/xcbeautify.rb) |
+| xcodegen | xcodegen | 2.49.1 | [Recipe](homebrew/Formula/x/xcodegen.rb) |
 | xh | xh | 0.26.3 | [Recipe](homebrew/Formula/x/xh.rb) |
 | xhs | xhs | 0.26.3 | [Recipe](homebrew/Formula/x/xh.rb) |
 | xmllint | xmllint | 2.15.4 | [Recipe](homebrew/Formula/lib/libxml2.rb) |

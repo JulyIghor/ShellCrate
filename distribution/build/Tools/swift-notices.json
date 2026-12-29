@@ -1,0 +1,155 @@
+{
+  "aexml@4.7.4": {
+    "name": "AEXML",
+    "version": "4.7.4",
+    "revision": "d2083adcf4d1383c858f5d3d0f24256459d3f59a",
+    "url": "https://github.com/tadija/AEXML/archive/d2083adcf4d1383c858f5d3d0f24256459d3f59a.tar.gz",
+    "sha256": "920491680262e83fd52d5084ef50ec732e8506a92abbb32d0df5b366b6d07a87",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "artifactbundlegen@0.0.9": {
+    "name": "ArtifactBundleGen",
+    "version": "0.0.9",
+    "revision": "03c813a6a0708451c40603c407201c9d64bcd3cd",
+    "url": "https://github.com/freddi-kit/ArtifactBundleGen/archive/03c813a6a0708451c40603c407201c9d64bcd3cd.tar.gz",
+    "sha256": "49278bc3ede3d5ad86b0ab6ebe84823705805ea0baf11e681b43b13afa440361",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "jsonutilities@4.3.0": {
+    "name": "JSONUtilities",
+    "version": "4.3.0",
+    "revision": "9b5a95553a0598a59477b33286e394999c5bd382",
+    "url": "https://github.com/yonaskolb/JSONUtilities/archive/9b5a95553a0598a59477b33286e394999c5bd382.tar.gz",
+    "sha256": "c9b58bb4714204ebfe17c46d592fd338f6789001283f5c2ba150bd21a1c439fb",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "pathkit@1.0.1": {
+    "name": "PathKit",
+    "version": "1.0.1",
+    "revision": "3bfd2737b700b9a36565a8c94f4ad2b050a5e574",
+    "url": "https://github.com/kylef/PathKit/archive/3bfd2737b700b9a36565a8c94f4ad2b050a5e574.tar.gz",
+    "sha256": "05ab1320e8eee01cd73e3e80c1f8f2c66c25f2b2ce0d8ea3f6109e4ee00ff8da",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "BSD-2-Clause"
+  },
+  "rainbow@4.0.1": {
+    "name": "Rainbow",
+    "version": "4.0.1",
+    "revision": "e0dada9cd44e3fa7ec3b867e49a8ddbf543e3df3",
+    "url": "https://github.com/onevcat/Rainbow/archive/e0dada9cd44e3fa7ec3b867e49a8ddbf543e3df3.tar.gz",
+    "sha256": "5465130ac14d7b79f50021fd5c2bb0add0f8849803c02951b29f3ce73e15275d",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "spectre@0.10.1": {
+    "name": "Spectre",
+    "version": "0.10.1",
+    "revision": "26cc5e9ae0947092c7139ef7ba612e34646086c7",
+    "url": "https://github.com/kylef/Spectre/archive/26cc5e9ae0947092c7139ef7ba612e34646086c7.tar.gz",
+    "sha256": "72589db3d362818e2462c76ac1cd8a175a837992e71fcfc6ace5421a6a31ecba",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "BSD-2-Clause"
+  },
+  "swift-argument-parser@1.7.1": {
+    "name": "swift-argument-parser",
+    "version": "1.7.1",
+    "revision": "626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b",
+    "url": "https://github.com/apple/swift-argument-parser/archive/626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b.tar.gz",
+    "sha256": "4a039fb54f2609903dad680265928e41ae6b7e19e4b9e4751d26723b2ef117b9",
+    "tools": [
+      "xcbeautify"
+    ],
+    "license": "Apache-2.0 WITH Swift-exception"
+  },
+  "swiftcli@6.0.3": {
+    "name": "SwiftCLI",
+    "version": "6.0.3",
+    "revision": "2e949055d9797c1a6bddcda0e58dada16cc8e970",
+    "url": "https://github.com/jakeheis/SwiftCLI/archive/2e949055d9797c1a6bddcda0e58dada16cc8e970.tar.gz",
+    "sha256": "4c1259461cda87270a25ce617228387c6e55028111b3a4787b71b9cf30438089",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "version@2.0.0": {
+    "name": "Version",
+    "version": "2.0.0",
+    "revision": "a94b48f36763c05629fc102837398505032dead9",
+    "url": "https://github.com/mxcl/Version/archive/a94b48f36763c05629fc102837398505032dead9.tar.gz",
+    "sha256": "94a5f6fcda10179de69a049853122171c6cd7e0ad4f4bca463ab1ef5db26d441",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "Apache-2.0"
+  },
+  "xcode-project-format@0.1.0": {
+    "name": "xcode-project-format",
+    "version": "0.1.0",
+    "revision": "c132630aabf40f6d6c3f7bb004595d2e5a28ea42",
+    "url": "https://github.com/apple/xcode-project-format/archive/c132630aabf40f6d6c3f7bb004595d2e5a28ea42.tar.gz",
+    "sha256": "7e5b1675a58aca72c438f3389bf71eeacca6a404067129b7286463efca162331",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "Apache-2.0"
+  },
+  "xcodeproj@9.17.8": {
+    "name": "XcodeProj",
+    "version": "9.17.8",
+    "revision": "a97494b14b5ba3184b48c050d034c7534356e0ae",
+    "url": "https://github.com/tuist/XcodeProj/archive/a97494b14b5ba3184b48c050d034c7534356e0ae.tar.gz",
+    "sha256": "51131d9cc4447dffe73e31268d0be69a3a7ae563ef844224534ca3b26b621270",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT"
+  },
+  "xmlcoder@0.18.0": {
+    "name": "XMLCoder",
+    "version": "0.18.0",
+    "revision": "5e1ada828d2618ecb79c974e03f79c8f4df90b71",
+    "url": "https://github.com/CoreOffice/XMLCoder/archive/5e1ada828d2618ecb79c974e03f79c8f4df90b71.tar.gz",
+    "sha256": "1bcb023e735a12b50f5deeec5b7b6e186c8ded894933a9c86a2af48012cda8b3",
+    "tools": [
+      "xcbeautify"
+    ],
+    "license": "MIT"
+  },
+  "yams@5.0.1": {
+    "name": "Yams",
+    "version": "5.0.1",
+    "revision": "01835dc202670b5bb90d07f3eae41867e9ed29f6",
+    "url": "https://github.com/jpsim/Yams/archive/01835dc202670b5bb90d07f3eae41867e9ed29f6.tar.gz",
+    "sha256": "21cb01e02ab0aebf2ea83c528b89292646ec197f7465d359dfd2066f45084e19",
+    "tools": [
+      "xcodegen"
+    ],
+    "license": "MIT",
+    "vendored": [
+      {
+        "name": "libyaml",
+        "version": "acd6f6f",
+        "license": "MIT",
+        "source": "https://raw.githubusercontent.com/yaml/libyaml/acd6f6f/License",
+        "file": "dependency-licenses/notice-c40112449f254b975304.txt",
+        "noticeSHA256": "c40112449f254b9753045925248313e9270efa36d226b22d82d4cc6c43c57f29"
+      }
+    ]
+  }
+}

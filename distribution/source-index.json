@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "edition": "sources-fe9c75997719518231dc",
+  "edition": "sources-33fb6b1bab248102c5cd",
   "archives": [
     {
       "name": "go-modules-01.tar",
@@ -43,43 +43,50 @@
       "sha256": "27ea9ad154b20e66bc2881132bad33355f4f72e0f0917f14d2a64abbc79a5d98"
     },
     {
+      "name": "swift-packages-01.tar",
+      "bytes": 2355200,
+      "sha256": "8e42f0d103578f41e9ed31aa3a4e90ec1c2e4504cb7e894ca9c7b4edb8f34553"
+    },
+    {
       "name": "upstream-01.tar",
-      "bytes": 394321920,
-      "sha256": "64dc07e35ad924463d404e09ca68a2334937facbd7241f219e6d9a69e5b9512e"
+      "bytes": 397660160,
+      "sha256": "2c554219aac62a9171fb8db06a4b89e502b998f3c062293e9f48541f47cc851e"
     },
     {
       "name": "upstream-02.tar",
-      "bytes": 217630720,
-      "sha256": "83bce97a40ebc98bc0817735167657b1c1783125be0d0a0b9aff8d986b6e485a"
+      "bytes": 273510400,
+      "sha256": "8b8a35a4127ce39eaa9078fa323be630dac974305ae7950a3131b2a835f3511b"
     }
   ],
   "files": {
-    "CATALOG.md": "4e4fb208b1cd068c0a26a4b7fa99ac447bd31696a875056250cdaad03bd26b24",
-    "SHA256SUMS": "f94ceecda9bb3c5c7474f91d824df73dccf227d3f69e3968b20e1727509e948c",
+    "CATALOG.md": "9aaecd7f6bb4097cea4e4e459cd9ce15bb662a456ee538286c42499540052fda",
+    "SHA256SUMS": "b47ed93ccbb13284781ac8a319855ae1045c4dbc015a2682358869c35e45a71e",
     "build/Config/Base.xcconfig": "2fed07d27c5851bd874892086fbb78ea0260be6ac60ad27582bc25f10e966a99",
     "build/Tools/archive/patches/7zz-remove-legacy-zip-and-rar2.patch": "9b7a2e66412ddd209a2e8c224519b5de782a3213ccc0852430f363c12424a6a2",
     "build/Tools/archive/patches/libarchive-remove-legacy-zip.patch": "9c8a566bc95e7dad18b3ce666784c6de5fafced8c6fb10e412051386425b2b42",
     "build/Tools/axel/patches/0001-local-download-name.patch": "5ca4b3eb426931121939bdf01b288c313d13acfc7f817f7acdbf0fe97a0be754",
     "build/Tools/go-notices.json": "2cb082ff64b070e5c592a7ec13c1db7dd1b11bf522e44625aef385c5c3bd2141",
     "build/Tools/haskell-sources.json": "7c5cd634a710dcb93cb66e0000b52e329b907aef9123dd8179e44e7831d90a3d",
-    "build/Tools/homebrew-packages.json": "8d8760fb8b9e142c0e162aba73d485770ad6ae73f7c7a30e510507088cbaaf44",
-    "build/Tools/index.json": "a0ebf28bff0e9fd5052f901cb3278d586707b48d2ac81c0ba6d68ca3d3f27ba2",
+    "build/Tools/homebrew-packages.json": "0b38c1a926ee6e82fc8f17fe5069bcf5337d9612187609662a1f74020bb3f0be",
+    "build/Tools/index.json": "3e183870bc553b0e1364bf93dde22de0e657dc578465090bc2081c3826987c1a",
     "build/Tools/mc/patches/0001-relocatable-data.patch": "9eeaa6d6fa0d6839d369313f132ecc6a980ceafca7e725f0d17b2df920f70dbf",
     "build/Tools/mc/patches/0002-sftp-configured-home.patch": "79b470c8abbcd5d3256537ee6cfa5b9b150d7832c4626980cd4cb01af13542b2",
     "build/Tools/rust-notices.json": "79e2168c121bc196179811f76ff073cd1500777b5a8022ebc5002aa6838e15a3",
     "build/Tools/source-runtime-inputs.json": "dd43a3759c4ab746de6d28ff7299b77f485a512a62664156764764d10f407ae5",
+    "build/Tools/swift-notices.json": "7fc79e686e1b6ea0c5c21bdd5a773a64b690586251b5adf748a35f1be094b5b4",
     "build/script/archive_paths.py": "3253d892881e50b65d3e3069b27daf503609744493b71e1bd7c45d59ea0edfbb",
-    "build/script/homebrew_tools.py": "fb78f4b47249ee188e6b4b7274a5d6c8edd2484d48a9ccbcd10eafc2477e6c8c",
+    "build/script/homebrew_tools.py": "6160b2699bd8340c86afb2524e6f78ab4c8abadd1fc487254a8d028c62bd0a7b",
+    "build/script/local_ai_sources.py": "29c7b60569429fca461e958abbaf8c7cb3f1983df00ada72c32d8519e283bc45",
     "build/script/package_inventory.py": "c53a49142d40150427e8d727e95508b699faec8a010a73eb068e51b77d794ff0",
-    "build/script/package_metadata.py": "2e284e9635253b4316e2205dc45316b27093c0d55b4c13b8d74041afcd2182ca",
+    "build/script/package_metadata.py": "4bdc7a6070fef4a4450c0a00385f5324119328cc87e86b97890fcde32f6181bf",
     "build/script/pinned_downloads.py": "3d5703264fa8660059f0e5b65e7b785827ca6e56241a926dedb17e1081dac087",
     "build/script/precompiled_tools.py": "35c477880e6e2bec2c92983811271829bfe5884e55eebc59fd854a95e45fa698",
-    "build/script/prepare_manuals.py": "48fb033840d914993b6571c2809339f6b1d71654d00daf6110b50318290a416d",
-    "build/script/public_api.py": "0fd985771d5d6a083f46129132ef307cdc579e54541604e106af3d3da86892cc",
+    "build/script/prepare_manuals.py": "4a48cd84845cc7bf3fadf20679d1c87ee0fe549993fa8ab5c6d802f880e77837",
+    "build/script/public_api.py": "68487cc6a7103c1378048085c1ac1179f78e7c186a503ee22f25d923392b203c",
     "build/script/shell_tool_sources.py": "382dfefe4655536f3876e0f597541c20487ee5490f697e0ad5e49a76fb564e9b",
-    "build/script/source_tools.py": "75f91898b5fe07ad55cb0466844888e5dc19ba226daa824918182b8eb0502ba6",
+    "build/script/source_tools.py": "63945a942d60a6afd12d65903cb6e827e33718057509e40a4879246014506f4d",
     "build/script/terminal_tool_sources.py": "be85ba72bc16cca407ce39a2bac331151193d178996a4d5c276905d07bddbca8",
-    "build/script/tool_packages.py": "c93f527563eb83dbf372e43b353accff121dc479dc5d46e2d795277168788619",
+    "build/script/tool_packages.py": "2f577fb778051cf271f1db8b219753ef02b622e9ee7882bf1dad452b2ecae9fd",
     "data/cacert.pem": "6a0af4e5c9aeccc396500856e5cd1dcfa23f098c6cf8c76985b9d61ece61c337",
     "homebrew/Formula/a/actionlint.rb": "f5aa2616e953e360521e192e113840012be7bbe4799c4b0901177e622ee72864",
     "homebrew/Formula/a/age.rb": "c5994864ae7881cf50661e34c346c9298f864f525ecd7f93a56bcabd5b7af2b9",
@@ -204,6 +211,7 @@
     "homebrew/Formula/s/sox.rb": "120c4ac5cbadcfdfccc18f11674c7468e881428edb65332cac01c1b7476ec2bb",
     "homebrew/Formula/s/sqlite.rb": "a01736a7ef5cfc24d2f7828b16e759909b28854b991a42b3acc31cc12c3a273d",
     "homebrew/Formula/s/svt-av1.rb": "b2257e616925a4cfb29a9862a64b1a2632904e965469f3802e12d0e0c335a6ad",
+    "homebrew/Formula/s/swiftformat.rb": "3f13cc93cc114d8366aa83d51799e4ecd50382b28982ffea05c4d19cc142bd80",
     "homebrew/Formula/t/tcping.rb": "4d16ffdbfcd9a6ca57c65ea64fc2e46415d5021eec68d617ef5e5bdd6f7b5cbb",
     "homebrew/Formula/t/the_silver_searcher.rb": "6001fd2715b28b0ed2455375b51272e6a51b6af0a62cc894cb68cb96deef1861",
     "homebrew/Formula/t/tidy-html5.rb": "ef61804d273b46a24364aae6999892d94c5f1917b9d3fcdfce2916b3d80dda5b",
@@ -220,6 +228,8 @@
     "homebrew/Formula/w/whois.rb": "8ef3ffb3a0a4206a3c2ae8dedd188c48bc9a196eed96b02d8a6000225cdbf206",
     "homebrew/Formula/x/x264.rb": "9165e288b689999b374401c1045a1904102ff279fb534f514d6569fcb608e264",
     "homebrew/Formula/x/x265.rb": "846e3cd670933a36493d12d7ad19b0478d3eca81f71d0dca25e1f42779289391",
+    "homebrew/Formula/x/xcbeautify.rb": "20f01f0ff23d3d5a799808e884d58eb2fb3481099215c7c3b33fb5c4a013bd69",
+    "homebrew/Formula/x/xcodegen.rb": "839130fbd5fccefbaa9a7b3e6772c0c4151916120ff882841e7194ee72c33a3d",
     "homebrew/Formula/x/xh.rb": "9e1d169171444b40b013aa3ce253926033158638a0fb47544f58578e1e501397",
     "homebrew/Formula/x/xmlstarlet.rb": "831093367760b3a4d4fceceecc824a57bb8f1c75abb5cc0d682fed33e8873ff8",
     "homebrew/Formula/x/xxhash.rb": "17b419c6b33b508dc1d26019c697694c3f38aebd2f9c764770989b76474dd81e",
@@ -278,8 +288,8 @@
     "homebrew/patches-by-formula/readline/06.patch": "4ebd261a608287796e171af0ea9af5a1e3122e46672accda2484b6698c47c1a4",
     "homebrew/patches-by-formula/the_silver_searcher/01.patch": "86b4758595d96e6d049dca70b160ae4f60ea1198daa713a058628a749ab1be75",
     "homebrew/patches-by-formula/wget/01.patch": "96aa2923ce9a12dbc2c82969705da4f72792816b087dbee19c04cd2cb2769ea8",
-    "licenses/ThirdPartyNotices.txt": "3adb3b91bbeb524c2a166bf7124a453bf12b780d39905f924531ae59564199ab",
-    "licenses/ToolLicenses.json": "61ccb83176991088f353c319b3fb568b62134b47dae7d9085c5fe3587319fcdc",
+    "licenses/ThirdPartyNotices.txt": "6c417102c2b6279a3f70869d17848af0f27ef4f71186e1dc61efef1cda342aab",
+    "licenses/ToolLicenses.json": "c5f0dece7cb9984945a9d018032a203d21520c6130cd1e222f4b1555da3d054d",
     "licenses/libvterm.txt": "66c627cf44f0c59daf81ba442e62e9b3d3cd1091a41e116de5ea9058a57bbba7",
     "manuals/7zz/License.txt": "1790374e5352329cedb46ee3808930a88e9ca2f08b82b10fcf5cf605d2c301b1",
     "manuals/7zz/MANUAL/cmdline/commands/add.htm": "c83a8d52c57ee98c16772625bbf19a5ec6ee914bd3ed090331d50ae21e4dca29",
@@ -349,7 +359,7 @@
     "manuals/7zz/MANUAL/start.htm": "abe88a152062f790b697c603357dcab47ed1e5d070e8ba459a6771d0d100a08f",
     "manuals/7zz/MANUAL/style.css": "db7d1a7a73dee21f9b3be75e67d9beb2303d8dcfc7f60a74e2453a28fd6ced58",
     "manuals/7zz/readme.txt": "79aa0fedbfb43f32d60858c8f13f42afc025adf19bf3e7ed66a7c55f451eae45",
-    "packages.json": "9af4c2efe3f52e99b061e64434a2a2ead12cd276eb4ce627cbdcb70aec71f0d9"
+    "packages.json": "a7aef5ec681ac862c382056fa608e27f266e2433a4b818844fca774f2d561b64"
   },
   "formulae": {
     "actionlint": {
@@ -1981,6 +1991,17 @@
       },
       "recipe": "homebrew/Formula/s/svt-av1.rb"
     },
+    "swiftformat": {
+      "version": "0.64.8",
+      "bottleRevision": 0,
+      "bottleSHA256": "bc604cbad6a043f2da667e2b15cebb87b1e939fe6363867b5dcc1d1c33ffdcab",
+      "source": "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976",
+      "sourceRevision": null,
+      "license": "MIT",
+      "patches": [],
+      "resources": {},
+      "recipe": "homebrew/Formula/s/swiftformat.rb"
+    },
     "tcping": {
       "version": "2.1.0",
       "bottleRevision": 0,
@@ -2170,6 +2191,28 @@
         "homebrew-test_video": "ecd2ef466dd2975f4facc889e0ca128a6bea6645df61493a96d8e7763b6f3ae9"
       },
       "recipe": "homebrew/Formula/x/x265.rb"
+    },
+    "xcbeautify": {
+      "version": "3.2.1",
+      "bottleRevision": 0,
+      "bottleSHA256": "f1094ef28d3e6f734cc58b43201a7112218b2518ed5b47b0c4e3242071a90742",
+      "source": "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80",
+      "sourceRevision": null,
+      "license": "MIT",
+      "patches": [],
+      "resources": {},
+      "recipe": "homebrew/Formula/x/xcbeautify.rb"
+    },
+    "xcodegen": {
+      "version": "2.49.1",
+      "bottleRevision": 0,
+      "bottleSHA256": "118005d5942cea9a1cb625c01ee0e87754592c226edff01b82f0bd6903c07b98",
+      "source": "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a",
+      "sourceRevision": null,
+      "license": "MIT",
+      "patches": [],
+      "resources": {},
+      "recipe": "homebrew/Formula/x/xcodegen.rb"
     },
     "xh": {
       "version": "0.26.3",
@@ -34687,6 +34730,136 @@
       "archive": "rust-git-01.tar"
     },
     {
+      "path": "swift-packages/05ab1320e8eee01c/3bfd2737b700b9a36565a8c94f4ad2b050a5e574.tar.gz",
+      "url": "https://github.com/kylef/PathKit/archive/3bfd2737b700b9a36565a8c94f4ad2b050a5e574.tar.gz",
+      "sha256": "05ab1320e8eee01cd73e3e80c1f8f2c66c25f2b2ce0d8ea3f6109e4ee00ff8da",
+      "owners": [
+        "pathkit@1.0.1"
+      ],
+      "bytes": 11983,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/1bcb023e735a12b5/5e1ada828d2618ecb79c974e03f79c8f4df90b71.tar.gz",
+      "url": "https://github.com/CoreOffice/XMLCoder/archive/5e1ada828d2618ecb79c974e03f79c8f4df90b71.tar.gz",
+      "sha256": "1bcb023e735a12b50f5deeec5b7b6e186c8ded894933a9c86a2af48012cda8b3",
+      "owners": [
+        "xmlcoder@0.18.0"
+      ],
+      "bytes": 130941,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/21cb01e02ab0aebf/01835dc202670b5bb90d07f3eae41867e9ed29f6.tar.gz",
+      "url": "https://github.com/jpsim/Yams/archive/01835dc202670b5bb90d07f3eae41867e9ed29f6.tar.gz",
+      "sha256": "21cb01e02ab0aebf2ea83c528b89292646ec197f7465d359dfd2066f45084e19",
+      "owners": [
+        "yams@5.0.1"
+      ],
+      "bytes": 658589,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/49278bc3ede3d5ad/03c813a6a0708451c40603c407201c9d64bcd3cd.tar.gz",
+      "url": "https://github.com/freddi-kit/ArtifactBundleGen/archive/03c813a6a0708451c40603c407201c9d64bcd3cd.tar.gz",
+      "sha256": "49278bc3ede3d5ad86b0ab6ebe84823705805ea0baf11e681b43b13afa440361",
+      "owners": [
+        "artifactbundlegen@0.0.9"
+      ],
+      "bytes": 7423,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/4a039fb54f260990/626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b.tar.gz",
+      "url": "https://github.com/apple/swift-argument-parser/archive/626b5b7b2f45e1b0b1c6f4a309296d1d21d7311b.tar.gz",
+      "sha256": "4a039fb54f2609903dad680265928e41ae6b7e19e4b9e4751d26723b2ef117b9",
+      "owners": [
+        "swift-argument-parser@1.7.1"
+      ],
+      "bytes": 697256,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/4c1259461cda8727/2e949055d9797c1a6bddcda0e58dada16cc8e970.tar.gz",
+      "url": "https://github.com/jakeheis/SwiftCLI/archive/2e949055d9797c1a6bddcda0e58dada16cc8e970.tar.gz",
+      "sha256": "4c1259461cda87270a25ce617228387c6e55028111b3a4787b71b9cf30438089",
+      "owners": [
+        "swiftcli@6.0.3"
+      ],
+      "bytes": 54051,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/51131d9cc4447dff/a97494b14b5ba3184b48c050d034c7534356e0ae.tar.gz",
+      "url": "https://github.com/tuist/XcodeProj/archive/a97494b14b5ba3184b48c050d034c7534356e0ae.tar.gz",
+      "sha256": "51131d9cc4447dffe73e31268d0be69a3a7ae563ef844224534ca3b26b621270",
+      "owners": [
+        "xcodeproj@9.17.8"
+      ],
+      "bytes": 391595,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/5465130ac14d7b79/e0dada9cd44e3fa7ec3b867e49a8ddbf543e3df3.tar.gz",
+      "url": "https://github.com/onevcat/Rainbow/archive/e0dada9cd44e3fa7ec3b867e49a8ddbf543e3df3.tar.gz",
+      "sha256": "5465130ac14d7b79f50021fd5c2bb0add0f8849803c02951b29f3ce73e15275d",
+      "owners": [
+        "rainbow@4.0.1"
+      ],
+      "bytes": 27266,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/72589db3d362818e/26cc5e9ae0947092c7139ef7ba612e34646086c7.tar.gz",
+      "url": "https://github.com/kylef/Spectre/archive/26cc5e9ae0947092c7139ef7ba612e34646086c7.tar.gz",
+      "sha256": "72589db3d362818e2462c76ac1cd8a175a837992e71fcfc6ace5421a6a31ecba",
+      "owners": [
+        "spectre@0.10.1"
+      ],
+      "bytes": 213305,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/7e5b1675a58aca72/c132630aabf40f6d6c3f7bb004595d2e5a28ea42.tar.gz",
+      "url": "https://github.com/apple/xcode-project-format/archive/c132630aabf40f6d6c3f7bb004595d2e5a28ea42.tar.gz",
+      "sha256": "7e5b1675a58aca72c438f3389bf71eeacca6a404067129b7286463efca162331",
+      "owners": [
+        "xcode-project-format@0.1.0"
+      ],
+      "bytes": 71494,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/920491680262e83f/d2083adcf4d1383c858f5d3d0f24256459d3f59a.tar.gz",
+      "url": "https://github.com/tadija/AEXML/archive/d2083adcf4d1383c858f5d3d0f24256459d3f59a.tar.gz",
+      "sha256": "920491680262e83fd52d5084ef50ec732e8506a92abbb32d0df5b366b6d07a87",
+      "owners": [
+        "aexml@4.7.4"
+      ],
+      "bytes": 33965,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/94a5f6fcda10179d/a94b48f36763c05629fc102837398505032dead9.tar.gz",
+      "url": "https://github.com/mxcl/Version/archive/a94b48f36763c05629fc102837398505032dead9.tar.gz",
+      "sha256": "94a5f6fcda10179de69a049853122171c6cd7e0ad4f4bca463ab1ef5db26d441",
+      "owners": [
+        "version@2.0.0"
+      ],
+      "bytes": 13405,
+      "archive": "swift-packages-01.tar"
+    },
+    {
+      "path": "swift-packages/c9b58bb4714204eb/9b5a95553a0598a59477b33286e394999c5bd382.tar.gz",
+      "url": "https://github.com/yonaskolb/JSONUtilities/archive/9b5a95553a0598a59477b33286e394999c5bd382.tar.gz",
+      "sha256": "c9b58bb4714204ebfe17c46d592fd338f6789001283f5c2ba150bd21a1c439fb",
+      "owners": [
+        "jsonutilities@4.3.0"
+      ],
+      "bytes": 31187,
+      "archive": "swift-packages-01.tar"
+    },
+    {
       "path": "upstream/0036c79b9ec127c2/astyle-3.6.30.tar.bz2",
       "url": "https://downloads.sourceforge.net/project/astyle/astyle/astyle%203.6/astyle-3.6.30.tar.bz2",
       "sha256": "0036c79b9ec127c2650a445d67e348eb37e4e2cc29a1f0daac6ec2cb7b1dc793",
@@ -34846,6 +35019,16 @@
         "ripgrep"
       ],
       "bytes": 653384,
+      "archive": "upstream-01.tar"
+    },
+    {
+      "path": "upstream/191adae3226625df/2.49.1.tar.gz",
+      "url": "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.1.tar.gz",
+      "sha256": "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a",
+      "owners": [
+        "xcodegen"
+      ],
+      "bytes": 1596509,
       "archive": "upstream-01.tar"
     },
     {
@@ -35201,6 +35384,16 @@
       "archive": "upstream-01.tar"
     },
     {
+      "path": "upstream/587b2d2eb33da484/0.64.8.tar.gz",
+      "url": "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.64.8.tar.gz",
+      "sha256": "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976",
+      "owners": [
+        "swiftformat"
+      ],
+      "bytes": 1969331,
+      "archive": "upstream-01.tar"
+    },
+    {
       "path": "upstream/5914b9904d97efa6/v0.22.0.tar.gz",
       "url": "https://github.com/google/jsonnet/archive/refs/tags/v0.22.0.tar.gz",
       "sha256": "5914b9904d97efa662d919519cef1a14e4132bfddddaeed8b061b4a8af628f8d",
@@ -35428,6 +35621,16 @@
       "archive": "upstream-01.tar"
     },
     {
+      "path": "upstream/7575dcb90e4650f8/3.2.1.tar.gz",
+      "url": "https://github.com/cpisciotta/xcbeautify/archive/refs/tags/3.2.1.tar.gz",
+      "sha256": "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80",
+      "owners": [
+        "xcbeautify"
+      ],
+      "bytes": 4286876,
+      "archive": "upstream-01.tar"
+    },
+    {
       "path": "upstream/758dc7d6fb44b9a2/which-2.26.tar.gz",
       "url": "https://ftpmirror.gnu.org/which/which-2.26.tar.gz",
       "sha256": "758dc7d6fb44b9a2812a2884cacc6d19227dd3258d165357381a752cfa94f4b2",
@@ -35456,6 +35659,17 @@
         "libsodium"
       ],
       "bytes": 2148616,
+      "archive": "upstream-01.tar"
+    },
+    {
+      "path": "upstream/7ab15dc88022d242/v1.9.6.tar.gz",
+      "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz",
+      "sha256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+      "owners": [
+        "whisper-bench",
+        "whisper-cli"
+      ],
+      "bytes": 10064959,
       "archive": "upstream-01.tar"
     },
     {
@@ -35977,7 +36191,7 @@
         "pandoc"
       ],
       "bytes": 8228742,
-      "archive": "upstream-01.tar"
+      "archive": "upstream-02.tar"
     },
     {
       "path": "upstream/c823ae7b7e1461d8/v5.8.3.tar.gz",
@@ -35987,7 +36201,7 @@
         "kustomize"
       ],
       "bytes": 3290729,
-      "archive": "upstream-01.tar"
+      "archive": "upstream-02.tar"
     },
     {
       "path": "upstream/ca93e26f8270722b/v3.15.0.tar.gz",
@@ -35997,7 +36211,7 @@
         "shfmt"
       ],
       "bytes": 440255,
-      "archive": "upstream-01.tar"
+      "archive": "upstream-02.tar"
     },
     {
       "path": "upstream/cae149d42f844e51/mc-4.8.33.tar.xz",
@@ -36007,7 +36221,7 @@
         "mc"
       ],
       "bytes": 2424476,
-      "archive": "upstream-01.tar"
+      "archive": "upstream-02.tar"
     },
     {
       "path": "upstream/caff4795598ee840/libzen_0.4.42.tar.bz2",
@@ -36017,7 +36231,7 @@
         "libzen"
       ],
       "bytes": 189052,
-      "archive": "upstream-01.tar"
+      "archive": "upstream-02.tar"
     },
     {
       "path": "upstream/cb6a1080edd2f71f/openssl-4.1.1.tar.gz",
@@ -36357,6 +36571,18 @@
         "cmark"
       ],
       "bytes": 267259,
+      "archive": "upstream-02.tar"
+    },
+    {
+      "path": "upstream/f9de435f3b356d0b/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "url": "https://github.com/ggml-org/llama.cpp/archive/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+      "owners": [
+        "llama-gguf-hash",
+        "llama-simple",
+        "llama-simple-chat"
+      ],
+      "bytes": 41303644,
       "archive": "upstream-02.tar"
     },
     {

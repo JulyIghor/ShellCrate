@@ -9,7 +9,8 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parent
-BUILD_COMMANDS = ('axel', 'mc', 'zsh', 'rsync-ssh', '7zz', 'bsdtar', 'bsdcpio', 'bsdcat', 'bsdunzip')
+BUILD_COMMANDS = ('axel', 'mc', 'zsh', 'rsync-ssh', '7zz', 'bsdtar', 'bsdcpio', 'bsdcat', 'bsdunzip',
+                  'llama-simple', 'llama-simple-chat', 'llama-gguf-hash', 'whisper-cli', 'whisper-bench')
 
 
 def safe_path(name):
@@ -119,6 +120,8 @@ def verify_references(dist, index, digests):
     needed.update(p['sha256'] for p in go.values() if p['kind'] == 'module')
     rust = json.loads((dist / 'build/Tools/rust-notices.json').read_text())
     needed.update(p['sha256'] for p in rust.values())
+    swift = json.loads((dist / 'build/Tools/swift-notices.json').read_text())
+    needed.update(p['sha256'] for p in swift.values())
     runtimes = json.loads((dist / 'build/Tools/source-runtime-inputs.json').read_text())
     needed.update(p['sha256'] for releases in runtimes.values() for p in releases.values())
     if not needed <= digests:

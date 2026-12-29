@@ -9,6 +9,7 @@ import shutil
 import stat
 import subprocess
 import hashlib
+from local_ai_sources import LOCAL_AI_RECIPES, check_local_ai_binary
 from package_metadata import PATCHED_RECIPES, POLICIES, bottle_executable, locked_configuration, validate_argument_prefix
 from precompiled_tools import embedded_signing_identifier, valid_signing_identifier
 from public_api import check_imports, public_system_library
@@ -32,6 +33,7 @@ def load_index(path=INDEX):
                 or not set(bottle['dependencies']) <= bottles.keys()):
             raise ValueError('Invalid locked Homebrew bottle ' + name)
     ids = set()
+    ai_releases = {}
     for tool in index['tools']:
         name = tool['id']
         if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}', name) or name in ids or name in ('standard', 'interactive'):
@@ -50,6 +52,15 @@ def load_index(path=INDEX):
         if policy not in POLICIES:
             raise ValueError('A supported launch policy is required for each package')
         validate_argument_prefix(tool, policy)
+        if name in LOCAL_AI_RECIPES:
+            # Commands from a single invocation of CMake must agree on the
+            # exact source that the shared receipt is supposed to cover.
+            recipe = LOCAL_AI_RECIPES[name]
+            release = tuple(tool.get(key) for key in ('version', 'url', 'sha256', 'sourceDirectory'))
+            if (tool.get('homebrewFormula') != recipe or tool.get('networkCapabilities') != []
+                    or tool.get('sourceBuild') != {'recipe': recipe, 'dependencies': []}
+                    or ai_releases.setdefault(recipe, release) != release):
+                raise ValueError('Expected a single pinned offline source release for ' + recipe)
         if 'system' in tool:
             from system_tools import validate_system
             validate_system(tool)
@@ -80,7 +91,8 @@ def load_index(path=INDEX):
         else:
             from source_tools import RECIPES, source_patches, upstream_patches
             recipe = tool['sourceBuild']
-            expected_recipe = PATCHED_RECIPES.get(name, 'rsync-ssh' if name == 'rsync-ssh' else policy)
+            expected_recipe = LOCAL_AI_RECIPES.get(name) or PATCHED_RECIPES.get(
+                name, 'rsync-ssh' if name == 'rsync-ssh' else policy)
             if recipe.get('recipe') != expected_recipe or expected_recipe not in RECIPES or paths:
                 raise ValueError('Unsupported source build recipe')
             static_bottles = recipe.get('staticBottles', [])
@@ -145,6 +157,26 @@ def load_index(path=INDEX):
 def package_path(tool):
     """Stable slot paths deliberately exclude release versions and build numbers."""
     return Path('Contents/Helpers/Packages') / tool['id'] / tool['executable']
+
+
+# XcodeGen looks for ../share/xcodegen next to its executable. Keep the
+# actual preset files with the worker's sealed data, never among its code.
+XCODEGEN_SHARE = '../../../Resources/Packages/xcodegen/share'
+
+
+def check_embedded_package(package, tool):
+    expected = {tool['executable'], *tool['libraries']}
+    if tool['id'] == 'xcodegen':
+        share = package / 'share'
+        destination = package.parents[2] / 'Resources/Packages/xcodegen/share'
+        if (not share.is_symlink() or str(share.readlink()) != XCODEGEN_SHARE
+                or share.resolve(strict=True) != destination
+                or not (share / 'xcodegen/SettingPresets/base.yml').is_file()):
+            raise ValueError('Invalid XcodeGen setting preset link')
+        expected.add('share')
+    actual = {p.relative_to(package).as_posix() for p in package.rglob('*') if p.is_file() or p.is_symlink()}
+    if package.is_symlink() or actual != expected:
+        raise ValueError('Unexpected package contents in ' + str(package))
 
 
 def validate_signing_identifiers(tool):
@@ -313,6 +345,8 @@ def check_tool(tool, build=BUILD):
         if hashlib.sha256((directory / library).read_bytes()).hexdigest() != artifact_metadata(tool)['librarySHA256'][library]:
             raise ValueError('Private library differs from its pinned upstream input')
     executable = directory / tool['executable']
+    if tool['id'] in LOCAL_AI_RECIPES:
+        check_local_ai_binary(executable)
     if hashlib.sha256(executable.read_bytes()).hexdigest() != artifact_metadata(tool)['executableSHA256']:
         raise ValueError('Executable differs from its prepared upstream input')
 

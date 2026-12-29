@@ -12,7 +12,7 @@ The catalog lists each command, version, provider, and build recipe. The source 
 
 ## Build or modify a tool
 
-Follow the [build instructions](BUILDING.md) to rebuild Axel, 7-Zip, the four libarchive commands, Midnight Commander, zsh or the OpenSSH transport independently of ShellCrate. The release includes the original sources, build scripts and static link inputs. For tools built by Homebrew, the [recipes](distribution/homebrew) come from the bottles used in this edition.
+Follow the [build instructions](BUILDING.md) to rebuild Axel, 7-Zip, the four libarchive commands, Midnight Commander, zsh, the OpenSSH transport and the local llama.cpp and whisper.cpp commands independently of ShellCrate. The release includes the original sources, build scripts and static link inputs. For tools built by Homebrew, the [recipes](distribution/homebrew) come from the bottles used in this edition.
 
 The [Axel patch](distribution/build/Tools/axel/patches/0001-local-download-name.patch) restricts automatic downloads to a local filename and keeps the explicit output option available. It rejects final symbolic links for the download and resume files.
 

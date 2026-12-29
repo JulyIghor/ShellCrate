@@ -23,8 +23,9 @@ import urllib.parse
 
 from precompiled_tools import program_digest, section_hashes
 from pinned_downloads import digest, download as download_pinned, request
-from package_metadata import PATCHED_RECIPES, bottle_executable, validate_package, catalog_record
+from package_metadata import PATCHED_RECIPES, SWIFT_FORMULAS, bottle_executable, validate_package, catalog_record
 from archive_paths import resolve_member
+from local_ai_sources import LOCAL_AI_RECIPES
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / 'Tools/homebrew-packages.json'
@@ -60,7 +61,7 @@ def load_config(path=CONFIG):
             raise ValueError('XPC services must include every narrower network profile for ' + entry['id'])
         if entry['id'] in PATCHED_RECIPES and not entry.get('sourceBuild'):
             raise ValueError(entry['id'] + ' requires the reviewed source build')
-        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh', 'rsync-ssh', *PATCHED_RECIPES):
+        if entry.get('sourceBuild') and entry['id'] not in ('mc', 'zsh', 'rsync-ssh', *PATCHED_RECIPES, *LOCAL_AI_RECIPES):
             raise ValueError('Unreviewed source build for ' + entry['id'])
     return config
 
@@ -243,7 +244,13 @@ def relocate(source, destination, owner, directories, names, minimum):
     for rpath in metadata['rpaths']:
         prefix_path = re.fullmatch(r'(?:@@HOMEBREW_PREFIX@@|/opt/homebrew|/usr/local|@loader_path/(?:\.\./){3}\.\.)/opt/[A-Za-z0-9@+._-]+/lib', rpath)
         cellar_path = re.fullmatch(r'(?:@@HOMEBREW_CELLAR@@|/opt/homebrew/Cellar|/usr/local/Cellar)/[A-Za-z0-9@+._-]+/[A-Za-z0-9._+-]+/lib', rpath)
-        if rpath not in ('@loader_path', '@loader_path/../lib') and not prefix_path and not cellar_path:
+        # SwiftPM adds toolchain paths to its binaries. Only accept the reviewed
+        # directories here so they can be removed along with the other rpaths.
+        swift_path = owner in SWIFT_FORMULAS and (
+            rpath == '/usr/lib/swift' or re.fullmatch(
+                r'/Applications/Xcode\.app/Contents/Developer/Toolchains/XcodeDefault\.xctoolchain/'
+                r'usr/lib/swift-\d+\.\d+/macosx', rpath))
+        if rpath not in ('@loader_path', '@loader_path/../lib') and not prefix_path and not cellar_path and not swift_path:
             raise ValueError('Unsupported bottle library search path ' + rpath)
     if metadata['minimumOS'] > minimum:
         raise ValueError(f'{owner}/{source.name} needs macOS {metadata["minimumOS"]}, above {minimum}')
@@ -307,6 +314,17 @@ def prepare_tool(tool, lock, directories, config=None):
         relocate(path, directory / 'lib' / name, owner, directories, names, minimum)
     resources = {}
     components = {formula, *[owner for owner, _ in libraries.values()]}
+    if formula == 'xcodegen':
+        presets = directories[formula] / 'share/xcodegen/SettingPresets'
+        for source in sorted(presets.rglob('*.yml')):
+            relative = str(source.relative_to(directories[formula]))
+            target = directory / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            target.chmod(0o644)
+            resources[relative] = digest(target)
+        if 'share/xcodegen/SettingPresets/base.yml' not in resources:
+            raise ValueError('Missing XcodeGen setting presets')
     if formula == 'file-formula':
         # libmagic's default data path points at Homebrew. Supply its matching
         # pinned database through MAGIC in the trusted native supervisor.

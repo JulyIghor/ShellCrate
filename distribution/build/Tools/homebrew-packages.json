@@ -1312,15 +1312,14 @@
       "binary": "bin/xmllint",
       "command": "xmllint",
       "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
+        "OfflineWorker"
       ],
       "name": "xmllint",
       "variant": "libxml2",
       "summary": "Validate and query XML documents.",
       "category": "Data & Formats",
       "symbol": "curlybraces",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
+      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
       "id": "xsltproc",
@@ -1328,15 +1327,14 @@
       "binary": "bin/xsltproc",
       "command": "xsltproc",
       "xpcServices": [
-        "OfflineWorker",
-        "OutgoingWorker"
+        "OfflineWorker"
       ],
       "name": "xsltproc",
       "variant": "libxslt",
       "summary": "Transform XML with XSLT.",
       "category": "Data & Formats",
       "symbol": "curlybraces",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
+      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
     },
     {
       "id": "xxd",
@@ -3012,6 +3010,169 @@
         "root": "source",
         "paths": [
           "doc/axel.1"
+        ]
+      }
+    },
+    {
+      "id": "llama-simple-chat",
+      "formula": "llama.cpp",
+      "binary": "bin/llama-simple-chat",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "name": "llama-simple-chat",
+      "category": "Local AI",
+      "symbol": "bubble.left.and.bubble.right",
+      "summary": "Chat with an offline language model using a local GGUF file.",
+      "restrictions": "Offline only. Choose a GGUF model with a chat template. For interactive chat, source the setup script in Terminal Setup and run llama-simple-chat -m model.gguf from a permitted folder. Press Return on an empty line to quit. Models are supplied separately.",
+      "launchPolicy": "interactive",
+      "sourceBuild": true,
+      "reason": "Use built-in CPU and Metal backends without network clients, servers or external plug-ins.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/simple-chat/README.md"
+        ]
+      }
+    },
+    {
+      "id": "llama-simple",
+      "formula": "llama.cpp",
+      "binary": "bin/llama-simple",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "name": "llama-simple",
+      "category": "Local AI",
+      "symbol": "text.append",
+      "summary": "Continue a prompt with a local GGUF language model.",
+      "restrictions": "Offline only. Use llama-simple -m model.gguf -n 64 followed by a quoted prompt. Command History records arguments when enabled. Use llama-simple-chat for prompts entered through standard input. Models are supplied separately.",
+      "launchPolicy": "standard",
+      "sourceBuild": true,
+      "reason": "Use built-in CPU and Metal backends without network clients, servers or external plug-ins.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/simple/README.md"
+        ]
+      }
+    },
+    {
+      "id": "llama-gguf-hash",
+      "formula": "llama.cpp",
+      "binary": "bin/llama-gguf-hash",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "name": "llama-gguf-hash",
+      "category": "Local AI",
+      "symbol": "checkmark.shield",
+      "summary": "Inspect and compare the checksums of tensors in a GGUF model.",
+      "restrictions": "Offline only. Use llama-gguf-hash --sha256 --no-layer model.gguf for a single tensor digest. For a download checksum, hash the whole file instead. Models are supplied separately.",
+      "launchPolicy": "standard",
+      "sourceBuild": true,
+      "reason": "Use built-in CPU and Metal backends without network clients, servers or external plug-ins.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/gguf-hash/README.md"
+        ]
+      }
+    },
+    {
+      "id": "whisper-cli",
+      "formula": "whisper.cpp",
+      "binary": "bin/whisper-cli",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "name": "whisper-cli",
+      "category": "Local AI",
+      "symbol": "waveform",
+      "summary": "Transcribe speech from an audio file and create subtitles offline.",
+      "restrictions": "Offline only. Choose a local whisper.cpp model in .bin format and an audio file. Run whisper-cli -m model.bin -f speech.wav for text. Subtitle files need write access to their destination. Models are supplied separately.",
+      "launchPolicy": "standard",
+      "sourceBuild": true,
+      "reason": "Use built-in CPU and Metal backends without network clients, servers or external plug-ins.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/cli/README.md"
+        ]
+      }
+    },
+    {
+      "id": "whisper-bench",
+      "formula": "whisper.cpp",
+      "binary": "bin/whisper-bench",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "name": "whisper-bench",
+      "category": "Local AI",
+      "symbol": "gauge.with.dots.needle.50percent",
+      "summary": "Measure speech recognition performance on this Mac.",
+      "restrictions": "Offline only. Run whisper-bench -m model.bin with a local whisper.cpp model. It measures inference on synthetic data and prints timings to standard error. Models are supplied separately.",
+      "launchPolicy": "standard",
+      "sourceBuild": true,
+      "reason": "Use built-in CPU and Metal backends without network clients, servers or external plug-ins.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/bench/README.md"
+        ]
+      }
+    },
+    {
+      "id": "xcbeautify",
+      "formula": "xcbeautify",
+      "binary": "bin/xcbeautify",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "summary": "Turn Xcode build logs into readable build and test reports.",
+      "category": "Developer Tools",
+      "symbol": "hammer",
+      "restrictions": "Offline only. Pipe build output into xcbeautify or grant access to a saved log."
+    },
+    {
+      "id": "xcodegen",
+      "formula": "xcodegen",
+      "binary": "bin/xcodegen",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "summary": "Generate Xcode projects from a project specification and source folders.",
+      "category": "Developer Tools",
+      "symbol": "hammer",
+      "restrictions": "Offline only. Grant read/write access to the project folder to create or update an Xcode project. Only generate projects from trusted specifications, which can include pre- and post-generation commands.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "README.md",
+          "Docs/ProjectSpec.md",
+          "Docs/Usage.md",
+          "Docs/Examples.md",
+          "Docs/FAQ.md"
+        ]
+      }
+    },
+    {
+      "id": "swiftformat",
+      "formula": "swiftformat",
+      "binary": "bin/swiftformat",
+      "xpcServices": [
+        "OfflineWorker"
+      ],
+      "summary": "Format Swift code or check it for style issues.",
+      "category": "Developer Tools",
+      "symbol": "swift",
+      "restrictions": "Offline only. Use --lint to check files without changing them. Formatting files in place requires read/write access.",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "README.md",
+          "Rules.md"
         ]
       }
     }

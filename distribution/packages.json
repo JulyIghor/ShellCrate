@@ -1233,6 +1233,39 @@
     ]
   },
   {
+    "id": "llama-gguf-hash",
+    "command": "llama-gguf-hash",
+    "version": "1.2.0",
+    "license": "MIT",
+    "source": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+    "build": {
+      "recipe": "llama.cpp",
+      "dependencies": []
+    }
+  },
+  {
+    "id": "llama-simple",
+    "command": "llama-simple",
+    "version": "1.2.0",
+    "license": "MIT",
+    "source": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+    "build": {
+      "recipe": "llama.cpp",
+      "dependencies": []
+    }
+  },
+  {
+    "id": "llama-simple-chat",
+    "command": "llama-simple-chat",
+    "version": "1.2.0",
+    "license": "MIT",
+    "source": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+    "build": {
+      "recipe": "llama.cpp",
+      "dependencies": []
+    }
+  },
+  {
     "id": "ln",
     "command": "ln",
     "version": "9.13",
@@ -1988,6 +2021,17 @@
     ]
   },
   {
+    "id": "swiftformat",
+    "command": "swiftformat",
+    "version": "0.64.8",
+    "license": "MIT",
+    "source": "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976",
+    "formula": "swiftformat",
+    "components": [
+      "swiftformat"
+    ]
+  },
+  {
     "id": "tail",
     "command": "tail",
     "version": "9.13",
@@ -2424,6 +2468,28 @@
     ]
   },
   {
+    "id": "whisper-bench",
+    "command": "whisper-bench",
+    "version": "1.9.6",
+    "license": "MIT",
+    "source": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+    "build": {
+      "recipe": "whisper.cpp",
+      "dependencies": []
+    }
+  },
+  {
+    "id": "whisper-cli",
+    "command": "whisper-cli",
+    "version": "1.9.6",
+    "license": "MIT",
+    "source": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+    "build": {
+      "recipe": "whisper.cpp",
+      "dependencies": []
+    }
+  },
+  {
     "id": "whoami",
     "command": "whoami",
     "version": "9.13",
@@ -2462,6 +2528,28 @@
     ]
   },
   {
+    "id": "xcbeautify",
+    "command": "xcbeautify",
+    "version": "3.2.1",
+    "license": "MIT",
+    "source": "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80",
+    "formula": "xcbeautify",
+    "components": [
+      "xcbeautify"
+    ]
+  },
+  {
+    "id": "xcodegen",
+    "command": "xcodegen",
+    "version": "2.49.1",
+    "license": "MIT",
+    "source": "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a",
+    "formula": "xcodegen",
+    "components": [
+      "xcodegen"
+    ]
+  },
+  {
     "id": "xh",
     "command": "xh",
     "version": "0.26.3",
@@ -2493,7 +2581,6 @@
     "source": "98087fd181d9070724f3fbc65c7377db03038eb92bd882374daff44940138821",
     "formula": "libxml2",
     "components": [
-      "ca-certificates",
       "libxml2",
       "readline"
     ]
@@ -2518,7 +2605,6 @@
     "source": "9acfe68419c4d06a45c550321b3212762d92f41465062ca4ea19e632ee5d216e",
     "formula": "libxslt",
     "components": [
-      "ca-certificates",
       "gettext",
       "libgcrypt",
       "libgpg-error",

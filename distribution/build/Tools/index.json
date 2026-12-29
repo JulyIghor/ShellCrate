@@ -3413,19 +3413,17 @@
         "summary": "Validate and query XML documents.",
         "category": "Data & Formats",
         "symbol": "curlybraces",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
+        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
       },
       "name": "xmllint",
       "summary": "Validate and query XML documents.",
       "upstream": "https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home",
       "license": "MIT AND ISC-Veillard",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
+      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "variant": "libxml2",
       "category": "Data & Formats",
       "symbol": "curlybraces",
-      "networkCapabilities": [
-        "outgoing"
-      ]
+      "networkCapabilities": []
     },
     {
       "homebrew": {
@@ -3454,19 +3452,17 @@
         "summary": "Transform XML with XSLT.",
         "category": "Data & Formats",
         "symbol": "curlybraces",
-        "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version."
+        "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode."
       },
       "name": "xsltproc",
       "summary": "Transform XML with XSLT.",
       "upstream": "http://xmlsoft.org/XSLT/",
       "license": "X11",
-      "restrictions": "Homebrew version. Folder access and networking follow this tool's Permissions. Child processes inherit its sandbox. Its options can differ from the macOS System version.",
+      "restrictions": "Offline only. Files require folder access. Child processes inherit this invocation's sandbox. Managed commands follow the selected call mode.",
       "variant": "libxslt",
       "category": "Data & Formats",
       "symbol": "curlybraces",
-      "networkCapabilities": [
-        "outgoing"
-      ]
+      "networkCapabilities": []
     },
     {
       "homebrew": {
@@ -8194,6 +8190,415 @@
           "doc/axel.1"
         ]
       }
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/archive/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "version": "1.2.0",
+      "sourceDirectory": "llama.cpp-7b923e60af99239b876f33c192b736623ab573cf",
+      "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+      "sourceBuild": {
+        "recipe": "llama.cpp",
+        "dependencies": []
+      },
+      "id": "llama-simple-chat",
+      "homebrewFormula": "llama.cpp",
+      "launchPolicy": "interactive",
+      "homebrewRelease": {
+        "version": "1.2.0",
+        "sourceSHA256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+        "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca"
+      },
+      "command": "llama-simple-chat",
+      "executable": "bin/llama-simple-chat",
+      "libraries": [],
+      "commandDependencies": [],
+      "packageConfiguration": {
+        "id": "llama-simple-chat",
+        "formula": "llama.cpp",
+        "binary": "bin/llama-simple-chat",
+        "name": "llama-simple-chat",
+        "category": "Local AI",
+        "symbol": "bubble.left.and.bubble.right",
+        "summary": "Chat with an offline language model using a local GGUF file.",
+        "restrictions": "Offline only. Choose a GGUF model with a chat template. For interactive chat, source the setup script in Terminal Setup and run llama-simple-chat -m model.gguf from a permitted folder. Press Return on an empty line to quit. Models are supplied separately.",
+        "launchPolicy": "interactive",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "examples/simple-chat/README.md"
+          ]
+        }
+      },
+      "name": "llama-simple-chat",
+      "summary": "Chat with an offline language model using a local GGUF file.",
+      "upstream": "https://llama.app",
+      "license": "MIT",
+      "restrictions": "Offline only. Choose a GGUF model with a chat template. For interactive chat, source the setup script in Terminal Setup and run llama-simple-chat -m model.gguf from a permitted folder. Press Return on an empty line to quit. Models are supplied separately.",
+      "category": "Local AI",
+      "symbol": "bubble.left.and.bubble.right",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/simple-chat/README.md"
+        ]
+      },
+      "networkCapabilities": []
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/archive/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "version": "1.2.0",
+      "sourceDirectory": "llama.cpp-7b923e60af99239b876f33c192b736623ab573cf",
+      "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+      "sourceBuild": {
+        "recipe": "llama.cpp",
+        "dependencies": []
+      },
+      "id": "llama-simple",
+      "homebrewFormula": "llama.cpp",
+      "launchPolicy": "standard",
+      "homebrewRelease": {
+        "version": "1.2.0",
+        "sourceSHA256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+        "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca"
+      },
+      "command": "llama-simple",
+      "executable": "bin/llama-simple",
+      "libraries": [],
+      "commandDependencies": [],
+      "packageConfiguration": {
+        "id": "llama-simple",
+        "formula": "llama.cpp",
+        "binary": "bin/llama-simple",
+        "name": "llama-simple",
+        "category": "Local AI",
+        "symbol": "text.append",
+        "summary": "Continue a prompt with a local GGUF language model.",
+        "restrictions": "Offline only. Use llama-simple -m model.gguf -n 64 followed by a quoted prompt. Command History records arguments when enabled. Use llama-simple-chat for prompts entered through standard input. Models are supplied separately.",
+        "launchPolicy": "standard",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "examples/simple/README.md"
+          ]
+        }
+      },
+      "name": "llama-simple",
+      "summary": "Continue a prompt with a local GGUF language model.",
+      "upstream": "https://llama.app",
+      "license": "MIT",
+      "restrictions": "Offline only. Use llama-simple -m model.gguf -n 64 followed by a quoted prompt. Command History records arguments when enabled. Use llama-simple-chat for prompts entered through standard input. Models are supplied separately.",
+      "category": "Local AI",
+      "symbol": "text.append",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/simple/README.md"
+        ]
+      },
+      "networkCapabilities": []
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/archive/7b923e60af99239b876f33c192b736623ab573cf.tar.gz",
+      "version": "1.2.0",
+      "sourceDirectory": "llama.cpp-7b923e60af99239b876f33c192b736623ab573cf",
+      "sha256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+      "sourceBuild": {
+        "recipe": "llama.cpp",
+        "dependencies": []
+      },
+      "id": "llama-gguf-hash",
+      "homebrewFormula": "llama.cpp",
+      "launchPolicy": "standard",
+      "homebrewRelease": {
+        "version": "1.2.0",
+        "sourceSHA256": "f9de435f3b356d0be32198a3db551c100dcf2f6a4c85afb9c0f69a986a422fc0",
+        "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca"
+      },
+      "command": "llama-gguf-hash",
+      "executable": "bin/llama-gguf-hash",
+      "libraries": [],
+      "commandDependencies": [],
+      "packageConfiguration": {
+        "id": "llama-gguf-hash",
+        "formula": "llama.cpp",
+        "binary": "bin/llama-gguf-hash",
+        "name": "llama-gguf-hash",
+        "category": "Local AI",
+        "symbol": "checkmark.shield",
+        "summary": "Inspect and compare the checksums of tensors in a GGUF model.",
+        "restrictions": "Offline only. Use llama-gguf-hash --sha256 --no-layer model.gguf for a single tensor digest. For a download checksum, hash the whole file instead. Models are supplied separately.",
+        "launchPolicy": "standard",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "examples/gguf-hash/README.md"
+          ]
+        }
+      },
+      "name": "llama-gguf-hash",
+      "summary": "Inspect and compare the checksums of tensors in a GGUF model.",
+      "upstream": "https://llama.app",
+      "license": "MIT",
+      "restrictions": "Offline only. Use llama-gguf-hash --sha256 --no-layer model.gguf for a single tensor digest. For a download checksum, hash the whole file instead. Models are supplied separately.",
+      "category": "Local AI",
+      "symbol": "checkmark.shield",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/gguf-hash/README.md"
+        ]
+      },
+      "networkCapabilities": []
+    },
+    {
+      "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz",
+      "version": "1.9.6",
+      "sourceDirectory": "whisper.cpp-1.9.6",
+      "sha256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+      "sourceBuild": {
+        "recipe": "whisper.cpp",
+        "dependencies": []
+      },
+      "id": "whisper-cli",
+      "homebrewFormula": "whisper.cpp",
+      "launchPolicy": "standard",
+      "homebrewRelease": {
+        "version": "1.9.6",
+        "sourceSHA256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+        "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca"
+      },
+      "command": "whisper-cli",
+      "executable": "bin/whisper-cli",
+      "libraries": [],
+      "commandDependencies": [],
+      "packageConfiguration": {
+        "id": "whisper-cli",
+        "formula": "whisper.cpp",
+        "binary": "bin/whisper-cli",
+        "name": "whisper-cli",
+        "category": "Local AI",
+        "symbol": "waveform",
+        "summary": "Transcribe speech from an audio file and create subtitles offline.",
+        "restrictions": "Offline only. Choose a local whisper.cpp model in .bin format and an audio file. Run whisper-cli -m model.bin -f speech.wav for text. Subtitle files need write access to their destination. Models are supplied separately.",
+        "launchPolicy": "standard",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "examples/cli/README.md"
+          ]
+        }
+      },
+      "name": "whisper-cli",
+      "summary": "Transcribe speech from an audio file and create subtitles offline.",
+      "upstream": "https://github.com/ggml-org/whisper.cpp",
+      "license": "MIT",
+      "restrictions": "Offline only. Choose a local whisper.cpp model in .bin format and an audio file. Run whisper-cli -m model.bin -f speech.wav for text. Subtitle files need write access to their destination. Models are supplied separately.",
+      "category": "Local AI",
+      "symbol": "waveform",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/cli/README.md"
+        ]
+      },
+      "networkCapabilities": []
+    },
+    {
+      "url": "https://github.com/ggml-org/whisper.cpp/archive/refs/tags/v1.9.6.tar.gz",
+      "version": "1.9.6",
+      "sourceDirectory": "whisper.cpp-1.9.6",
+      "sha256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+      "sourceBuild": {
+        "recipe": "whisper.cpp",
+        "dependencies": []
+      },
+      "id": "whisper-bench",
+      "homebrewFormula": "whisper.cpp",
+      "launchPolicy": "standard",
+      "homebrewRelease": {
+        "version": "1.9.6",
+        "sourceSHA256": "7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445",
+        "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca"
+      },
+      "command": "whisper-bench",
+      "executable": "bin/whisper-bench",
+      "libraries": [],
+      "commandDependencies": [],
+      "packageConfiguration": {
+        "id": "whisper-bench",
+        "formula": "whisper.cpp",
+        "binary": "bin/whisper-bench",
+        "name": "whisper-bench",
+        "category": "Local AI",
+        "symbol": "gauge.with.dots.needle.50percent",
+        "summary": "Measure speech recognition performance on this Mac.",
+        "restrictions": "Offline only. Run whisper-bench -m model.bin with a local whisper.cpp model. It measures inference on synthetic data and prints timings to standard error. Models are supplied separately.",
+        "launchPolicy": "standard",
+        "sourceBuild": true,
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "examples/bench/README.md"
+          ]
+        }
+      },
+      "name": "whisper-bench",
+      "summary": "Measure speech recognition performance on this Mac.",
+      "upstream": "https://github.com/ggml-org/whisper.cpp",
+      "license": "MIT",
+      "restrictions": "Offline only. Run whisper-bench -m model.bin with a local whisper.cpp model. It measures inference on synthetic data and prints timings to standard error. Models are supplied separately.",
+      "category": "Local AI",
+      "symbol": "gauge.with.dots.needle.50percent",
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "examples/bench/README.md"
+        ]
+      },
+      "networkCapabilities": []
+    },
+    {
+      "homebrew": {
+        "formula": "xcbeautify",
+        "binary": "bin/xcbeautify"
+      },
+      "url": "https://github.com/cpisciotta/xcbeautify/archive/refs/tags/3.2.1.tar.gz",
+      "sha256": "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80",
+      "sourceDirectory": "package-xcbeautify-7575dcb90e4650f8",
+      "sourceLayout": "auto",
+      "id": "xcbeautify",
+      "version": "3.2.1",
+      "command": "xcbeautify",
+      "launchPolicy": "standard",
+      "executable": "bin/xcbeautify",
+      "libraries": [],
+      "commandDependencies": [],
+      "homebrewFormula": "xcbeautify",
+      "packageConfiguration": {
+        "id": "xcbeautify",
+        "formula": "xcbeautify",
+        "binary": "bin/xcbeautify",
+        "summary": "Turn Xcode build logs into readable build and test reports.",
+        "category": "Developer Tools",
+        "symbol": "hammer",
+        "restrictions": "Offline only. Pipe build output into xcbeautify or grant access to a saved log."
+      },
+      "name": "xcbeautify",
+      "summary": "Turn Xcode build logs into readable build and test reports.",
+      "upstream": "https://github.com/cpisciotta/xcbeautify",
+      "license": "MIT",
+      "restrictions": "Offline only. Pipe build output into xcbeautify or grant access to a saved log.",
+      "category": "Developer Tools",
+      "symbol": "hammer",
+      "networkCapabilities": []
+    },
+    {
+      "homebrew": {
+        "formula": "xcodegen",
+        "binary": "bin/xcodegen"
+      },
+      "url": "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.1.tar.gz",
+      "sha256": "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a",
+      "sourceDirectory": "package-xcodegen-191adae3226625df",
+      "sourceLayout": "auto",
+      "id": "xcodegen",
+      "version": "2.49.1",
+      "command": "xcodegen",
+      "launchPolicy": "standard",
+      "executable": "bin/xcodegen",
+      "libraries": [],
+      "commandDependencies": [],
+      "homebrewFormula": "xcodegen",
+      "packageConfiguration": {
+        "id": "xcodegen",
+        "formula": "xcodegen",
+        "binary": "bin/xcodegen",
+        "summary": "Generate Xcode projects from a project specification and source folders.",
+        "category": "Developer Tools",
+        "symbol": "hammer",
+        "restrictions": "Offline only. Grant read/write access to the project folder to create or update an Xcode project. Only generate projects from trusted specifications, which can include pre- and post-generation commands.",
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "README.md",
+            "Docs/ProjectSpec.md",
+            "Docs/Usage.md",
+            "Docs/Examples.md",
+            "Docs/FAQ.md"
+          ]
+        }
+      },
+      "name": "xcodegen",
+      "summary": "Generate Xcode projects from a project specification and source folders.",
+      "upstream": "https://github.com/yonaskolb/XcodeGen",
+      "license": "MIT",
+      "restrictions": "Offline only. Grant read/write access to the project folder to create or update an Xcode project. Only generate projects from trusted specifications, which can include pre- and post-generation commands.",
+      "category": "Developer Tools",
+      "symbol": "hammer",
+      "networkCapabilities": [],
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "README.md",
+          "Docs/ProjectSpec.md",
+          "Docs/Usage.md",
+          "Docs/Examples.md",
+          "Docs/FAQ.md"
+        ]
+      }
+    },
+    {
+      "homebrew": {
+        "formula": "swiftformat",
+        "binary": "bin/swiftformat"
+      },
+      "url": "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.64.8.tar.gz",
+      "sha256": "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976",
+      "sourceDirectory": "package-swiftformat-587b2d2eb33da484",
+      "sourceLayout": "auto",
+      "id": "swiftformat",
+      "version": "0.64.8",
+      "command": "swiftformat",
+      "launchPolicy": "standard",
+      "executable": "bin/swiftformat",
+      "libraries": [],
+      "commandDependencies": [],
+      "homebrewFormula": "swiftformat",
+      "packageConfiguration": {
+        "id": "swiftformat",
+        "formula": "swiftformat",
+        "binary": "bin/swiftformat",
+        "summary": "Format Swift code or check it for style issues.",
+        "category": "Developer Tools",
+        "symbol": "swift",
+        "restrictions": "Offline only. Use --lint to check files without changing them. Formatting files in place requires read/write access.",
+        "manuals": {
+          "root": "source",
+          "paths": [
+            "README.md",
+            "Rules.md"
+          ]
+        }
+      },
+      "name": "swiftformat",
+      "summary": "Format Swift code or check it for style issues.",
+      "upstream": "https://github.com/nicklockwood/SwiftFormat",
+      "license": "MIT",
+      "restrictions": "Offline only. Use --lint to check files without changing them. Formatting files in place requires read/write access.",
+      "category": "Developer Tools",
+      "symbol": "swift",
+      "networkCapabilities": [],
+      "manuals": {
+        "root": "source",
+        "paths": [
+          "README.md",
+          "Rules.md"
+        ]
+      }
     }
   ],
   "buildDependencies": [
@@ -11265,6 +11670,29 @@
       "formulaPath": "Formula/s/svt-av1.rb",
       "formulaSHA256": "c4f3a501143f3d391ad414d8b2a95c993924077922f0ae27a443d1c03db5b55f"
     },
+    "swiftformat": {
+      "name": "swiftformat",
+      "version": "0.64.8",
+      "revision": 0,
+      "tag": "arm64_sequoia",
+      "cellar": ":any_skip_relocation",
+      "url": "https://ghcr.io/v2/homebrew/core/swiftformat/blobs/sha256:bc604cbad6a043f2da667e2b15cebb87b1e939fe6363867b5dcc1d1c33ffdcab",
+      "sha256": "bc604cbad6a043f2da667e2b15cebb87b1e939fe6363867b5dcc1d1c33ffdcab",
+      "dependencies": [],
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/nicklockwood/SwiftFormat/archive/refs/tags/0.64.8.tar.gz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "587b2d2eb33da484bc5d7649f5953bb622528bd3540e1aec84d4c19550617976"
+      },
+      "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca",
+      "formulaPath": "Formula/s/swiftformat.rb",
+      "formulaSHA256": "29016ef0dc7519d7555d931720907a4cba97d7b1d1f65368b0a7b97bccff2698",
+      "builtAt": "2026-12-06T21:03:29Z",
+      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/swiftformat/manifests/sha256:db1c9a9279d6f0a0870204a0a02d10da5e3308a8b281406460966e56d093a88f"
+    },
     "tcping": {
       "name": "tcping",
       "version": "2.1.0",
@@ -11646,6 +12074,50 @@
       "formulaRevision": "4a496b09b3becad811bb5ce29fbb4411bf693066",
       "formulaPath": "Formula/x/x265.rb",
       "formulaSHA256": "a40a8072e578caf2cdd71f8989056227fc0187596a0becec88d17990eec41ce1"
+    },
+    "xcbeautify": {
+      "name": "xcbeautify",
+      "version": "3.2.1",
+      "revision": 0,
+      "tag": "arm64_sequoia",
+      "cellar": ":any_skip_relocation",
+      "url": "https://ghcr.io/v2/homebrew/core/xcbeautify/blobs/sha256:f1094ef28d3e6f734cc58b43201a7112218b2518ed5b47b0c4e3242071a90742",
+      "sha256": "f1094ef28d3e6f734cc58b43201a7112218b2518ed5b47b0c4e3242071a90742",
+      "dependencies": [],
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/cpisciotta/xcbeautify/archive/refs/tags/3.2.1.tar.gz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "7575dcb90e4650f8d8f66b92ca2f3eaa5ad9feddda7bf3c63aeb0edca199aa80"
+      },
+      "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca",
+      "formulaPath": "Formula/x/xcbeautify.rb",
+      "formulaSHA256": "1d16d7a6c0ea5312465a427dfdb20cac514e9bfcb7f7037dec3b79ff13f81836"
+    },
+    "xcodegen": {
+      "name": "xcodegen",
+      "version": "2.49.1",
+      "revision": 0,
+      "tag": "arm64_sequoia",
+      "cellar": ":any_skip_relocation",
+      "url": "https://ghcr.io/v2/homebrew/core/xcodegen/blobs/sha256:118005d5942cea9a1cb625c01ee0e87754592c226edff01b82f0bd6903c07b98",
+      "sha256": "118005d5942cea9a1cb625c01ee0e87754592c226edff01b82f0bd6903c07b98",
+      "dependencies": [],
+      "license": "MIT",
+      "source": {
+        "url": "https://github.com/yonaskolb/XcodeGen/archive/refs/tags/2.49.1.tar.gz",
+        "tag": null,
+        "revision": null,
+        "using": null,
+        "checksum": "191adae3226625dffb78ffbad8a5cab4c974ece70e204e70ce9597b7e6258a8a"
+      },
+      "formulaRevision": "7af07a97fae5255642a491ed92f7fb60d567c4ca",
+      "formulaPath": "Formula/x/xcodegen.rb",
+      "formulaSHA256": "23520dddf8118ab3d665d8cca76b1b75c0d7092eaedb6b767b6c6c8babe364bc",
+      "builtAt": "2026-12-11T00:54:07Z",
+      "buildDateManifest": "https://ghcr.io/v2/homebrew/core/xcodegen/manifests/sha256:c85cca5d2175e2531f7bf74c8a804c6bd931145473cc85f5b63ea53c9f62ed3c"
     },
     "xh": {
       "name": "xh",

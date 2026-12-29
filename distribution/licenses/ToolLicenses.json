@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "noticeSHA256": "3adb3b91bbeb524c2a166bf7124a453bf12b780d39905f924531ae59564199ab",
+  "noticeSHA256": "6c417102c2b6279a3f70869d17848af0f27ef4f71186e1dc61efef1cda342aab",
   "tools": [
     {
       "id": "rg",
@@ -5803,25 +5803,6 @@
           ]
         },
         {
-          "id": "ca-certificates@2026-12-03",
-          "name": "ca-certificates",
-          "version": "2026-12-03",
-          "license": "MPL-2.0",
-          "primary": false,
-          "notices": [
-            {
-              "name": "ca-certificates-NOTICE.txt",
-              "offset": 403214,
-              "byteCount": 539
-            },
-            {
-              "name": "ca-certificates-MPL-2.0.txt",
-              "offset": 403813,
-              "byteCount": 16726
-            }
-          ]
-        },
-        {
           "id": "readline@8.3.6",
           "name": "readline",
           "version": "8.3.6",
@@ -5872,25 +5853,6 @@
               "name": "tests/docbook/dtd/simple/4.1.2.4/COPYRIGHT",
               "offset": 1110694,
               "byteCount": 1073
-            }
-          ]
-        },
-        {
-          "id": "ca-certificates@2026-12-03",
-          "name": "ca-certificates",
-          "version": "2026-12-03",
-          "license": "MPL-2.0",
-          "primary": false,
-          "notices": [
-            {
-              "name": "ca-certificates-NOTICE.txt",
-              "offset": 403214,
-              "byteCount": 539
-            },
-            {
-              "name": "ca-certificates-MPL-2.0.txt",
-              "offset": 403813,
-              "byteCount": 16726
             }
           ]
         },
@@ -69108,12 +69070,12 @@
             {
               "byteCount": 17763,
               "name": "COPYING.md",
-              "offset": 5490320
+              "offset": 5597708
             },
             {
               "byteCount": 9598,
               "name": "COPYRIGHT",
-              "offset": 5510788
+              "offset": 5618176
             }
           ]
         },
@@ -69127,7 +69089,7 @@
             {
               "byteCount": 1500,
               "name": "LICENSE",
-              "offset": 5328038
+              "offset": 5435426
             }
           ]
         },
@@ -69141,7 +69103,7 @@
             {
               "byteCount": 1521,
               "name": "LICENSE",
-              "offset": 5326490
+              "offset": 5433878
             }
           ]
         },
@@ -69155,7 +69117,7 @@
             {
               "byteCount": 1501,
               "name": "LICENSE",
-              "offset": 5329577
+              "offset": 5436965
             }
           ]
         },
@@ -69169,7 +69131,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5331103
+              "offset": 5438491
             }
           ]
         },
@@ -69183,7 +69145,7 @@
             {
               "byteCount": 3882,
               "name": "LICENSE",
-              "offset": 5226160
+              "offset": 5333548
             }
           ]
         },
@@ -69197,7 +69159,7 @@
             {
               "byteCount": 2798,
               "name": "LICENSE",
-              "offset": 5332658
+              "offset": 5440046
             }
           ]
         },
@@ -69211,7 +69173,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5335481
+              "offset": 5442869
             }
           ]
         },
@@ -69225,7 +69187,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5337028
+              "offset": 5444416
             }
           ]
         },
@@ -69239,7 +69201,7 @@
             {
               "byteCount": 1459,
               "name": "LICENSE",
-              "offset": 5234019
+              "offset": 5341407
             }
           ]
         },
@@ -69253,7 +69215,7 @@
             {
               "byteCount": 1059,
               "name": "LICENSE",
-              "offset": 5338581
+              "offset": 5445969
             }
           ]
         },
@@ -69267,7 +69229,7 @@
             {
               "byteCount": 3881,
               "name": "LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             }
           ]
         },
@@ -69281,7 +69243,7 @@
             {
               "byteCount": 1531,
               "name": "LICENSE",
-              "offset": 5341165
+              "offset": 5448553
             }
           ]
         },
@@ -69295,7 +69257,7 @@
             {
               "byteCount": 1462,
               "name": "LICENSE",
-              "offset": 5339679
+              "offset": 5447067
             }
           ]
         },
@@ -69309,7 +69271,7 @@
             {
               "byteCount": 1531,
               "name": "LICENSE",
-              "offset": 5344244
+              "offset": 5451632
             }
           ]
         },
@@ -69323,7 +69285,7 @@
             {
               "byteCount": 1485,
               "name": "LICENSE",
-              "offset": 5342735
+              "offset": 5450123
             }
           ]
         },
@@ -69337,7 +69299,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5345805
+              "offset": 5453193
             }
           ]
         },
@@ -69351,7 +69313,7 @@
             {
               "byteCount": 1459,
               "name": "LICENSE",
-              "offset": 5234019
+              "offset": 5341407
             }
           ]
         },
@@ -69365,7 +69327,7 @@
             {
               "byteCount": 1558,
               "name": "LICENSE",
-              "offset": 5347108
+              "offset": 5454496
             }
           ]
         },
@@ -69379,7 +69341,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5348698
+              "offset": 5456086
             }
           ]
         },
@@ -69393,7 +69355,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5348698
+              "offset": 5456086
             }
           ]
         },
@@ -69407,7 +69369,7 @@
             {
               "byteCount": 1558,
               "name": "LICENSE",
-              "offset": 5347108
+              "offset": 5454496
             }
           ]
         },
@@ -69421,7 +69383,7 @@
             {
               "byteCount": 1612,
               "name": "LICENSE",
-              "offset": 5235531
+              "offset": 5342919
             }
           ]
         },
@@ -69454,7 +69416,7 @@
             {
               "byteCount": 1516,
               "name": "LICENSE",
-              "offset": 5350269
+              "offset": 5457657
             }
           ]
         },
@@ -69468,7 +69430,7 @@
             {
               "byteCount": 1521,
               "name": "LICENSE",
-              "offset": 5351814
+              "offset": 5459202
             }
           ]
         },
@@ -69482,7 +69444,7 @@
             {
               "byteCount": 1473,
               "name": "LICENSE",
-              "offset": 5353363
+              "offset": 5460751
             }
           ]
         },
@@ -69496,7 +69458,7 @@
             {
               "byteCount": 1325,
               "name": "LICENSE",
-              "offset": 5354865
+              "offset": 5462253
             }
           ]
         },
@@ -69510,7 +69472,7 @@
             {
               "byteCount": 1066,
               "name": "LICENSE",
-              "offset": 5356216
+              "offset": 5463604
             }
           ]
         },
@@ -69524,7 +69486,7 @@
             {
               "byteCount": 1529,
               "name": "LICENSE",
-              "offset": 5357321
+              "offset": 5464709
             }
           ]
         },
@@ -69538,7 +69500,7 @@
             {
               "byteCount": 1529,
               "name": "LICENSE",
-              "offset": 5357321
+              "offset": 5464709
             }
           ]
         },
@@ -69552,7 +69514,7 @@
             {
               "byteCount": 1529,
               "name": "LICENSE",
-              "offset": 5357321
+              "offset": 5464709
             }
           ]
         },
@@ -69566,7 +69528,7 @@
             {
               "byteCount": 1302,
               "name": "LICENSE",
-              "offset": 5358878
+              "offset": 5466266
             }
           ]
         },
@@ -69580,7 +69542,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5360212
+              "offset": 5467600
             }
           ]
         },
@@ -69594,7 +69556,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -69608,7 +69570,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5361506
+              "offset": 5468894
             }
           ]
         },
@@ -69622,7 +69584,7 @@
             {
               "byteCount": 1558,
               "name": "LICENSE",
-              "offset": 5362630
+              "offset": 5470018
             }
           ]
         },
@@ -69636,42 +69598,42 @@
             {
               "byteCount": 1551,
               "name": "LICENSE",
-              "offset": 5370347
+              "offset": 5477735
             },
             {
               "byteCount": 2073,
               "name": "cbits/LICENSE.go",
-              "offset": 5371934
+              "offset": 5479322
             },
             {
               "byteCount": 1425,
               "name": "cbits/aes/LICENSE.fusion",
-              "offset": 5374051
+              "offset": 5481439
             },
             {
               "byteCount": 1758,
               "name": "cbits/asm/LICENSE.cryptogams",
-              "offset": 5375524
+              "offset": 5482912
             },
             {
               "byteCount": 1080,
               "name": "cbits/bearssl/LICENSE",
-              "offset": 5377323
+              "offset": 5484711
             },
             {
               "byteCount": 16152,
               "name": "cbits/mldsa/LICENSE",
-              "offset": 5378442
+              "offset": 5485830
             },
             {
               "byteCount": 16119,
               "name": "cbits/mlkem/LICENSE",
-              "offset": 5394633
+              "offset": 5502021
             },
             {
               "byteCount": 12053,
               "name": "cbits/s2n/LICENSE",
-              "offset": 5410789
+              "offset": 5518177
             }
           ]
         },
@@ -69685,7 +69647,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69699,7 +69661,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69713,7 +69675,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69727,7 +69689,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5365765
+              "offset": 5473153
             }
           ]
         },
@@ -69741,7 +69703,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5367293
+              "offset": 5474681
             }
           ]
         },
@@ -69755,7 +69717,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5368823
+              "offset": 5476211
             }
           ]
         },
@@ -69769,7 +69731,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69783,7 +69745,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69797,7 +69759,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69811,7 +69773,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5364230
+              "offset": 5471618
             }
           ]
         },
@@ -69825,7 +69787,7 @@
             {
               "byteCount": 1523,
               "name": "LICENSE",
-              "offset": 5422870
+              "offset": 5530258
             }
           ]
         },
@@ -69839,7 +69801,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5424416
+              "offset": 5531804
             }
           ]
         },
@@ -69853,7 +69815,7 @@
             {
               "byteCount": 1945,
               "name": "LICENSE",
-              "offset": 5237193
+              "offset": 5344581
             }
           ]
         },
@@ -69867,7 +69829,7 @@
             {
               "byteCount": 1307,
               "name": "LICENSE",
-              "offset": 5425966
+              "offset": 5533354
             }
           ]
         },
@@ -69881,7 +69843,7 @@
             {
               "byteCount": 2934,
               "name": "LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             }
           ]
         },
@@ -69895,7 +69857,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5427305
+              "offset": 5534693
             }
           ]
         },
@@ -69909,7 +69871,7 @@
             {
               "byteCount": 1059,
               "name": "LICENSE",
-              "offset": 5428599
+              "offset": 5535987
             }
           ]
         },
@@ -69923,7 +69885,7 @@
             {
               "byteCount": 1547,
               "name": "license.md",
-              "offset": 5429684
+              "offset": 5537072
             }
           ]
         },
@@ -69937,7 +69899,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5431260
+              "offset": 5538648
             }
           ]
         },
@@ -69951,7 +69913,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5432824
+              "offset": 5540212
             }
           ]
         },
@@ -69965,7 +69927,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5434387
+              "offset": 5541775
             }
           ]
         },
@@ -69979,7 +69941,7 @@
             {
               "byteCount": 2728,
               "name": "LICENSE",
-              "offset": 5435940
+              "offset": 5543328
             }
           ]
         },
@@ -69993,7 +69955,7 @@
             {
               "byteCount": 1483,
               "name": "LICENSE",
-              "offset": 5242177
+              "offset": 5349565
             }
           ]
         },
@@ -70007,7 +69969,7 @@
             {
               "byteCount": 1494,
               "name": "LICENSE",
-              "offset": 5438698
+              "offset": 5546086
             }
           ]
         },
@@ -70021,7 +69983,7 @@
             {
               "byteCount": 1519,
               "name": "LICENSE",
-              "offset": 5243710
+              "offset": 5351098
             }
           ]
         },
@@ -70035,7 +69997,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             }
           ]
         },
@@ -70049,7 +70011,7 @@
             {
               "byteCount": 1054,
               "name": "LICENSE",
-              "offset": 5441819
+              "offset": 5549207
             }
           ]
         },
@@ -70063,7 +70025,7 @@
             {
               "byteCount": 1534,
               "name": "LICENSE",
-              "offset": 5442907
+              "offset": 5550295
             }
           ]
         },
@@ -70077,7 +70039,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             }
           ]
         },
@@ -70091,207 +70053,207 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 1661,
               "name": "libraries/Cabal/LICENSE",
-              "offset": 5222808
+              "offset": 5330196
             },
             {
               "byteCount": 1595,
               "name": "libraries/Win32/LICENSE",
-              "offset": 5224517
+              "offset": 5331905
             },
             {
               "byteCount": 3882,
               "name": "libraries/array/LICENSE",
-              "offset": 5226160
+              "offset": 5333548
             },
             {
               "byteCount": 3881,
               "name": "libraries/base/LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             },
             {
               "byteCount": 1459,
               "name": "libraries/binary/LICENSE",
-              "offset": 5234019
+              "offset": 5341407
             },
             {
               "byteCount": 1612,
               "name": "libraries/bytestring/LICENSE",
-              "offset": 5235531
+              "offset": 5342919
             },
             {
               "byteCount": 1945,
               "name": "libraries/deepseq/LICENSE",
-              "offset": 5237193
+              "offset": 5344581
             },
             {
               "byteCount": 2934,
               "name": "libraries/directory/LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             },
             {
               "byteCount": 1483,
               "name": "libraries/exceptions/LICENSE",
-              "offset": 5242177
+              "offset": 5349565
             },
             {
               "byteCount": 1519,
               "name": "libraries/file-io/LICENSE",
-              "offset": 5243710
+              "offset": 5351098
             },
             {
               "byteCount": 1524,
               "name": "libraries/filepath/LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             },
             {
               "byteCount": 1607,
               "name": "libraries/ghc-bignum/LICENSE",
-              "offset": 5246857
+              "offset": 5354245
             },
             {
               "byteCount": 1611,
               "name": "libraries/ghc-boot-th/LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 1611,
               "name": "libraries/ghc-boot/LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 2074,
               "name": "libraries/ghc-compact/LICENSE",
-              "offset": 5248518
+              "offset": 5355906
             },
             {
               "byteCount": 1538,
               "name": "libraries/ghc-experimental/LICENSE",
-              "offset": 5250651
+              "offset": 5358039
             },
             {
               "byteCount": 1535,
               "name": "libraries/ghc-heap/LICENSE",
-              "offset": 5252240
+              "offset": 5359628
             },
             {
               "byteCount": 3881,
               "name": "libraries/ghc-internal/LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             },
             {
               "byteCount": 1530,
               "name": "libraries/ghc-platform/LICENSE",
-              "offset": 5253830
+              "offset": 5361218
             },
             {
               "byteCount": 2863,
               "name": "libraries/ghc-prim/LICENSE",
-              "offset": 5255411
+              "offset": 5362799
             },
             {
               "byteCount": 1607,
               "name": "libraries/ghci/LICENSE",
-              "offset": 5258321
+              "offset": 5365709
             },
             {
               "byteCount": 1459,
               "name": "libraries/haskeline/LICENSE",
-              "offset": 5259980
+              "offset": 5367368
             },
             {
               "byteCount": 1437,
               "name": "libraries/hpc/LICENSE",
-              "offset": 5261485
+              "offset": 5368873
             },
             {
               "byteCount": 1542,
               "name": "libraries/integer-gmp/LICENSE",
-              "offset": 5262976
+              "offset": 5370364
             },
             {
               "byteCount": 1607,
               "name": "libraries/mtl/LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             },
             {
               "byteCount": 1524,
               "name": "libraries/os-string/LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             },
             {
               "byteCount": 1284,
               "name": "libraries/parsec/LICENSE",
-              "offset": 5266220
+              "offset": 5373608
             },
             {
               "byteCount": 1949,
               "name": "libraries/pretty/LICENSE",
-              "offset": 5267553
+              "offset": 5374941
             },
             {
               "byteCount": 2937,
               "name": "libraries/process/LICENSE",
-              "offset": 5269552
+              "offset": 5376940
             },
             {
               "byteCount": 1731,
               "name": "libraries/semaphore-compat/LICENSE",
-              "offset": 5272548
+              "offset": 5379936
             },
             {
               "byteCount": 1611,
               "name": "libraries/stm/LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             },
             {
               "byteCount": 1324,
               "name": "libraries/template-haskell-lift/LICENSE",
-              "offset": 5276000
+              "offset": 5383388
             },
             {
               "byteCount": 1302,
               "name": "libraries/template-haskell-quasiquoter/LICENSE",
-              "offset": 5277395
+              "offset": 5384783
             },
             {
               "byteCount": 1614,
               "name": "libraries/template-haskell/LICENSE",
-              "offset": 5278756
+              "offset": 5386144
             },
             {
               "byteCount": 1461,
               "name": "libraries/terminfo/LICENSE",
-              "offset": 5280421
+              "offset": 5387809
             },
             {
               "byteCount": 1323,
               "name": "libraries/text/LICENSE",
-              "offset": 5281929
+              "offset": 5389317
             },
             {
               "byteCount": 1415,
               "name": "libraries/time/LICENSE",
-              "offset": 5283299
+              "offset": 5390687
             },
             {
               "byteCount": 1607,
               "name": "libraries/transformers/LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             },
             {
               "byteCount": 1611,
               "name": "libraries/unix/LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             },
             {
               "byteCount": 1641,
               "name": "libraries/xhtml/LICENSE",
-              "offset": 5284762
+              "offset": 5392150
             }
           ]
         },
@@ -70305,7 +70267,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             }
           ]
         },
@@ -70319,7 +70281,7 @@
             {
               "byteCount": 1651,
               "name": "LICENSE.txt",
-              "offset": 5286432
+              "offset": 5393820
             }
           ]
         },
@@ -70352,7 +70314,7 @@
             {
               "byteCount": 1080,
               "name": "LICENSE",
-              "offset": 5444473
+              "offset": 5551861
             }
           ]
         },
@@ -70366,7 +70328,7 @@
             {
               "byteCount": 1307,
               "name": "LICENSE",
-              "offset": 5445589
+              "offset": 5552977
             }
           ]
         },
@@ -70380,7 +70342,7 @@
             {
               "byteCount": 1517,
               "name": "LICENSE",
-              "offset": 5446926
+              "offset": 5554314
             }
           ]
         },
@@ -70394,7 +70356,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5434387
+              "offset": 5541775
             }
           ]
         },
@@ -70408,7 +70370,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70422,7 +70384,7 @@
             {
               "byteCount": 1067,
               "name": "LICENSE",
-              "offset": 5448476
+              "offset": 5555864
             }
           ]
         },
@@ -70436,7 +70398,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70450,7 +70412,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70464,7 +70426,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70478,7 +70440,7 @@
             {
               "byteCount": 1064,
               "name": "LICENSE",
-              "offset": 5450791
+              "offset": 5558179
             }
           ]
         },
@@ -70492,7 +70454,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70506,7 +70468,7 @@
             {
               "byteCount": 1078,
               "name": "LICENSE",
-              "offset": 5451899
+              "offset": 5559287
             }
           ]
         },
@@ -70520,7 +70482,7 @@
             {
               "byteCount": 1077,
               "name": "LICENSE",
-              "offset": 5453014
+              "offset": 5560402
             }
           ]
         },
@@ -70534,7 +70496,7 @@
             {
               "byteCount": 1065,
               "name": "LICENSE",
-              "offset": 5454130
+              "offset": 5561518
             }
           ]
         },
@@ -70548,7 +70510,7 @@
             {
               "byteCount": 1065,
               "name": "LICENSE",
-              "offset": 5455232
+              "offset": 5562620
             }
           ]
         },
@@ -70562,7 +70524,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70576,7 +70538,7 @@
             {
               "byteCount": 1077,
               "name": "LICENSE",
-              "offset": 5453014
+              "offset": 5560402
             }
           ]
         },
@@ -70590,7 +70552,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5449576
+              "offset": 5556964
             }
           ]
         },
@@ -70604,7 +70566,7 @@
             {
               "byteCount": 1064,
               "name": "LICENSE",
-              "offset": 5456332
+              "offset": 5563720
             }
           ]
         },
@@ -70618,7 +70580,7 @@
             {
               "byteCount": 1064,
               "name": "LICENSE",
-              "offset": 5457426
+              "offset": 5564814
             }
           ]
         },
@@ -70632,7 +70594,7 @@
             {
               "byteCount": 1065,
               "name": "LICENSE",
-              "offset": 5458522
+              "offset": 5565910
             }
           ]
         },
@@ -70646,7 +70608,7 @@
             {
               "byteCount": 1369,
               "name": "LICENSE",
-              "offset": 5459618
+              "offset": 5567006
             }
           ]
         },
@@ -70660,7 +70622,7 @@
             {
               "byteCount": 1082,
               "name": "LICENSE",
-              "offset": 5461022
+              "offset": 5568410
             }
           ]
         },
@@ -70674,7 +70636,7 @@
             {
               "byteCount": 1082,
               "name": "LICENSE",
-              "offset": 5461022
+              "offset": 5568410
             }
           ]
         },
@@ -70688,7 +70650,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5331103
+              "offset": 5438491
             }
           ]
         },
@@ -70702,7 +70664,7 @@
             {
               "byteCount": 1062,
               "name": "LICENSE",
-              "offset": 5462136
+              "offset": 5569524
             }
           ]
         },
@@ -70716,7 +70678,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5463232
+              "offset": 5570620
             }
           ]
         },
@@ -70730,7 +70692,7 @@
             {
               "byteCount": 1570,
               "name": "LICENSE",
-              "offset": 5464788
+              "offset": 5572176
             }
           ]
         },
@@ -70744,7 +70706,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5466384
+              "offset": 5573772
             }
           ]
         },
@@ -70758,7 +70720,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5467960
+              "offset": 5575348
             }
           ]
         },
@@ -70772,7 +70734,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5467960
+              "offset": 5575348
             }
           ]
         },
@@ -70786,7 +70748,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5469271
+              "offset": 5576659
             }
           ]
         },
@@ -70800,7 +70762,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5470831
+              "offset": 5578219
             }
           ]
         },
@@ -70814,7 +70776,7 @@
             {
               "byteCount": 1542,
               "name": "LICENSE",
-              "offset": 5262976
+              "offset": 5370364
             }
           ]
         },
@@ -70828,7 +70790,7 @@
             {
               "byteCount": 1084,
               "name": "LICENSE",
-              "offset": 5472391
+              "offset": 5579779
             }
           ]
         },
@@ -70842,7 +70804,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5331103
+              "offset": 5438491
             }
           ]
         },
@@ -70856,7 +70818,7 @@
             {
               "byteCount": 3267,
               "name": "LICENSE",
-              "offset": 5473498
+              "offset": 5580886
             }
           ]
         },
@@ -70870,7 +70832,7 @@
             {
               "byteCount": 1068,
               "name": "LICENSE",
-              "offset": 5476793
+              "offset": 5584181
             }
           ]
         },
@@ -70884,7 +70846,7 @@
             {
               "byteCount": 1079,
               "name": "LICENSE",
-              "offset": 5477897
+              "offset": 5585285
             }
           ]
         },
@@ -70898,7 +70860,7 @@
             {
               "byteCount": 1529,
               "name": "LICENSE",
-              "offset": 5288115
+              "offset": 5395503
             }
           ]
         },
@@ -70912,7 +70874,7 @@
             {
               "byteCount": 1105,
               "name": "LICENSE",
-              "offset": 5479002
+              "offset": 5586390
             }
           ]
         },
@@ -70926,7 +70888,7 @@
             {
               "byteCount": 1185,
               "name": "LICENSE",
-              "offset": 5480130
+              "offset": 5587518
             }
           ]
         },
@@ -70940,7 +70902,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5481347
+              "offset": 5588735
             }
           ]
         },
@@ -70954,7 +70916,7 @@
             {
               "byteCount": 1508,
               "name": "LICENSE",
-              "offset": 5482467
+              "offset": 5589855
             }
           ]
         },
@@ -70968,7 +70930,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -70982,7 +70944,7 @@
             {
               "byteCount": 1595,
               "name": "LICENSE",
-              "offset": 5487131
+              "offset": 5594519
             }
           ]
         },
@@ -70996,7 +70958,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5484014
+              "offset": 5591402
             }
           ]
         },
@@ -71010,7 +70972,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5485573
+              "offset": 5592961
             }
           ]
         },
@@ -71024,7 +70986,7 @@
             {
               "byteCount": 1595,
               "name": "LICENSE",
-              "offset": 5487131
+              "offset": 5594519
             }
           ]
         },
@@ -71038,7 +71000,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5488764
+              "offset": 5596152
             }
           ]
         },
@@ -71052,7 +71014,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             }
           ]
         },
@@ -71066,7 +71028,7 @@
             {
               "byteCount": 17763,
               "name": "COPYING.md",
-              "offset": 5490320
+              "offset": 5597708
             }
           ]
         },
@@ -71080,7 +71042,7 @@
             {
               "byteCount": 17763,
               "name": "COPYING.md",
-              "offset": 5490320
+              "offset": 5597708
             }
           ]
         },
@@ -71094,7 +71056,7 @@
             {
               "byteCount": 1078,
               "name": "LICENSE",
-              "offset": 5508119
+              "offset": 5615507
             }
           ]
         },
@@ -71108,7 +71070,7 @@
             {
               "byteCount": 17763,
               "name": "COPYING.md",
-              "offset": 5490320
+              "offset": 5597708
             }
           ]
         },
@@ -71122,7 +71084,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5509228
+              "offset": 5616616
             }
           ]
         },
@@ -71136,7 +71098,7 @@
             {
               "byteCount": 1284,
               "name": "LICENSE",
-              "offset": 5266220
+              "offset": 5373608
             }
           ]
         },
@@ -71150,7 +71112,7 @@
             {
               "byteCount": 1949,
               "name": "LICENSE",
-              "offset": 5267553
+              "offset": 5374941
             }
           ]
         },
@@ -71164,7 +71126,7 @@
             {
               "byteCount": 1315,
               "name": "LICENSE.md",
-              "offset": 5520422
+              "offset": 5627810
             }
           ]
         },
@@ -71178,7 +71140,7 @@
             {
               "byteCount": 1550,
               "name": "LICENSE",
-              "offset": 5521768
+              "offset": 5629156
             }
           ]
         },
@@ -71192,7 +71154,7 @@
             {
               "byteCount": 2937,
               "name": "LICENSE",
-              "offset": 5269552
+              "offset": 5376940
             }
           ]
         },
@@ -71206,7 +71168,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -71220,7 +71182,7 @@
             {
               "byteCount": 1600,
               "name": "LICENSE",
-              "offset": 5289677
+              "offset": 5397065
             }
           ]
         },
@@ -71234,7 +71196,7 @@
             {
               "byteCount": 1563,
               "name": "LICENSE",
-              "offset": 5523342
+              "offset": 5630730
             }
           ]
         },
@@ -71248,7 +71210,7 @@
             {
               "byteCount": 2934,
               "name": "LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             }
           ]
         },
@@ -71262,7 +71224,7 @@
             {
               "byteCount": 1526,
               "name": "LICENSE",
-              "offset": 5524929
+              "offset": 5632317
             }
           ]
         },
@@ -71276,7 +71238,7 @@
             {
               "byteCount": 1458,
               "name": "LICENSE",
-              "offset": 5526488
+              "offset": 5633876
             }
           ]
         },
@@ -71290,7 +71252,7 @@
             {
               "byteCount": 1513,
               "name": "LICENSE",
-              "offset": 5527978
+              "offset": 5635366
             }
           ]
         },
@@ -71304,7 +71266,7 @@
             {
               "byteCount": 1527,
               "name": "LICENSE",
-              "offset": 5529520
+              "offset": 5636908
             }
           ]
         },
@@ -71318,7 +71280,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5531072
+              "offset": 5638460
             }
           ]
         },
@@ -71332,7 +71294,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5532629
+              "offset": 5640017
             }
           ]
         },
@@ -71346,7 +71308,7 @@
             {
               "byteCount": 1540,
               "name": "LICENSE",
-              "offset": 5534178
+              "offset": 5641566
             }
           ]
         },
@@ -71360,7 +71322,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5360212
+              "offset": 5467600
             }
           ]
         },
@@ -71374,7 +71336,7 @@
             {
               "byteCount": 1595,
               "name": "LICENSE",
-              "offset": 5535755
+              "offset": 5643143
             }
           ]
         },
@@ -71388,7 +71350,7 @@
             {
               "byteCount": 1595,
               "name": "LICENSE",
-              "offset": 5535755
+              "offset": 5643143
             }
           ]
         },
@@ -71402,7 +71364,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5331103
+              "offset": 5438491
             }
           ]
         },
@@ -71416,7 +71378,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5537384
+              "offset": 5644772
             }
           ]
         },
@@ -71430,7 +71392,7 @@
             {
               "byteCount": 18043,
               "name": "LICENSE",
-              "offset": 5542031
+              "offset": 5649419
             }
           ]
         },
@@ -71444,7 +71406,7 @@
             {
               "byteCount": 1496,
               "name": "LICENSE",
-              "offset": 5538945
+              "offset": 5646333
             }
           ]
         },
@@ -71458,7 +71420,7 @@
             {
               "byteCount": 1496,
               "name": "LICENSE",
-              "offset": 5538945
+              "offset": 5646333
             }
           ]
         },
@@ -71472,7 +71434,7 @@
             {
               "byteCount": 1496,
               "name": "LICENSE",
-              "offset": 5538945
+              "offset": 5646333
             }
           ]
         },
@@ -71486,7 +71448,7 @@
             {
               "byteCount": 1508,
               "name": "LICENSE",
-              "offset": 5540489
+              "offset": 5647877
             }
           ]
         },
@@ -71500,7 +71462,7 @@
             {
               "byteCount": 1496,
               "name": "LICENSE",
-              "offset": 5538945
+              "offset": 5646333
             }
           ]
         },
@@ -71514,7 +71476,7 @@
             {
               "byteCount": 1496,
               "name": "LICENSE",
-              "offset": 5538945
+              "offset": 5646333
             }
           ]
         },
@@ -71528,7 +71490,7 @@
             {
               "byteCount": 1533,
               "name": "LICENSE",
-              "offset": 5560096
+              "offset": 5667484
             }
           ]
         },
@@ -71542,7 +71504,7 @@
             {
               "byteCount": 1534,
               "name": "LICENSE",
-              "offset": 5442907
+              "offset": 5550295
             }
           ]
         },
@@ -71556,7 +71518,7 @@
             {
               "byteCount": 1471,
               "name": "LICENSE",
-              "offset": 5561656
+              "offset": 5669044
             }
           ]
         },
@@ -71570,7 +71532,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5335481
+              "offset": 5442869
             }
           ]
         },
@@ -71584,7 +71546,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             }
           ]
         },
@@ -71598,7 +71560,7 @@
             {
               "byteCount": 1077,
               "name": "LICENSE",
-              "offset": 5563166
+              "offset": 5670554
             }
           ]
         },
@@ -71612,7 +71574,7 @@
             {
               "byteCount": 1447,
               "name": "LICENSE",
-              "offset": 5564269
+              "offset": 5671657
             }
           ]
         },
@@ -71626,7 +71588,7 @@
             {
               "byteCount": 3880,
               "name": "LICENSE",
-              "offset": 5565739
+              "offset": 5673127
             }
           ]
         },
@@ -71640,7 +71602,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5569646
+              "offset": 5677034
             }
           ]
         },
@@ -71654,7 +71616,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5571199
+              "offset": 5678587
             }
           ]
         },
@@ -71668,7 +71630,7 @@
             {
               "byteCount": 1614,
               "name": "LICENSE",
-              "offset": 5278756
+              "offset": 5386144
             }
           ]
         },
@@ -71682,7 +71644,7 @@
             {
               "byteCount": 1619,
               "name": "LICENSE",
-              "offset": 5572750
+              "offset": 5680138
             }
           ]
         },
@@ -71696,7 +71658,7 @@
             {
               "byteCount": 18032,
               "name": "LICENSE",
-              "offset": 5574397
+              "offset": 5681785
             }
           ]
         },
@@ -71710,7 +71672,7 @@
             {
               "byteCount": 1323,
               "name": "LICENSE",
-              "offset": 5281929
+              "offset": 5389317
             }
           ]
         },
@@ -71724,7 +71686,7 @@
             {
               "byteCount": 1058,
               "name": "LICENSE",
-              "offset": 5592468
+              "offset": 5699856
             }
           ]
         },
@@ -71738,7 +71700,7 @@
             {
               "byteCount": 1531,
               "name": "LICENSE",
-              "offset": 5593565
+              "offset": 5700953
             }
           ]
         },
@@ -71752,7 +71714,7 @@
             {
               "byteCount": 1460,
               "name": "LICENSE",
-              "offset": 5595130
+              "offset": 5702518
             }
           ]
         },
@@ -71766,7 +71728,7 @@
             {
               "byteCount": 1542,
               "name": "LICENSE",
-              "offset": 5596622
+              "offset": 5704010
             }
           ]
         },
@@ -71780,7 +71742,7 @@
             {
               "byteCount": 735,
               "name": "LICENSE",
-              "offset": 5598200
+              "offset": 5705588
             }
           ]
         },
@@ -71794,7 +71756,7 @@
             {
               "byteCount": 1540,
               "name": "LICENSE",
-              "offset": 5534178
+              "offset": 5641566
             }
           ]
         },
@@ -71808,7 +71770,7 @@
             {
               "byteCount": 1415,
               "name": "LICENSE",
-              "offset": 5283299
+              "offset": 5390687
             }
           ]
         },
@@ -71822,7 +71784,7 @@
             {
               "byteCount": 1539,
               "name": "LICENSE",
-              "offset": 5598966
+              "offset": 5706354
             }
           ]
         },
@@ -71836,7 +71798,7 @@
             {
               "byteCount": 1490,
               "name": "LICENSE",
-              "offset": 5600539
+              "offset": 5707927
             }
           ]
         },
@@ -71850,7 +71812,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5481347
+              "offset": 5588735
             }
           ]
         },
@@ -71864,7 +71826,7 @@
             {
               "byteCount": 1497,
               "name": "LICENSE",
-              "offset": 5602052
+              "offset": 5709440
             }
           ]
         },
@@ -71878,7 +71840,7 @@
             {
               "byteCount": 730,
               "name": "LICENSE",
-              "offset": 5603582
+              "offset": 5710970
             }
           ]
         },
@@ -71892,7 +71854,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -71906,7 +71868,7 @@
             {
               "byteCount": 1515,
               "name": "LICENSE",
-              "offset": 5604351
+              "offset": 5711739
             }
           ]
         },
@@ -71920,7 +71882,7 @@
             {
               "byteCount": 1528,
               "name": "LICENSE",
-              "offset": 5605892
+              "offset": 5713280
             }
           ]
         },
@@ -71934,7 +71896,7 @@
             {
               "byteCount": 1059,
               "name": "LICENSE",
-              "offset": 5428599
+              "offset": 5535987
             }
           ]
         },
@@ -71948,7 +71910,7 @@
             {
               "byteCount": 2076,
               "name": "LICENSE",
-              "offset": 5607459
+              "offset": 5714847
             }
           ]
         },
@@ -71962,12 +71924,12 @@
             {
               "byteCount": 13952,
               "name": "LICENSE",
-              "offset": 5609567
+              "offset": 5716955
             },
             {
               "byteCount": 346,
               "name": "NOTICE",
-              "offset": 5623550
+              "offset": 5730938
             }
           ]
         },
@@ -71981,7 +71943,7 @@
             {
               "byteCount": 1485,
               "name": "LICENSE",
-              "offset": 5623936
+              "offset": 5731324
             }
           ]
         },
@@ -71995,7 +71957,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5625450
+              "offset": 5732838
             }
           ]
         },
@@ -72009,7 +71971,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             }
           ]
         },
@@ -72023,7 +71985,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5331103
+              "offset": 5438491
             }
           ]
         },
@@ -72037,7 +71999,7 @@
             {
               "byteCount": 1055,
               "name": "LICENSE",
-              "offset": 5627009
+              "offset": 5734397
             }
           ]
         },
@@ -72051,7 +72013,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5628107
+              "offset": 5735495
             }
           ]
         },
@@ -72065,7 +72027,7 @@
             {
               "byteCount": 1505,
               "name": "LICENSE",
-              "offset": 5629660
+              "offset": 5737048
             }
           ]
         },
@@ -72079,7 +72041,7 @@
             {
               "byteCount": 1456,
               "name": "LICENSE",
-              "offset": 5631197
+              "offset": 5738585
             }
           ]
         },
@@ -72093,7 +72055,7 @@
             {
               "byteCount": 1531,
               "name": "LICENSE",
-              "offset": 5632680
+              "offset": 5740068
             }
           ]
         },
@@ -72107,7 +72069,7 @@
             {
               "byteCount": 1676,
               "name": "LICENSE",
-              "offset": 5634246
+              "offset": 5741634
             }
           ]
         },
@@ -72121,7 +72083,7 @@
             {
               "byteCount": 1676,
               "name": "LICENSE",
-              "offset": 5634246
+              "offset": 5741634
             }
           ]
         },
@@ -72135,7 +72097,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5481347
+              "offset": 5588735
             }
           ]
         },
@@ -72149,7 +72111,7 @@
             {
               "byteCount": 1123,
               "name": "LICENSE",
-              "offset": 5635950
+              "offset": 5743338
             }
           ]
         },
@@ -72163,7 +72125,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5481347
+              "offset": 5588735
             }
           ]
         },
@@ -72177,7 +72139,7 @@
             {
               "byteCount": 1085,
               "name": "LICENSE",
-              "offset": 5481347
+              "offset": 5588735
             }
           ]
         },
@@ -72191,7 +72153,7 @@
             {
               "byteCount": 1532,
               "name": "LICENSE",
-              "offset": 5637101
+              "offset": 5744489
             }
           ]
         },
@@ -72205,7 +72167,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5638658
+              "offset": 5746046
             }
           ]
         },
@@ -72219,7 +72181,7 @@
             {
               "byteCount": 1462,
               "name": "LICENSE",
-              "offset": 5640207
+              "offset": 5747595
             }
           ]
         },
@@ -72233,7 +72195,7 @@
             {
               "byteCount": 1528,
               "name": "LICENSE",
-              "offset": 5641703
+              "offset": 5749091
             }
           ]
         },
@@ -72247,7 +72209,7 @@
             {
               "byteCount": 1528,
               "name": "LICENSE",
-              "offset": 5641703
+              "offset": 5749091
             }
           ]
         },
@@ -72261,7 +72223,7 @@
             {
               "byteCount": 1506,
               "name": "LICENSE",
-              "offset": 5643260
+              "offset": 5750648
             }
           ]
         },
@@ -72275,7 +72237,7 @@
             {
               "byteCount": 1348,
               "name": "LICENSE",
-              "offset": 5644792
+              "offset": 5752180
             }
           ]
         }
@@ -77317,7 +77279,7 @@
             {
               "byteCount": 35149,
               "name": "LICENSE",
-              "offset": 5291308
+              "offset": 5398696
             }
           ]
         },
@@ -77331,7 +77293,7 @@
             {
               "byteCount": 1500,
               "name": "LICENSE",
-              "offset": 5328038
+              "offset": 5435426
             }
           ]
         },
@@ -77345,7 +77307,7 @@
             {
               "byteCount": 3882,
               "name": "LICENSE",
-              "offset": 5226160
+              "offset": 5333548
             }
           ]
         },
@@ -77359,7 +77321,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5335481
+              "offset": 5442869
             }
           ]
         },
@@ -77373,7 +77335,7 @@
             {
               "byteCount": 3881,
               "name": "LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             }
           ]
         },
@@ -77387,7 +77349,7 @@
             {
               "byteCount": 1459,
               "name": "LICENSE",
-              "offset": 5234019
+              "offset": 5341407
             }
           ]
         },
@@ -77401,7 +77363,7 @@
             {
               "byteCount": 1612,
               "name": "LICENSE",
-              "offset": 5235531
+              "offset": 5342919
             }
           ]
         },
@@ -77415,7 +77377,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -77429,7 +77391,7 @@
             {
               "byteCount": 1523,
               "name": "LICENSE",
-              "offset": 5422870
+              "offset": 5530258
             }
           ]
         },
@@ -77443,7 +77405,7 @@
             {
               "byteCount": 1945,
               "name": "LICENSE",
-              "offset": 5237193
+              "offset": 5344581
             }
           ]
         },
@@ -77457,7 +77419,7 @@
             {
               "byteCount": 1471,
               "name": "LICENSE",
-              "offset": 5219646
+              "offset": 5327034
             }
           ]
         },
@@ -77471,7 +77433,7 @@
             {
               "byteCount": 2934,
               "name": "LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             }
           ]
         },
@@ -77485,7 +77447,7 @@
             {
               "byteCount": 1547,
               "name": "license.md",
-              "offset": 5429684
+              "offset": 5537072
             }
           ]
         },
@@ -77499,7 +77461,7 @@
             {
               "byteCount": 1483,
               "name": "LICENSE",
-              "offset": 5242177
+              "offset": 5349565
             }
           ]
         },
@@ -77513,7 +77475,7 @@
             {
               "byteCount": 1571,
               "name": "LICENSE",
-              "offset": 5440217
+              "offset": 5547605
             }
           ]
         },
@@ -77527,7 +77489,7 @@
             {
               "byteCount": 1519,
               "name": "LICENSE",
-              "offset": 5243710
+              "offset": 5351098
             }
           ]
         },
@@ -77541,7 +77503,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             }
           ]
         },
@@ -77555,7 +77517,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             }
           ]
         },
@@ -77569,207 +77531,207 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 1661,
               "name": "libraries/Cabal/LICENSE",
-              "offset": 5222808
+              "offset": 5330196
             },
             {
               "byteCount": 1595,
               "name": "libraries/Win32/LICENSE",
-              "offset": 5224517
+              "offset": 5331905
             },
             {
               "byteCount": 3882,
               "name": "libraries/array/LICENSE",
-              "offset": 5226160
+              "offset": 5333548
             },
             {
               "byteCount": 3881,
               "name": "libraries/base/LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             },
             {
               "byteCount": 1459,
               "name": "libraries/binary/LICENSE",
-              "offset": 5234019
+              "offset": 5341407
             },
             {
               "byteCount": 1612,
               "name": "libraries/bytestring/LICENSE",
-              "offset": 5235531
+              "offset": 5342919
             },
             {
               "byteCount": 1945,
               "name": "libraries/deepseq/LICENSE",
-              "offset": 5237193
+              "offset": 5344581
             },
             {
               "byteCount": 2934,
               "name": "libraries/directory/LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             },
             {
               "byteCount": 1483,
               "name": "libraries/exceptions/LICENSE",
-              "offset": 5242177
+              "offset": 5349565
             },
             {
               "byteCount": 1519,
               "name": "libraries/file-io/LICENSE",
-              "offset": 5243710
+              "offset": 5351098
             },
             {
               "byteCount": 1524,
               "name": "libraries/filepath/LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             },
             {
               "byteCount": 1607,
               "name": "libraries/ghc-bignum/LICENSE",
-              "offset": 5246857
+              "offset": 5354245
             },
             {
               "byteCount": 1611,
               "name": "libraries/ghc-boot-th/LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 1611,
               "name": "libraries/ghc-boot/LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             },
             {
               "byteCount": 2074,
               "name": "libraries/ghc-compact/LICENSE",
-              "offset": 5248518
+              "offset": 5355906
             },
             {
               "byteCount": 1538,
               "name": "libraries/ghc-experimental/LICENSE",
-              "offset": 5250651
+              "offset": 5358039
             },
             {
               "byteCount": 1535,
               "name": "libraries/ghc-heap/LICENSE",
-              "offset": 5252240
+              "offset": 5359628
             },
             {
               "byteCount": 3881,
               "name": "libraries/ghc-internal/LICENSE",
-              "offset": 5230089
+              "offset": 5337477
             },
             {
               "byteCount": 1530,
               "name": "libraries/ghc-platform/LICENSE",
-              "offset": 5253830
+              "offset": 5361218
             },
             {
               "byteCount": 2863,
               "name": "libraries/ghc-prim/LICENSE",
-              "offset": 5255411
+              "offset": 5362799
             },
             {
               "byteCount": 1607,
               "name": "libraries/ghci/LICENSE",
-              "offset": 5258321
+              "offset": 5365709
             },
             {
               "byteCount": 1459,
               "name": "libraries/haskeline/LICENSE",
-              "offset": 5259980
+              "offset": 5367368
             },
             {
               "byteCount": 1437,
               "name": "libraries/hpc/LICENSE",
-              "offset": 5261485
+              "offset": 5368873
             },
             {
               "byteCount": 1542,
               "name": "libraries/integer-gmp/LICENSE",
-              "offset": 5262976
+              "offset": 5370364
             },
             {
               "byteCount": 1607,
               "name": "libraries/mtl/LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             },
             {
               "byteCount": 1524,
               "name": "libraries/os-string/LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             },
             {
               "byteCount": 1284,
               "name": "libraries/parsec/LICENSE",
-              "offset": 5266220
+              "offset": 5373608
             },
             {
               "byteCount": 1949,
               "name": "libraries/pretty/LICENSE",
-              "offset": 5267553
+              "offset": 5374941
             },
             {
               "byteCount": 2937,
               "name": "libraries/process/LICENSE",
-              "offset": 5269552
+              "offset": 5376940
             },
             {
               "byteCount": 1731,
               "name": "libraries/semaphore-compat/LICENSE",
-              "offset": 5272548
+              "offset": 5379936
             },
             {
               "byteCount": 1611,
               "name": "libraries/stm/LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             },
             {
               "byteCount": 1324,
               "name": "libraries/template-haskell-lift/LICENSE",
-              "offset": 5276000
+              "offset": 5383388
             },
             {
               "byteCount": 1302,
               "name": "libraries/template-haskell-quasiquoter/LICENSE",
-              "offset": 5277395
+              "offset": 5384783
             },
             {
               "byteCount": 1614,
               "name": "libraries/template-haskell/LICENSE",
-              "offset": 5278756
+              "offset": 5386144
             },
             {
               "byteCount": 1461,
               "name": "libraries/terminfo/LICENSE",
-              "offset": 5280421
+              "offset": 5387809
             },
             {
               "byteCount": 1323,
               "name": "libraries/text/LICENSE",
-              "offset": 5281929
+              "offset": 5389317
             },
             {
               "byteCount": 1415,
               "name": "libraries/time/LICENSE",
-              "offset": 5283299
+              "offset": 5390687
             },
             {
               "byteCount": 1607,
               "name": "libraries/transformers/LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             },
             {
               "byteCount": 1611,
               "name": "libraries/unix/LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             },
             {
               "byteCount": 1641,
               "name": "libraries/xhtml/LICENSE",
-              "offset": 5284762
+              "offset": 5392150
             }
           ]
         },
@@ -77783,7 +77745,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5221149
+              "offset": 5328537
             }
           ]
         },
@@ -77816,7 +77778,7 @@
             {
               "byteCount": 1517,
               "name": "LICENSE",
-              "offset": 5446926
+              "offset": 5554314
             }
           ]
         },
@@ -77830,7 +77792,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5467960
+              "offset": 5575348
             }
           ]
         },
@@ -77844,7 +77806,7 @@
             {
               "byteCount": 1268,
               "name": "LICENSE",
-              "offset": 5467960
+              "offset": 5575348
             }
           ]
         },
@@ -77858,7 +77820,7 @@
             {
               "byteCount": 1084,
               "name": "LICENSE",
-              "offset": 5472391
+              "offset": 5579779
             }
           ]
         },
@@ -77872,7 +77834,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -77886,7 +77848,7 @@
             {
               "byteCount": 1595,
               "name": "LICENSE",
-              "offset": 5487131
+              "offset": 5594519
             }
           ]
         },
@@ -77900,7 +77862,7 @@
             {
               "byteCount": 1524,
               "name": "LICENSE",
-              "offset": 5245280
+              "offset": 5352668
             }
           ]
         },
@@ -77914,7 +77876,7 @@
             {
               "byteCount": 1284,
               "name": "LICENSE",
-              "offset": 5266220
+              "offset": 5373608
             }
           ]
         },
@@ -77928,7 +77890,7 @@
             {
               "byteCount": 1949,
               "name": "LICENSE",
-              "offset": 5267553
+              "offset": 5374941
             }
           ]
         },
@@ -77942,7 +77904,7 @@
             {
               "byteCount": 1550,
               "name": "LICENSE",
-              "offset": 5521768
+              "offset": 5629156
             }
           ]
         },
@@ -77956,7 +77918,7 @@
             {
               "byteCount": 1600,
               "name": "LICENSE",
-              "offset": 5289677
+              "offset": 5397065
             }
           ]
         },
@@ -77970,7 +77932,7 @@
             {
               "byteCount": 2934,
               "name": "LICENSE",
-              "offset": 5239190
+              "offset": 5346578
             }
           ]
         },
@@ -77984,7 +77946,7 @@
             {
               "byteCount": 1458,
               "name": "LICENSE",
-              "offset": 5526488
+              "offset": 5633876
             }
           ]
         },
@@ -77998,7 +77960,7 @@
             {
               "byteCount": 1513,
               "name": "LICENSE",
-              "offset": 5527978
+              "offset": 5635366
             }
           ]
         },
@@ -78012,7 +77974,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5532629
+              "offset": 5640017
             }
           ]
         },
@@ -78026,7 +77988,7 @@
             {
               "byteCount": 1540,
               "name": "LICENSE",
-              "offset": 5534178
+              "offset": 5641566
             }
           ]
         },
@@ -78040,7 +78002,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5335481
+              "offset": 5442869
             }
           ]
         },
@@ -78054,7 +78016,7 @@
             {
               "byteCount": 1447,
               "name": "LICENSE",
-              "offset": 5564269
+              "offset": 5671657
             }
           ]
         },
@@ -78068,7 +78030,7 @@
             {
               "byteCount": 1525,
               "name": "LICENSE",
-              "offset": 5569646
+              "offset": 5677034
             }
           ]
         },
@@ -78082,7 +78044,7 @@
             {
               "byteCount": 1614,
               "name": "LICENSE",
-              "offset": 5278756
+              "offset": 5386144
             }
           ]
         },
@@ -78096,7 +78058,7 @@
             {
               "byteCount": 1323,
               "name": "LICENSE",
-              "offset": 5281929
+              "offset": 5389317
             }
           ]
         },
@@ -78110,7 +78072,7 @@
             {
               "byteCount": 1542,
               "name": "LICENSE",
-              "offset": 5596622
+              "offset": 5704010
             }
           ]
         },
@@ -78124,7 +78086,7 @@
             {
               "byteCount": 1540,
               "name": "LICENSE",
-              "offset": 5534178
+              "offset": 5641566
             }
           ]
         },
@@ -78138,7 +78100,7 @@
             {
               "byteCount": 1415,
               "name": "LICENSE",
-              "offset": 5283299
+              "offset": 5390687
             }
           ]
         },
@@ -78152,7 +78114,7 @@
             {
               "byteCount": 1539,
               "name": "LICENSE",
-              "offset": 5598966
+              "offset": 5706354
             }
           ]
         },
@@ -78166,7 +78128,7 @@
             {
               "byteCount": 1607,
               "name": "LICENSE",
-              "offset": 5264564
+              "offset": 5371952
             }
           ]
         },
@@ -78180,7 +78142,7 @@
             {
               "byteCount": 1611,
               "name": "LICENSE",
-              "offset": 5274325
+              "offset": 5381713
             }
           ]
         },
@@ -78194,7 +78156,7 @@
             {
               "byteCount": 1522,
               "name": "LICENSE",
-              "offset": 5628107
+              "offset": 5735495
             }
           ]
         },
@@ -78208,7 +78170,7 @@
             {
               "byteCount": 1456,
               "name": "LICENSE",
-              "offset": 5631197
+              "offset": 5738585
             }
           ]
         },
@@ -78222,7 +78184,7 @@
             {
               "byteCount": 1676,
               "name": "LICENSE",
-              "offset": 5634246
+              "offset": 5741634
             }
           ]
         },
@@ -78236,7 +78198,7 @@
             {
               "byteCount": 1676,
               "name": "LICENSE",
-              "offset": 5634246
+              "offset": 5741634
             }
           ]
         },
@@ -78250,7 +78212,7 @@
             {
               "byteCount": 1532,
               "name": "LICENSE",
-              "offset": 5637101
+              "offset": 5744489
             }
           ]
         }
@@ -113515,6 +113477,752 @@
               "name": "LICENSE.txt",
               "offset": 427121,
               "byteCount": 10175
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llama-simple-chat",
+      "version": "1.2.0",
+      "components": [
+        {
+          "id": "llama-simple-chat@1.2.0",
+          "name": "llama-simple-chat",
+          "version": "1.2.0",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5219630,
+              "byteCount": 1078
+            },
+            {
+              "name": "cmake/license.cmake",
+              "offset": 5220751,
+              "byteCount": 1567
+            },
+            {
+              "name": "gguf-py/LICENSE",
+              "offset": 5222355,
+              "byteCount": 1072
+            },
+            {
+              "name": "licenses/LICENSE-jsonhpp",
+              "offset": 5223472,
+              "byteCount": 1075
+            },
+            {
+              "name": "licenses/LICENSE-shaderc",
+              "offset": 5224592,
+              "byteCount": 23737
+            },
+            {
+              "name": "ui/apps/chat/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/alias/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/big-integer/LICENSE",
+              "offset": 1667343,
+              "byteCount": 1210
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/decimal.js/LICENCE.md",
+              "offset": 5250709,
+              "byteCount": 1081
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/nerdamer-prime/LICENSE",
+              "offset": 5251827,
+              "byteCount": 1073
+            },
+            {
+              "name": "ui/lib/demo/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/harness/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/huggingface/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/mcp/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/ui/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/voice/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "vendor/cpp-httplib/LICENSE",
+              "offset": 5252937,
+              "byteCount": 1075
+            },
+            {
+              "name": "vendor/hash/rotate-bits/LICENSE.md",
+              "offset": 5254052,
+              "byteCount": 1088
+            },
+            {
+              "name": "vendor/hash/sha256/LICENSE",
+              "offset": 5255177,
+              "byteCount": 41
+            },
+            {
+              "name": "vendor/hash/xxhash/LICENSE",
+              "offset": 662489,
+              "byteCount": 1389
+            },
+            {
+              "name": "vendor/wuffs/LICENSE",
+              "offset": 5255255,
+              "byteCount": 11372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llama-simple",
+      "version": "1.2.0",
+      "components": [
+        {
+          "id": "llama-simple@1.2.0",
+          "name": "llama-simple",
+          "version": "1.2.0",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5219630,
+              "byteCount": 1078
+            },
+            {
+              "name": "cmake/license.cmake",
+              "offset": 5220751,
+              "byteCount": 1567
+            },
+            {
+              "name": "gguf-py/LICENSE",
+              "offset": 5222355,
+              "byteCount": 1072
+            },
+            {
+              "name": "licenses/LICENSE-jsonhpp",
+              "offset": 5223472,
+              "byteCount": 1075
+            },
+            {
+              "name": "licenses/LICENSE-shaderc",
+              "offset": 5224592,
+              "byteCount": 23737
+            },
+            {
+              "name": "ui/apps/chat/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/alias/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/big-integer/LICENSE",
+              "offset": 1667343,
+              "byteCount": 1210
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/decimal.js/LICENCE.md",
+              "offset": 5250709,
+              "byteCount": 1081
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/nerdamer-prime/LICENSE",
+              "offset": 5251827,
+              "byteCount": 1073
+            },
+            {
+              "name": "ui/lib/demo/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/harness/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/huggingface/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/mcp/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/ui/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/voice/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "vendor/cpp-httplib/LICENSE",
+              "offset": 5252937,
+              "byteCount": 1075
+            },
+            {
+              "name": "vendor/hash/rotate-bits/LICENSE.md",
+              "offset": 5254052,
+              "byteCount": 1088
+            },
+            {
+              "name": "vendor/hash/sha256/LICENSE",
+              "offset": 5255177,
+              "byteCount": 41
+            },
+            {
+              "name": "vendor/hash/xxhash/LICENSE",
+              "offset": 662489,
+              "byteCount": 1389
+            },
+            {
+              "name": "vendor/wuffs/LICENSE",
+              "offset": 5255255,
+              "byteCount": 11372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llama-gguf-hash",
+      "version": "1.2.0",
+      "components": [
+        {
+          "id": "llama-gguf-hash@1.2.0",
+          "name": "llama-gguf-hash",
+          "version": "1.2.0",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5219630,
+              "byteCount": 1078
+            },
+            {
+              "name": "cmake/license.cmake",
+              "offset": 5220751,
+              "byteCount": 1567
+            },
+            {
+              "name": "gguf-py/LICENSE",
+              "offset": 5222355,
+              "byteCount": 1072
+            },
+            {
+              "name": "licenses/LICENSE-jsonhpp",
+              "offset": 5223472,
+              "byteCount": 1075
+            },
+            {
+              "name": "licenses/LICENSE-shaderc",
+              "offset": 5224592,
+              "byteCount": 23737
+            },
+            {
+              "name": "ui/apps/chat/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/alias/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/big-integer/LICENSE",
+              "offset": 1667343,
+              "byteCount": 1210
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/decimal.js/LICENCE.md",
+              "offset": 5250709,
+              "byteCount": 1081
+            },
+            {
+              "name": "ui/apps/chat/src/lib/vendors/nerdamer-prime/LICENSE",
+              "offset": 5251827,
+              "byteCount": 1073
+            },
+            {
+              "name": "ui/lib/demo/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/harness/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/huggingface/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/mcp/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/ui/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "ui/lib/voice/LICENSE",
+              "offset": 5248366,
+              "byteCount": 1056
+            },
+            {
+              "name": "vendor/cpp-httplib/LICENSE",
+              "offset": 5252937,
+              "byteCount": 1075
+            },
+            {
+              "name": "vendor/hash/rotate-bits/LICENSE.md",
+              "offset": 5254052,
+              "byteCount": 1088
+            },
+            {
+              "name": "vendor/hash/sha256/LICENSE",
+              "offset": 5255177,
+              "byteCount": 41
+            },
+            {
+              "name": "vendor/hash/xxhash/LICENSE",
+              "offset": 662489,
+              "byteCount": 1389
+            },
+            {
+              "name": "vendor/wuffs/LICENSE",
+              "offset": 5255255,
+              "byteCount": 11372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whisper-cli",
+      "version": "1.9.6",
+      "components": [
+        {
+          "id": "whisper-cli@1.9.6",
+          "name": "whisper-cli",
+          "version": "1.9.6",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5219630,
+              "byteCount": 1078
+            },
+            {
+              "name": "bindings/go/LICENSE",
+              "offset": 5266658,
+              "byteCount": 1069
+            },
+            {
+              "name": "examples/wchess/wchess.wasm/chessboardjs-1.0.0/js/chessboard-1.0.0/LICENSE.md",
+              "offset": 5267761,
+              "byteCount": 1052
+            },
+            {
+              "name": "tests/earnings21/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            },
+            {
+              "name": "tests/librispeech/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            },
+            {
+              "name": "tests/librispeech-parakeet/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            },
+            {
+              "name": "whisper-audio.txt",
+              "offset": 5270164,
+              "byteCount": 1993
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whisper-bench",
+      "version": "1.9.6",
+      "components": [
+        {
+          "id": "whisper-bench@1.9.6",
+          "name": "whisper-bench",
+          "version": "1.9.6",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5219630,
+              "byteCount": 1078
+            },
+            {
+              "name": "bindings/go/LICENSE",
+              "offset": 5266658,
+              "byteCount": 1069
+            },
+            {
+              "name": "examples/wchess/wchess.wasm/chessboardjs-1.0.0/js/chessboard-1.0.0/LICENSE.md",
+              "offset": 5267761,
+              "byteCount": 1052
+            },
+            {
+              "name": "tests/earnings21/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            },
+            {
+              "name": "tests/librispeech/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            },
+            {
+              "name": "tests/librispeech-parakeet/normalizers/LICENSE",
+              "offset": 5268844,
+              "byteCount": 1279
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xcbeautify",
+      "version": "3.2.1",
+      "components": [
+        {
+          "id": "xcbeautify@3.2.1",
+          "name": "xcbeautify",
+          "version": "3.2.1",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5272187,
+              "byteCount": 1097
+            }
+          ]
+        },
+        {
+          "id": "swift-argument-parser@1.7.1",
+          "name": "swift-argument-parser",
+          "version": "1.7.1",
+          "license": "Apache-2.0 WITH Swift-exception",
+          "primary": false,
+          "notices": [
+            {
+              "name": ".license_header_template",
+              "offset": 5273342,
+              "byteCount": 445
+            },
+            {
+              "name": "LICENSE.txt",
+              "offset": 5273832,
+              "byteCount": 11751
+            }
+          ]
+        },
+        {
+          "id": "XMLCoder@0.18.0",
+          "name": "XMLCoder",
+          "version": "0.18.0",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5285612,
+              "byteCount": 1099
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xcodegen",
+      "version": "2.49.1",
+      "components": [
+        {
+          "id": "xcodegen@2.49.1",
+          "name": "xcodegen",
+          "version": "2.49.1",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5286740,
+              "byteCount": 1067
+            }
+          ]
+        },
+        {
+          "id": "AEXML@4.7.4",
+          "name": "AEXML",
+          "version": "4.7.4",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5287832,
+              "byteCount": 1086
+            }
+          ]
+        },
+        {
+          "id": "ArtifactBundleGen@0.0.9",
+          "name": "ArtifactBundleGen",
+          "version": "0.0.9",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5288955,
+              "byteCount": 1073
+            }
+          ]
+        },
+        {
+          "id": "JSONUtilities@4.3.0",
+          "name": "JSONUtilities",
+          "version": "4.3.0",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5290061,
+              "byteCount": 1080
+            }
+          ]
+        },
+        {
+          "id": "libyaml@acd6f6f",
+          "name": "libyaml",
+          "version": "acd6f6f",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "notice-c40112449f254b975304.txt",
+              "offset": 5321440,
+              "byteCount": 1101
+            }
+          ]
+        },
+        {
+          "id": "PathKit@1.0.1",
+          "name": "PathKit",
+          "version": "1.0.1",
+          "license": "BSD-2-Clause",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5291168,
+              "byteCount": 1301
+            }
+          ]
+        },
+        {
+          "id": "Rainbow@4.0.1",
+          "name": "Rainbow",
+          "version": "4.0.1",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5292496,
+              "byteCount": 1076
+            }
+          ]
+        },
+        {
+          "id": "Spectre@0.10.1",
+          "name": "Spectre",
+          "version": "0.10.1",
+          "license": "BSD-2-Clause",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5293600,
+              "byteCount": 1295
+            }
+          ]
+        },
+        {
+          "id": "SwiftCLI@6.0.3",
+          "name": "SwiftCLI",
+          "version": "6.0.3",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5294923,
+              "byteCount": 1078
+            }
+          ]
+        },
+        {
+          "id": "Version@2.0.0",
+          "name": "Version",
+          "version": "2.0.0",
+          "license": "Apache-2.0",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5273863,
+              "byteCount": 11719
+            }
+          ]
+        },
+        {
+          "id": "xcode-project-format@0.1.0",
+          "name": "xcode-project-format",
+          "version": "0.1.0",
+          "license": "Apache-2.0",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE.txt",
+              "offset": 5273832,
+              "byteCount": 11378
+            }
+          ]
+        },
+        {
+          "id": "XcodeProj@9.17.8",
+          "name": "XcodeProj",
+          "version": "9.17.8",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE.md",
+              "offset": 5319202,
+              "byteCount": 1084
+            }
+          ]
+        },
+        {
+          "id": "Yams@5.0.1",
+          "name": "Yams",
+          "version": "5.0.1",
+          "license": "MIT",
+          "primary": false,
+          "notices": [
+            {
+              "name": "LICENSE",
+              "offset": 5320310,
+              "byteCount": 1077
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swiftformat",
+      "version": "0.64.8",
+      "components": [
+        {
+          "id": "swiftformat@0.64.8",
+          "name": "swiftformat",
+          "version": "0.64.8",
+          "license": "MIT",
+          "primary": true,
+          "notices": [
+            {
+              "name": "LICENSE.md",
+              "offset": 5322576,
+              "byteCount": 1070
+            },
+            {
+              "name": "Snapshots/Consumer/LICENSE.md",
+              "offset": 5323681,
+              "byteCount": 1070
+            },
+            {
+              "name": "Snapshots/Euclid/LICENSE.md",
+              "offset": 5323681,
+              "byteCount": 1070
+            },
+            {
+              "name": "Snapshots/Expression/LICENSE.md",
+              "offset": 5322576,
+              "byteCount": 1070
+            },
+            {
+              "name": "Snapshots/Layout/LICENSE.md",
+              "offset": 5324786,
+              "byteCount": 1090
+            },
+            {
+              "name": "Snapshots/Parsing/LICENSE.md",
+              "offset": 5323681,
+              "byteCount": 1070
+            },
+            {
+              "name": "Snapshots/Sprinter/LICENSE.md",
+              "offset": 5325911,
+              "byteCount": 1070
             }
           ]
         }

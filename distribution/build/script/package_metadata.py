@@ -2,12 +2,14 @@
 import copy
 from pathlib import PurePosixPath
 import re
+from local_ai_sources import LOCAL_AI_RECIPES
 
 POLICIES = {'standard', 'interactive', 'rg', 'fd', 'jq', '7zz', 'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'kubectl'}
 FORMULA_POLICIES = {'ripgrep': 'rg', 'fd': 'fd', 'jq': 'jq', 'sevenzip': '7zz',
                     'curl': 'curl', 'wget': 'wget', 'rsync': 'rsync',
                     'kubernetes-cli': 'kubectl', 'midnight-commander': 'mc', 'bash': 'bash', 'zsh': 'zsh'}
 DISPLAY_FIELDS = ('name', 'summary', 'upstream', 'restrictions', 'variant', 'category', 'symbol')
+SWIFT_FORMULAS = frozenset({'swiftformat', 'xcbeautify', 'xcodegen'})
 PACKAGE_FIELDS = {'id', 'formula', 'binary', 'xpcServices', 'sourceBuild', 'reason',
                   'command', 'launchPolicy', 'manuals', 'manualArchive', 'extraNotices',
                   'noticeSource', 'argumentPrefix', 'transportFor', *DISPLAY_FIELDS}
@@ -61,6 +63,13 @@ def package_owners(tool):
 
 
 def validate_package(entry):
+    if entry['id'] in LOCAL_AI_RECIPES or entry['formula'] in LOCAL_AI_RECIPES.values():
+        name = entry['id']
+        if (LOCAL_AI_RECIPES.get(name) != entry['formula'] or not entry.get('sourceBuild')
+                or entry['xpcServices'] != ['OfflineWorker'] or entry['binary'] != 'bin/' + name
+                or entry.get('command', name) != name
+                or policy_for(entry) != ('interactive' if name == 'llama-simple-chat' else 'standard')):
+            raise ValueError('Only reviewed, offline source builds are allowed for ' + name)
     if 'transportFor' in entry or entry['id'] in PRIVATE_PACKAGES:
         if PRIVATE_PACKAGES.get(entry['id']) != (entry['formula'], entry['binary'], entry.get('transportFor'), entry['xpcServices']):
             raise ValueError('Unsupported private transport package')
@@ -139,9 +148,18 @@ def catalog_record(entry, formula, previous=None):
         # 7-Zip publishes a separate source tarball with the release. Pin the
         # release archive independently of GitHub's auto-generated tag archive.
         checksum = tool['homebrewRelease']['sourceSHA256'] if entry['id'] == '7zz' else tool['sha256']
-        if source.get('checksum') != checksum:
+        if entry['formula'] == 'llama.cpp':
+            # Homebrew pins this Git checkout by commit. We additionally seal
+            # the bytes of that exact commit's archive for reproducible builds.
+            revision = source.get('revision') or ''
+            if (source.get('url') != 'https://github.com/ggml-org/llama.cpp.git'
+                    or not re.fullmatch('[0-9a-f]{40}', revision)
+                    or tool['url'] != f'https://github.com/ggml-org/llama.cpp/archive/{revision}.tar.gz'
+                    or tool['sourceDirectory'] != 'llama.cpp-' + revision):
+                raise ValueError('Source exception differs from the Homebrew revision ' + entry['id'])
+        elif source.get('checksum') != checksum:
             raise ValueError('Source exception differs from the Homebrew release ' + entry['id'])
-        tool['homebrewRelease'] = {'version': version, 'sourceSHA256': source['checksum'],
+        tool['homebrewRelease'] = {'version': version, 'sourceSHA256': checksum,
                                   'formulaRevision': formula['tap_git_head']}
     else:
         for key in ('precompiled', 'sourceBuild', 'builtArtifact'):

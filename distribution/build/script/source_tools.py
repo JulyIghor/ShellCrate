@@ -13,11 +13,13 @@ import tarfile
 import time
 
 from precompiled_tools import fetch, program_digest
+from local_ai_sources import LOCAL_AI_COMMANDS, build_local_ai
 from package_metadata import LIBARCHIVE_COMMANDS
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / '.build'
-RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh', '7zz', 'libarchive', 'axel'}
+SHARED_BIN_DIRS = {'libarchive': 'source', **dict.fromkeys(LOCAL_AI_COMMANDS, 'cmake/bin')}
+RECIPES = {'curl', 'wget', 'rsync', 'mc', 'bash', 'zsh', 'rsync-ssh', '7zz', 'axel', *SHARED_BIN_DIRS}
 DEPENDENCY_RECIPES = {'openssl', 'pcre2', 'meson', 'glib', 'gvdb', 'proxy-libintl', 'slang'}
 
 
@@ -28,6 +30,11 @@ def compilation_input(entry):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def output_digests(directory, outputs):
+    # Finder can add view settings while a recipe is installing its resources.
+    return {name: digest(directory / name) for name in outputs if PurePosixPath(name).name != '.DS_Store'}
 
 
 def source_patches(entry):
@@ -200,6 +207,8 @@ def build(entry, dependencies=(), bottles=None):
         recipe_files.append(digest(Path(__file__).with_name('terminal_tool_sources.py')))
     if recipe in {'bash', 'zsh'}:
         recipe_files.append(digest(Path(__file__).with_name('shell_tool_sources.py')))
+    if recipe in LOCAL_AI_COMMANDS:
+        recipe_files.append(digest(Path(__file__).with_name('local_ai_sources.py')))
     static_bottles = entry.get('sourceBuild', {}).get('staticBottles', [])
     pins = [(name, bottles[name]['sha256']) for name in static_bottles]
     if recipe == 'axel':
@@ -237,6 +246,8 @@ def build(entry, dependencies=(), bottles=None):
             outputs = ['source/' + bundle + '/b/m_arm64/7zz']
         elif recipe == 'libarchive':
             outputs = build_libarchive(directory, source, bottles, env, jobs, log)
+        elif recipe in LOCAL_AI_COMMANDS:
+            outputs = build_local_ai(recipe, directory, env, jobs, log, run)
         elif recipe == 'axel':
             from homebrew_tools import unpack
             crypto = unpack(bottles['openssl@4'])
@@ -325,8 +336,8 @@ def build(entry, dependencies=(), bottles=None):
                 (static / 'libcrypto.a').symlink_to(crypto / 'lib/libcrypto.a')
                 env['LIBSSH_LIBS'] = f'-L{static} -lssh2 -lcrypto -lz -framework Security -framework CoreFoundation'
             outputs = build_terminal_source(recipe, directory, source, prefix, env, jobs, log, run)
-    receipt = {'fingerprint': fingerprint, 'outputs': {path: digest(directory / path) for path in outputs}}
-    if recipe == 'libarchive':
+    receipt = {'fingerprint': fingerprint, 'outputs': output_digests(directory, outputs)}
+    if recipe in SHARED_BIN_DIRS:
         receipt['artifacts'] = {}
         for path in outputs:
             receipt['artifacts'][Path(path).name] = {
@@ -339,9 +350,10 @@ def build(entry, dependencies=(), bottles=None):
         if recipe == 'axel':
             receipt['artifact']['resourceSHA256'] = {'share/certificates/cacert.pem': digest(certificates)}
         if recipe in {'mc', 'zsh'}:
+            # Use the same snapshot for the cache and the package manifest.
             receipt['artifact']['resourceSHA256'] = {
-                str(path.relative_to(prefix)): digest(path)
-                for path in sorted((prefix / 'share' / recipe).rglob('*')) if path.is_file()}
+                name.removeprefix('prefix/'): checksum for name, checksum in receipt['outputs'].items()
+                if name.startswith(f'prefix/share/{recipe}/')}
         receipt['executable'] = outputs[0]
     receipt_path.write_text(json.dumps(receipt, indent=2) + '\n')
     return directory, receipt
@@ -354,12 +366,13 @@ def build_sources(index):
         _, receipts[entry['id']] = build(entry, [receipts[name] for name in entry.get('dependencies', [])])
     for tool in index['tools']:
         if 'sourceBuild' in tool:
-            # Share a build receipt across the four executables. The fingerprint
+            # Share a build receipt across related executables. The fingerprint
             # still validates all source inputs, patches and static library pins.
-            shared = tool['sourceBuild']['recipe'] == 'libarchive'
-            entry = dict(tool, id='libarchive') if shared else tool
+            recipe = tool['sourceBuild']['recipe']
+            shared = SHARED_BIN_DIRS.get(recipe)
+            entry = dict(tool, id=recipe) if shared else tool
             directory, receipt = build(entry, [receipts[name] for name in tool['sourceBuild']['dependencies']], index.get('homebrewBottles', {}))
             if shared:
-                yield tool, directory / 'source' / tool['id'], receipt['artifacts'][tool['id']]
+                yield tool, directory / shared / tool['id'], receipt['artifacts'][tool['id']]
             else:
                 yield tool, directory / receipt['executable'], receipt['artifact']

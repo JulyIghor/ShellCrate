@@ -38,8 +38,13 @@ def macos_sdk():
 @lru_cache(maxsize=None)
 def public_system_library(name):
     path = Path(name)
+    # Homebrew's Swift tools use the OS runtime and public framework overlays.
+    # Restrict this nested library directory to reviewed, SDK-backed imports.
+    swift_runtime = re.fullmatch(
+        r'/usr/lib/swift/libswift(?:Core|CoreFoundation|Darwin|Dispatch|Foundation|IOKit|'
+        r'ObjectiveC|RegexBuilder|XPC|_Concurrency|_StringProcessing|os)\.dylib', name)
     if ('..' in path.parts or 'PrivateFrameworks' in path.parts or 'PrivateHeaders' in path.parts
-            or not (name.startswith('/System/Library/Frameworks/') or path.parent == Path('/usr/lib'))):
+            or not (name.startswith('/System/Library/Frameworks/') or path.parent == Path('/usr/lib') or swift_runtime)):
         return False
     stub = macos_sdk() / name.lstrip('/')
     stub = stub.with_suffix('.tbd') if path.suffix == '.dylib' else Path(str(stub) + '.tbd')
@@ -85,7 +90,7 @@ def check_imports(binary):
 def audit_app(app):
     """Check every installed package slot, including extra files from a stale build."""
     import json
-    from tool_packages import allowed_profiles, check_binary, check_private_library
+    from tool_packages import allowed_profiles, check_binary, check_embedded_package, check_private_library
     contents = app / 'Contents'
     catalog = json.loads((contents / 'Resources/Tools/index.json').read_bytes())
     packages = [t for t in catalog['tools'] if 'system' not in t] + list(catalog['transports'].values())
@@ -100,9 +105,7 @@ def audit_app(app):
         for slot in slots:
             tool = placed[slot.name]
             expected = {tool['executable'], *tool['libraries']}
-            actual = {f.relative_to(slot).as_posix() for f in slot.rglob('*') if f.is_file() or f.is_symlink()}
-            if slot.is_symlink() or actual != expected:
-                raise ValueError('Unexpected package contents in ' + str(slot))
+            check_embedded_package(slot, tool)
             libraries = tuple(sorted(Path(p).name for p in tool['libraries']))
             for name in sorted(expected):
                 path = slot / name
